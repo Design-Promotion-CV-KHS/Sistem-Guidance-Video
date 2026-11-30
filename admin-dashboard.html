@@ -1514,75 +1514,24 @@
         }
 
 
-        /* Ringkasan Admin: Detail Grafik Kiriman Cabang (selalu tampil, daftar cabang + kuantitas). */
-        #tab-overview .cb-detail-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 10px;
-        }
-
-        #tab-overview .cb-detail-item {
+        /* Ringkasan Admin: Detail Grafik Kiriman Cabang (selalu tampil, grafik batang + target). */
+        #tab-overview .cb-detail-legend {
             display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 12px 14px;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            background: #fff;
-        }
-
-        #tab-overview .cb-detail-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        #tab-overview .cb-detail-name {
-            font-size: 13px;
-            font-weight: 700;
-            color: #1e293b;
-            overflow-wrap: anywhere;
-        }
-
-        #tab-overview .cb-detail-qty {
-            flex-shrink: 0;
-            font-size: 15px;
-            font-weight: 800;
-            color: #4f46e5;
-        }
-
-        #tab-overview .cb-detail-qty small {
-            font-size: 10px;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            font-size: 11px;
             font-weight: 600;
-            color: #94a3b8;
-            margin-left: 3px;
+            color: #64748b;
         }
 
-        #tab-overview .cb-detail-bar {
-            height: 6px;
-            border-radius: 999px;
-            background: #eef2ff;
-            overflow: hidden;
-        }
-
-        #tab-overview .cb-detail-bar>span {
-            display: block;
-            height: 100%;
-            border-radius: 999px;
-            background: #6366f1;
-        }
-
-        #tab-overview .cb-detail-item.is-zero .cb-detail-qty {
-            color: #cbd5e1;
-        }
-
-        #tab-overview .cb-detail-empty {
-            grid-column: 1 / -1;
-            padding: 24px;
-            text-align: center;
-            font-size: 13px;
-            color: #94a3b8;
+        #tab-overview .cb-detail-legend i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: -1px;
         }
 
         /* Ringkasan Admin: accordion ringkas untuk semua bagian detail. */
@@ -4698,17 +4647,22 @@
                 </div>
             </div>
             <div class="glass-card p-5 md:p-6 rounded-3xl shadow-sm" id="cb-detail-kiriman-cabang">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
                     <div>
                         <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i
                                 class="fa-solid fa-chart-column text-indigo-600"></i> Detail Grafik Kiriman Cabang</h4>
                         <p class="text-xs text-slate-400 mt-1" id="cb-detail-subtitle">Jumlah kiriman per cabang.</p>
                     </div>
                     <span
-                        class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border bg-indigo-50 text-indigo-600 border-indigo-200"
-                        id="cb-detail-total-badge">Total: 0 video</span>
+                        class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border bg-slate-50 text-slate-500 border-slate-200"
+                        id="cb-detail-total-badge">Memuat...</span>
                 </div>
-                <div class="cb-detail-list" id="cb-detail-list"></div>
+                <div class="h-[360px]"><canvas id="cb-chartDetailKiriman"></canvas></div>
+                <div class="cb-detail-legend">
+                    <span><i style="background:#10b981"></i>Target tercapai</span>
+                    <span><i style="background:#f43f5e"></i>Belum tercapai</span>
+                    <span><i style="background:#f59e0b"></i>Garis target</span>
+                </div>
             </div>
             <div class="border-t border-slate-200/70"></div>
             <!-- ===== SECTION: DATA CUSTOMER PROFILE ===== -->
@@ -9433,35 +9387,90 @@
         document.getElementById('cb-filter-bulan').addEventListener('change', ovRefreshSharedDashboardFilters);
         document.getElementById('cb-filter-cabang-dashboard').addEventListener('change', ovRefreshSharedDashboardFilters);
 
-        // Detail Grafik Kiriman Cabang: nama cabang + kuantitas kiriman, mengikuti Filter Bulan & Cabang.
+        // Detail Grafik Kiriman Cabang: grafik batang per cabang + garis target.
+        // Target: 2 video/bulan per cabang; untuk "Semua Bulan" (setahun, kumulatif) = 2 x 12 = 24 video.
+        let cbDetailChart = null;
         function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman) {
-            const listEl = document.getElementById('cb-detail-list');
-            if (!listEl) return;
+            const canvas = document.getElementById('cb-chartDetailKiriman');
+            if (!canvas) return;
 
-            const namaBulan = filterBulanVal === 'all' ? null : (CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal);
+            const semuaBulan = filterBulanVal === 'all';
+            const namaBulan = semuaBulan ? null : (CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal);
+            const target = semuaBulan ? CB_TARGET_PER_CABANG_PER_BULAN * 12 : CB_TARGET_PER_CABANG_PER_BULAN;
+
             const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
                 .map(nama => ({ nama, qty: rekapCabang[nama] || 0 }))
                 .sort((x, y) => y.qty - x.qty || x.nama.localeCompare(y.nama));
-            const maxQty = Math.max(1, ...daftar.map(d => d.qty));
 
-            document.getElementById('cb-detail-subtitle').textContent = namaBulan
-                ? `Jumlah kiriman tiap cabang pada bulan ${namaBulan}.`
-                : 'Jumlah kiriman tiap cabang untuk seluruh bulan.';
-            document.getElementById('cb-detail-total-badge').textContent =
-                `${namaBulan ? namaBulan : 'Semua Bulan'}: ${totalKiriman} video`;
+            const tercapai = daftar.filter(d => d.qty >= target).length;
+            document.getElementById('cb-detail-subtitle').textContent = semuaBulan
+                ? `Kiriman kumulatif seluruh bulan per cabang. Target ${target} video/tahun (2 video x 12 bulan).`
+                : `Kiriman bulan ${namaBulan} per cabang. Target minimal ${target} video/bulan.`;
+            const badge = document.getElementById('cb-detail-total-badge');
+            badge.textContent = `${tercapai}/${daftar.length} cabang tercapai · Total ${totalKiriman} video`;
+            const semuaOk = daftar.length > 0 && tercapai === daftar.length;
+            badge.className = `shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border ${semuaOk ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`;
 
+            if (cbDetailChart) { cbDetailChart.destroy(); cbDetailChart = null; }
             if (daftar.length === 0) {
-                listEl.innerHTML = '<div class="cb-detail-empty">Belum ada data cabang.</div>';
+                const c = canvas.getContext('2d');
+                c.clearRect(0, 0, canvas.width, canvas.height);
                 return;
             }
-            listEl.innerHTML = daftar.map(d => `
-                <div class="cb-detail-item${d.qty === 0 ? ' is-zero' : ''}">
-                    <div class="cb-detail-row">
-                        <span class="cb-detail-name">${String(d.nama).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</span>
-                        <span class="cb-detail-qty">${d.qty}<small>video</small></span>
-                    </div>
-                    <div class="cb-detail-bar"><span style="width:${(d.qty / maxQty) * 100}%"></span></div>
-                </div>`).join('');
+
+            cbDetailChart = new Chart(canvas.getContext('2d'), {
+                data: {
+                    labels: daftar.map(d => d.nama),
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'Jumlah Kiriman',
+                            data: daftar.map(d => d.qty),
+                            backgroundColor: daftar.map(d => d.qty >= target ? '#10b981' : '#f43f5e'),
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            maxBarThickness: 46,
+                            order: 2
+                        },
+                        {
+                            type: 'line',
+                            label: `Target (${target} video)`,
+                            data: daftar.map(() => target),
+                            borderColor: '#f59e0b',
+                            borderDash: [6, 4],
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false,
+                            tension: 0,
+                            order: 1,
+                            datalabels: { display: false }
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10,
+                            filter: item => item.datasetIndex === 0,
+                            callbacks: {
+                                label: ctx => {
+                                    const v = ctx.parsed.y;
+                                    const status = v >= target ? 'Target tercapai' : `Kurang ${target - v} video`;
+                                    return [`Kiriman: ${v} video`, `Target: ${target} video`, status];
+                                }
+                            }
+                        },
+                        datalabels: { anchor: 'end', align: 'top', color: '#475569', font: { weight: 'bold', size: 11 } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, suggestedMax: target + 2, ticks: { precision: 0, color: '#64748b' }, grid: { color: 'rgba(226, 232, 240, 0.6)' } },
+                        x: { ticks: { color: '#64748b', maxRotation: 45, minRotation: 0 }, grid: { display: false } }
+                    }
+                }
+            });
         }
 
         async function cbMuatDataTabel() {
