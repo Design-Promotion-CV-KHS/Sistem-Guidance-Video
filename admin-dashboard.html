@@ -1514,132 +1514,75 @@
         }
 
 
-        /* Ringkasan Admin: detail grafik dapat dibuka saat diperlukan. */
-        /* Button modern untuk membuka detail Grafik Kiriman Cabang */
-        #tab-overview .overview-detail-group {
-            margin-top: 14px;
-            border: 1px solid #e0e7ff;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, .88);
-            box-shadow: 0 5px 18px rgba(15, 23, 42, .035);
-            overflow: hidden;
-            transition: border-color .2s ease, box-shadow .2s ease;
+        /* Ringkasan Admin: Detail Grafik Kiriman Cabang (selalu tampil, daftar cabang + kuantitas). */
+        #tab-overview .cb-detail-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
         }
 
-        #tab-overview .overview-detail-group:hover {
-            border-color: #c7d2fe;
-            box-shadow: 0 8px 24px rgba(79, 70, 229, .08);
-        }
-
-        #tab-overview .overview-detail-group>summary::-webkit-details-marker {
-            display: none;
-        }
-
-        #tab-overview .overview-detail-group>summary {
-            min-height: 68px;
-            padding: 14px 18px;
-            border-radius: 17px;
-            background: linear-gradient(110deg, #ffffff 0%, #f8faff 100%);
-            transition: background .2s ease;
-        }
-
-        #tab-overview .overview-detail-group>summary:hover {
-            background: linear-gradient(110deg, #f8faff 0%, #eef2ff 100%);
-        }
-
-        #tab-overview .overview-detail-group[open]>summary {
-            border-bottom: 1px solid #e5e7eb;
-            border-radius: 0;
-            background: #f8faff;
-        }
-
-        #tab-overview .overview-detail-group>summary>span:first-child {
-            font-size: 13px;
-            font-weight: 800;
-            color: #1e293b;
-        }
-
-        #tab-overview .overview-detail-group>summary>span:first-child i {
-            width: 34px;
-            height: 34px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 11px;
-            background: #eef2ff;
-            color: #4f46e5;
-        }
-
-        #tab-overview .overview-detail-hint {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        #tab-overview .cb-detail-item {
+            display: flex;
+            flex-direction: column;
             gap: 8px;
-            padding: 9px 13px;
-            border: 1px solid #c7d2fe;
-            border-radius: 11px;
-            background: #4f46e5;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 800;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, .16);
-            transition: all .2s ease;
-            white-space: nowrap;
-        }
-
-        #tab-overview .overview-detail-hint::after {
-            content: "⌄";
-            font-size: 16px;
-            line-height: 10px;
-            transition: transform .2s ease;
-        }
-
-        #tab-overview .overview-detail-group:hover .overview-detail-hint {
-            background: #4338ca;
-            border-color: #4338ca;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(79, 70, 229, .22);
-        }
-
-        #tab-overview .overview-detail-group[open] .overview-detail-hint {
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
             background: #fff;
+        }
+
+        #tab-overview .cb-detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        #tab-overview .cb-detail-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            overflow-wrap: anywhere;
+        }
+
+        #tab-overview .cb-detail-qty {
+            flex-shrink: 0;
+            font-size: 15px;
+            font-weight: 800;
             color: #4f46e5;
-            border-color: #c7d2fe;
-            box-shadow: none;
         }
 
-        #tab-overview .overview-detail-group[open] .overview-detail-hint {
-            font-size: 0;
+        #tab-overview .cb-detail-qty small {
+            font-size: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-left: 3px;
         }
 
-        #tab-overview .overview-detail-group[open] .overview-detail-hint::before {
-            content: "Tutup detail";
-            font-size: 11px;
+        #tab-overview .cb-detail-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: #eef2ff;
+            overflow: hidden;
         }
 
-        #tab-overview .overview-detail-group[open] .overview-detail-hint::after {
-            content: "⌃";
-            font-size: 16px;
+        #tab-overview .cb-detail-bar>span {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: #6366f1;
         }
 
-        @media (max-width:640px) {
-            #tab-overview .overview-detail-group>summary {
-                padding: 12px;
-                gap: 10px;
-            }
+        #tab-overview .cb-detail-item.is-zero .cb-detail-qty {
+            color: #cbd5e1;
+        }
 
-            #tab-overview .overview-detail-group>summary>span:first-child {
-                font-size: 12px;
-            }
-
-            #tab-overview .overview-detail-hint {
-                padding: 8px 10px;
-                font-size: 10px;
-            }
-
-            #tab-overview .overview-detail-group[open] .overview-detail-hint::before {
-                font-size: 10px;
-            }
+        #tab-overview .cb-detail-empty {
+            grid-column: 1 / -1;
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
         }
 
         /* Ringkasan Admin: accordion ringkas untuk semua bagian detail. */
@@ -4754,52 +4697,19 @@
                     </div>
                 </div>
             </div>
-            <details class="overview-detail-group rounded-2xl border border-slate-200 bg-white/70 shadow-sm">
-                <summary
-                    class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer list-none font-bold text-sm text-slate-700 hover:bg-slate-50 rounded-2xl">
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-chart-column text-indigo-600"></i>
-                        Detail Grafik Kiriman Cabang</span>
-                    <span class="overview-detail-hint text-xs font-semibold text-indigo-600">Buka grafik</span>
-                </summary>
-                <div class="px-3 pb-3 md:px-4 md:pb-4 space-y-4">
-                    <!-- TREN KIRIMAN VIDEO PER BULAN (SELURUH CABANG, REALTIME) -->
-                    <div class="glass-card p-6 md:p-8 rounded-3xl shadow-sm">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-1">
-                            <div>
-                                <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                    Tren Kiriman Video per Bulan (Seluruh Cabang)
-                                    <span
-                                        class="flex items-center gap-1 text-[10px] font-extrabold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> LIVE
-                                    </span>
-                                </h4>
-                                <p class="text-xs text-slate-400 mt-1">Target dihitung dari 2 video/bulan per cabang.
-                                    Grafik ini
-                                    mengikuti Filter Cabang di atas, namun menampilkan seluruh bulan yang ada datanya
-                                    (tidak
-                                    terpengaruh Filter Bulan).</p>
-                            </div>
-                            <span
-                                class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border bg-slate-50 text-slate-500 border-slate-200"
-                                id="cb-trend-bulan-berjalan-badge">Memuat
-                                status bulan berjalan...</span>
-                        </div>
-                        <div class="h-[300px] mt-3"><canvas id="cb-chartTrendBulanan"></canvas></div>
+            <div class="glass-card p-5 md:p-6 rounded-3xl shadow-sm" id="cb-detail-kiriman-cabang">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i
+                                class="fa-solid fa-chart-column text-indigo-600"></i> Detail Grafik Kiriman Cabang</h4>
+                        <p class="text-xs text-slate-400 mt-1" id="cb-detail-subtitle">Jumlah kiriman per cabang.</p>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm lg:col-span-2">
-                            <h4 class="text-sm font-bold text-slate-800 mb-2">Grafik Jumlah Kiriman Per Cabang</h4>
-                            <div class="h-[340px]"><canvas id="cb-chartKiriman"></canvas></div>
-                        </div>
-                        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm flex flex-col">
-                            <h4 class="text-sm font-bold text-slate-800 mb-2">Distribusi Grade Evaluasi</h4>
-                            <div class="flex-1 relative flex items-center justify-center"><canvas
-                                    id="cb-chartGrade"></canvas>
-                            </div>
-                        </div>
-                    </div>
+                    <span
+                        class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border bg-indigo-50 text-indigo-600 border-indigo-200"
+                        id="cb-detail-total-badge">Total: 0 video</span>
                 </div>
-            </details>
+                <div class="cb-detail-list" id="cb-detail-list"></div>
+            </div>
             <div class="border-t border-slate-200/70"></div>
             <!-- ===== SECTION: DATA CUSTOMER PROFILE ===== -->
             <div class="flex items-center gap-3 px-1">
@@ -9439,8 +9349,6 @@
            Semua id memakai prefix "cb-"
         =================================================================== */
         let cbListEvaluasiGlobal = [];
-        let cbMyChart = null;
-        let cbMyGradeChart = null;
 
         // ==== BARU: populate dropdown "Nama Cabang" pada form Tambah/Edit dari daftar
         // nama cabang yang sudah ada di data (dinamis, mengikuti data Supabase saat ini). ====
@@ -9496,7 +9404,6 @@
             const rekapCabang = {};
             labelsCabang.forEach(c => rekapCabang[c] = 0);
             let countDone = 0, countWip = 0, countReject = 0, countFootage = 0;
-            const gradeCounts = {};
 
             filteredData.forEach(item => {
                 const namaCabang = (item.Cabang || item.cabang).trim();
@@ -9508,8 +9415,6 @@
                 else if (segmen.includes('REJECT') || segmen.includes('TOLAK')) countReject++;
                 else if (segmen.includes('FOOTAGE')) countFootage++;
 
-                let grade = normalizeGrade(item.Grade || item.grade) || 'Belum Dinilai';
-                gradeCounts[grade] = (gradeCounts[grade] || 0) + 1;
             });
 
             document.getElementById('cb-card-total-kiriman').innerText = filteredData.length;
@@ -9518,38 +9423,7 @@
             document.getElementById('cb-card-reject').innerText = countReject;
             document.getElementById('cb-card-footage').innerText = countFootage;
 
-            let chartLabels = labelsCabang;
-            let chartValues = labelsCabang.map(c => rekapCabang[c]);
-            if (selectedCabangFilter !== 'all') {
-                chartLabels = [selectedCabangFilter];
-                chartValues = [rekapCabang[selectedCabangFilter] || 0];
-            }
-            const barColors = chartLabels.map((_, index) => COLOR_PALETTE[index % COLOR_PALETTE.length]);
-
-            const ctx = document.getElementById('cb-chartKiriman').getContext('2d');
-            if (cbMyChart) cbMyChart.destroy();
-            cbMyChart = new Chart(ctx, {
-                type: 'bar',
-                data: { labels: chartLabels, datasets: [{ label: 'Jumlah Kiriman', data: chartValues, backgroundColor: barColors, borderRadius: 8, borderSkipped: false, barThickness: 'flex', maxBarThickness: 45 }] },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10 }, datalabels: { anchor: 'end', align: 'top', color: '#475569', font: { weight: 'bold', size: 11 }, formatter: (v) => v } },
-                    scales: { y: { beginAtZero: true, suggestedMax: 10, ticks: { precision: 0, color: '#64748b' }, grid: { color: 'rgba(226, 232, 240, 0.6)' } }, x: { ticks: { color: '#64748b' }, grid: { display: false } } }
-                }
-            });
-
-            const gradeLabels = Object.keys(gradeCounts);
-            const gradeValues = Object.values(gradeCounts);
-            const gradeColors = ['#10b981', '#f59e0b', '#ef4444', '#6366f1', '#8b5cf6', '#cbd5e1'];
-            const ctxGrade = document.getElementById('cb-chartGrade').getContext('2d');
-            if (cbMyGradeChart) cbMyGradeChart.destroy();
-            cbMyGradeChart = new Chart(ctxGrade, {
-                type: 'doughnut',
-                data: { labels: gradeLabels, datasets: [{ data: gradeValues, backgroundColor: gradeColors.slice(0, gradeLabels.length), borderWidth: 2, borderColor: '#ffffff' }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: '600' } } }, tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10 }, datalabels: { display: false } }, cutout: '65%' }
-            });
-
-            cbRenderTrendBulanan(dataCabangOnly, selectedCabangFilter, labelsCabang.length);
+            cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filteredData.length);
         }
         async function ovRefreshSharedDashboardFilters() {
             await cbRenderDashboardAndChart();
@@ -9559,113 +9433,35 @@
         document.getElementById('cb-filter-bulan').addEventListener('change', ovRefreshSharedDashboardFilters);
         document.getElementById('cb-filter-cabang-dashboard').addEventListener('change', ovRefreshSharedDashboardFilters);
 
-        let cbMyTrendChart = null;
+        // Detail Grafik Kiriman Cabang: nama cabang + kuantitas kiriman, mengikuti Filter Bulan & Cabang.
+        function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman) {
+            const listEl = document.getElementById('cb-detail-list');
+            if (!listEl) return;
 
-        function cbRenderTrendBulanan(dataCabangOnly, selectedCabangFilter, jumlahCabangAktif) {
-            let dataUntukTrend = dataCabangOnly;
-            if (selectedCabangFilter !== 'all') {
-                dataUntukTrend = dataCabangOnly.filter(item => (item.Cabang || item.cabang || '').trim() === selectedCabangFilter);
-            }
+            const namaBulan = filterBulanVal === 'all' ? null : (CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal);
+            const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
+                .map(nama => ({ nama, qty: rekapCabang[nama] || 0 }))
+                .sort((x, y) => y.qty - x.qty || x.nama.localeCompare(y.nama));
+            const maxQty = Math.max(1, ...daftar.map(d => d.qty));
 
-            const rekapBulan = {};
-            dataUntukTrend.forEach(item => {
-                const ym = cbGetYearMonthFromItem(item);
-                if (!ym) return;
-                rekapBulan[ym.key] = (rekapBulan[ym.key] || 0) + 1;
-            });
+            document.getElementById('cb-detail-subtitle').textContent = namaBulan
+                ? `Jumlah kiriman tiap cabang pada bulan ${namaBulan}.`
+                : 'Jumlah kiriman tiap cabang untuk seluruh bulan.';
+            document.getElementById('cb-detail-total-badge').textContent =
+                `${namaBulan ? namaBulan : 'Semua Bulan'}: ${totalKiriman} video`;
 
-            const targetPerBulan = selectedCabangFilter === 'all'
-                ? CB_TARGET_PER_CABANG_PER_BULAN * Math.max(jumlahCabangAktif, 1)
-                : CB_TARGET_PER_CABANG_PER_BULAN;
-
-            // ================================================================
-            // Tampilkan SEMUA bulan dari Januari sampai bulan berjalan.
-            // Bulan tanpa kiriman tetap dibuat dengan nilai 0.
-            // Contoh pada September: Jan, Feb, Mar, Apr, Mei, Jun, Jul, Ags, Sep.
-            // ================================================================
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth() + 1;
-
-            const sortedKeys = [];
-            for (let month = 1; month <= currentMonth; month++) {
-                sortedKeys.push(`${currentYear}-${String(month).padStart(2, '0')}`);
-            }
-
-            const labels = sortedKeys.map(k => {
-                const [y, m] = k.split('-');
-                return `${CB_NAMA_BULAN_MAP[m] || m} ${y}`;
-            });
-
-            // Bulan tanpa data = 0, sehingga tidak pernah lompat.
-            const values = sortedKeys.map(k => rekapBulan[k] || 0);
-            const barColors = values.map(v => v >= targetPerBulan ? '#10b981' : '#6366f1');
-            const targetLine = sortedKeys.map(() => targetPerBulan);
-
-            const badgeEl = document.getElementById('cb-trend-bulan-berjalan-badge');
-            const bulanBerjalanKey = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
-            const namaBulanBerjalan = CB_NAMA_BULAN_MAP[String(currentMonth).padStart(2, '0')] || String(currentMonth);
-            const nilaiBulanBerjalan = rekapBulan[bulanBerjalanKey] || 0;
-            const tercapaiBulanBerjalan = nilaiBulanBerjalan >= targetPerBulan;
-
-            badgeEl.innerText = `Bulan Berjalan: ${namaBulanBerjalan} ${currentYear} — ${nilaiBulanBerjalan}/${targetPerBulan} video${tercapaiBulanBerjalan ? ' ✔ Tercapai' : ''}`;
-            badgeEl.className = `shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border ${tercapaiBulanBerjalan ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`;
-
-            const ctxTrend = document.getElementById('cb-chartTrendBulanan').getContext('2d');
-            if (cbMyTrendChart) cbMyTrendChart.destroy();
-
-            if (sortedKeys.length === 0) {
-                cbMyTrendChart = null;
-                ctxTrend.clearRect(0, 0, ctxTrend.canvas.width, ctxTrend.canvas.height);
+            if (daftar.length === 0) {
+                listEl.innerHTML = '<div class="cb-detail-empty">Belum ada data cabang.</div>';
                 return;
             }
-
-            cbMyTrendChart = new Chart(ctxTrend, {
-                data: {
-                    labels,
-                    datasets: [
-                        {
-                            type: 'bar',
-                            label: 'Jumlah Kiriman',
-                            data: values,
-                            backgroundColor: barColors,
-                            borderRadius: 8,
-                            borderSkipped: false,
-                            maxBarThickness: 46,
-                            order: 2
-                        },
-                        {
-                            type: 'line',
-                            label: `Target (${targetPerBulan} video/bulan)`,
-                            data: targetLine,
-                            borderColor: '#f59e0b',
-                            borderDash: [6, 4],
-                            borderWidth: 2,
-                            pointRadius: 0,
-                            fill: false,
-                            tension: 0,
-                            order: 1,
-                            datalabels: { display: false }
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { boxWidth: 12, font: { size: 11, weight: '600' } }
-                        },
-                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10 },
-                        datalabels: { anchor: 'end', align: 'top', color: '#475569', font: { weight: 'bold', size: 11 } }
-                    },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { precision: 0, color: '#64748b' }, grid: { color: 'rgba(226, 232, 240, 0.6)' } },
-                        x: { ticks: { color: '#64748b' }, grid: { display: false } }
-                    }
-                }
-            });
+            listEl.innerHTML = daftar.map(d => `
+                <div class="cb-detail-item${d.qty === 0 ? ' is-zero' : ''}">
+                    <div class="cb-detail-row">
+                        <span class="cb-detail-name">${String(d.nama).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</span>
+                        <span class="cb-detail-qty">${d.qty}<small>video</small></span>
+                    </div>
+                    <div class="cb-detail-bar"><span style="width:${(d.qty / maxQty) * 100}%"></span></div>
+                </div>`).join('');
         }
 
         async function cbMuatDataTabel() {
