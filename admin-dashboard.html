@@ -4650,7 +4650,7 @@
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
                     <div>
                         <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i
-                                class="fa-solid fa-chart-column text-indigo-600"></i> Detail Grafik Kiriman Cabang</h4>
+                                class="fa-solid fa-chart-column text-indigo-600"></i> Detail Grafik Kiriman Cabang <span class="text-[11px] font-semibold text-slate-400">(beserta klasifikasi video)</span></h4>
                         <p class="text-xs text-slate-400 mt-1" id="cb-detail-subtitle">Jumlah kiriman per cabang.</p>
                     </div>
                     <span
@@ -4659,25 +4659,13 @@
                 </div>
                 <div class="h-[360px]"><canvas id="cb-chartDetailKiriman"></canvas></div>
                 <div class="cb-detail-legend">
-                    <span><i style="background:#10b981"></i>Target tercapai</span>
-                    <span><i style="background:#f43f5e"></i>Belum tercapai</span>
-                    <span><i style="background:#f59e0b"></i>Garis target</span>
-                </div>
-            </div>
-            <div class="glass-card p-5 md:p-6 rounded-3xl shadow-sm" id="cb-klasifikasi-cabang">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i
-                                class="fa-solid fa-chart-simple text-indigo-600"></i> Klasifikasi Video per Cabang</h4>
-                        <p class="text-xs text-slate-400 mt-1" id="cb-klasifikasi-subtitle">Rincian OK, Reject, Footage dan WIP per cabang.</p>
-                    </div>
-                </div>
-                <div class="h-[380px]"><canvas id="cb-chartKlasifikasi"></canvas></div>
-                <div class="cb-detail-legend">
                     <span><i style="background:#10b981"></i>OK (Done)</span>
                     <span><i style="background:#f43f5e"></i>Reject</span>
                     <span><i style="background:#0ea5e9"></i>Footage</span>
                     <span><i style="background:#f59e0b"></i>WIP / Waiting List</span>
+                    <span><i style="background:#f59e0b;height:3px;border-radius:0"></i>Garis target</span>
+                    <span style="color:#059669;font-weight:700">Angka hijau = target tercapai</span>
+                    <span style="color:#e11d48;font-weight:700">Angka merah = belum tercapai</span>
                 </div>
             </div>
             <div class="border-t border-slate-200/70"></div>
@@ -9397,8 +9385,7 @@
             document.getElementById('cb-card-reject').innerText = countReject;
             document.getElementById('cb-card-footage').innerText = countFootage;
 
-            cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filteredData.length);
-            cbRenderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal);
+            cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filteredData.length, klasifikasiCabang);
         }
         async function ovRefreshSharedDashboardFilters() {
             await cbRenderDashboardAndChart();
@@ -9408,88 +9395,10 @@
         document.getElementById('cb-filter-bulan').addEventListener('change', ovRefreshSharedDashboardFilters);
         document.getElementById('cb-filter-cabang-dashboard').addEventListener('change', ovRefreshSharedDashboardFilters);
 
-        // Klasifikasi video per cabang: batang bertumpuk OK / Reject / Footage / WIP.
-        let cbKlasifikasiChart = null;
-        function cbRenderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal) {
-            const canvas = document.getElementById('cb-chartKlasifikasi');
-            if (!canvas) return;
-            const total = k => k.done + k.reject + k.footage + k.wip + k.lain;
-            const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
-                .map(nama => ({ nama, ...klasifikasiCabang[nama] }))
-                .filter(d => total(d) > 0)
-                .sort((x, y) => total(y) - total(x) || x.nama.localeCompare(y.nama));
-            const periode = filterBulanVal === 'all' ? 'seluruh bulan' : `bulan ${CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal}`;
-            document.getElementById('cb-klasifikasi-subtitle').textContent =
-                `Rincian status video tiap cabang (${periode}). Angka di atas batang = total kiriman.`;
-
-            if (cbKlasifikasiChart) { cbKlasifikasiChart.destroy(); cbKlasifikasiChart = null; }
-            if (daftar.length === 0) {
-                const c = canvas.getContext('2d');
-                c.clearRect(0, 0, canvas.width, canvas.height);
-                return;
-            }
-            const mk = (label, key, color) => ({
-                label, data: daftar.map(d => d[key]), backgroundColor: color, stack: 'k', maxBarThickness: 56,
-                datalabels: {
-                    color: '#fff', font: { weight: 'bold', size: 11 },
-                    display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
-                    formatter: v => v
-                }
-            });
-            const totalLabel = {
-                id: 'cbKlasTotal',
-                afterDatasetsDraw(chart) {
-                    const { ctx } = chart;
-                    const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
-                    ctx.save();
-                    ctx.fillStyle = '#334155';
-                    ctx.font = 'bold 12px sans-serif';
-                    ctx.textAlign = 'center';
-                    daftar.forEach((d, i) => {
-                        let top = Infinity, x = null;
-                        metas.forEach(m => { const el = m.data[i]; if (el && !m.hidden) { top = Math.min(top, el.y); x = el.x; } });
-                        if (x !== null) ctx.fillText(total(d), x, top - 6);
-                    });
-                    ctx.restore();
-                }
-            };
-            cbKlasifikasiChart = new Chart(canvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: daftar.map(d => d.nama),
-                    datasets: [
-                        mk('OK (Done)', 'done', '#10b981'),
-                        mk('Reject', 'reject', '#f43f5e'),
-                        mk('Footage', 'footage', '#0ea5e9'),
-                        mk('WIP / Waiting List', 'wip', '#f59e0b')
-                    ]
-                },
-                plugins: [totalLabel],
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    layout: { padding: { top: 20 } },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10,
-                            callbacks: {
-                                footer: items => `Total: ${total(daftar[items[0].dataIndex])} video`
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { stacked: true, grid: { display: false } },
-                        y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }
-                    }
-                }
-            });
-        }
-
         // Detail Grafik Kiriman Cabang: grafik batang per cabang + garis target.
         // Target: 2 video/bulan per cabang; untuk "Semua Bulan" = 2 x nomor bulan berjalan (mis. November = 22).
         let cbDetailChart = null;
-        function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman) {
+        function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman, klasifikasiCabang) {
             const canvas = document.getElementById('cb-chartDetailKiriman');
             if (!canvas) return;
 
@@ -9499,13 +9408,13 @@
             const target = semuaBulan ? CB_TARGET_PER_CABANG_PER_BULAN * bulanBerjalan : CB_TARGET_PER_CABANG_PER_BULAN;
 
             const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
-                .map(nama => ({ nama, qty: rekapCabang[nama] || 0 }))
+                .map(nama => ({ nama, qty: rekapCabang[nama] || 0, ...(klasifikasiCabang[nama] || { done: 0, reject: 0, footage: 0, wip: 0, lain: 0 }) }))
                 .sort((x, y) => y.qty - x.qty || x.nama.localeCompare(y.nama));
 
             const tercapai = daftar.filter(d => d.qty >= target).length;
             document.getElementById('cb-detail-subtitle').textContent = semuaBulan
-                ? `Kiriman kumulatif seluruh bulan per cabang. Target sampai bulan berjalan: ${target} video (2 video x ${bulanBerjalan} bulan).`
-                : `Kiriman bulan ${namaBulan} per cabang. Target minimal ${target} video/bulan.`;
+                ? `Kiriman kumulatif seluruh bulan per cabang, dirinci per klasifikasi. Target sampai bulan berjalan: ${target} video (2 video x ${bulanBerjalan} bulan).`
+                : `Kiriman bulan ${namaBulan} per cabang, dirinci per klasifikasi. Target minimal ${target} video/bulan.`;
             const badge = document.getElementById('cb-detail-total-badge');
             badge.textContent = `${tercapai}/${daftar.length} cabang tercapai · Total ${totalKiriman} video`;
             const semuaOk = daftar.length > 0 && tercapai === daftar.length;
@@ -9518,20 +9427,48 @@
                 return;
             }
 
+            const mk = (label, key, color) => ({
+                type: 'bar', label, data: daftar.map(d => d[key]), backgroundColor: color,
+                stack: 'k', maxBarThickness: 56, order: 2,
+                datalabels: {
+                    color: '#fff', font: { weight: 'bold', size: 11 },
+                    anchor: 'center', align: 'center',
+                    display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
+                    formatter: v => v
+                }
+            });
+            const totalLabel = {
+                id: 'cbDetailTotal',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
+                    ctx.save();
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.textAlign = 'center';
+                    daftar.forEach((d, i) => {
+                        let top = Infinity, x = null;
+                        metas.forEach((m, mi) => {
+                            if (chart.data.datasets[mi].type === 'line') return;
+                            const el = m.data[i];
+                            if (el && !m.hidden) { top = Math.min(top, el.y); x = el.x; }
+                        });
+                        if (x !== null) {
+                            ctx.fillStyle = d.qty >= target ? '#059669' : '#e11d48';
+                            ctx.fillText(d.qty, x, top - 6);
+                        }
+                    });
+                    ctx.restore();
+                }
+            };
+
             cbDetailChart = new Chart(canvas.getContext('2d'), {
                 data: {
                     labels: daftar.map(d => d.nama),
                     datasets: [
-                        {
-                            type: 'bar',
-                            label: 'Jumlah Kiriman',
-                            data: daftar.map(d => d.qty),
-                            backgroundColor: daftar.map(d => d.qty >= target ? '#10b981' : '#f43f5e'),
-                            borderRadius: 8,
-                            borderSkipped: false,
-                            maxBarThickness: 46,
-                            order: 2
-                        },
+                        mk('OK (Done)', 'done', '#10b981'),
+                        mk('Reject', 'reject', '#f43f5e'),
+                        mk('Footage', 'footage', '#0ea5e9'),
+                        mk('WIP / Waiting List', 'wip', '#f59e0b'),
                         {
                             type: 'line',
                             label: `Target (${target} video)`,
@@ -9547,27 +9484,27 @@
                         }
                     ]
                 },
+                plugins: [totalLabel],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: { padding: { top: 20 } },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
                             backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10,
-                            filter: item => item.datasetIndex === 0,
                             callbacks: {
-                                label: ctx => {
-                                    const v = ctx.parsed.y;
-                                    const status = v >= target ? 'Target tercapai' : `Kurang ${target - v} video`;
-                                    return [`Kiriman: ${v} video`, `Target: ${target} video`, status];
+                                footer: items => {
+                                    const d = daftar[items[0].dataIndex];
+                                    const status = d.qty >= target ? 'Target tercapai' : `Kurang ${target - d.qty} video`;
+                                    return [`Total: ${d.qty} video`, `Target: ${target} video`, status];
                                 }
                             }
-                        },
-                        datalabels: { anchor: 'end', align: 'top', color: '#475569', font: { weight: 'bold', size: 11 } }
+                        }
                     },
                     scales: {
-                        y: { beginAtZero: true, suggestedMax: target + 2, ticks: { precision: 0, color: '#64748b' }, grid: { color: 'rgba(226, 232, 240, 0.6)' } },
-                        x: { ticks: { color: '#64748b', maxRotation: 45, minRotation: 0 }, grid: { display: false } }
+                        y: { stacked: true, beginAtZero: true, suggestedMax: target + 2, ticks: { precision: 0, color: '#64748b' }, grid: { color: 'rgba(226, 232, 240, 0.6)' } },
+                        x: { stacked: true, ticks: { color: '#64748b', maxRotation: 45, minRotation: 0 }, grid: { display: false } }
                     }
                 }
             });
