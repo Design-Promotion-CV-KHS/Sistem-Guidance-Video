@@ -638,6 +638,27 @@
         </div>
       </div>
 
+      <!-- CONTAINER 2 GRAFIK -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm lg:col-span-2">
+          <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
+            <h4 class="text-sm font-bold text-slate-800">Grafik Jumlah Kiriman Per Cabang <span class="text-[11px] font-semibold text-slate-400">(beserta klasifikasi video)</span></h4>
+            <span id="target-kiriman-badge"
+              class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full border bg-slate-50 text-slate-500 border-slate-200">Memuat
+              target...</span>
+          </div>
+          <div class="h-[330px]">
+            <canvas id="chartKiriman"></canvas>
+          </div>
+        </div>
+        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm flex flex-col">
+          <h4 class="text-sm font-bold text-slate-800 mb-2">Distribusi Grade Evaluasi</h4>
+          <div class="flex-1 relative flex items-center justify-center">
+            <canvas id="chartGrade"></canvas>
+          </div>
+        </div>
+      </div>
+
       <!-- KARTU-KARTU STATISTIK -->
       <div class="space-y-4">
         <!-- Kartu Utama Kumulatif -->
@@ -768,28 +789,6 @@
           <canvas id="chartTrendBulanan"></canvas>
         </div>
       </div>
-
-      <!-- CONTAINER 2 GRAFIK -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm lg:col-span-2">
-          <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
-            <h4 class="text-sm font-bold text-slate-800">Grafik Jumlah Kiriman Per Cabang <span class="text-[11px] font-semibold text-slate-400">(beserta klasifikasi video)</span></h4>
-            <span id="target-kiriman-badge"
-              class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full border bg-slate-50 text-slate-500 border-slate-200">Memuat
-              target...</span>
-          </div>
-          <div class="h-[330px]">
-            <canvas id="chartKiriman"></canvas>
-          </div>
-        </div>
-        <div class="glass-card p-6 md:p-8 rounded-3xl relative h-[420px] shadow-sm flex flex-col">
-          <h4 class="text-sm font-bold text-slate-800 mb-2">Distribusi Grade Evaluasi</h4>
-          <div class="flex-1 relative flex items-center justify-center">
-            <canvas id="chartGrade"></canvas>
-          </div>
-        </div>
-      </div>
-
     </div>
 
 
