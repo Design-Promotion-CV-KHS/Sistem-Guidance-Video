@@ -4664,6 +4664,22 @@
                     <span><i style="background:#f59e0b"></i>Garis target</span>
                 </div>
             </div>
+            <div class="glass-card p-5 md:p-6 rounded-3xl shadow-sm" id="cb-klasifikasi-cabang">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i
+                                class="fa-solid fa-chart-simple text-indigo-600"></i> Klasifikasi Video per Cabang</h4>
+                        <p class="text-xs text-slate-400 mt-1" id="cb-klasifikasi-subtitle">Rincian OK, Reject, Footage dan WIP per cabang.</p>
+                    </div>
+                </div>
+                <div class="h-[380px]"><canvas id="cb-chartKlasifikasi"></canvas></div>
+                <div class="cb-detail-legend">
+                    <span><i style="background:#10b981"></i>OK (Done)</span>
+                    <span><i style="background:#f43f5e"></i>Reject</span>
+                    <span><i style="background:#0ea5e9"></i>Footage</span>
+                    <span><i style="background:#f59e0b"></i>WIP / Waiting List</span>
+                </div>
+            </div>
             <div class="border-t border-slate-200/70"></div>
             <!-- ===== SECTION: DATA CUSTOMER PROFILE ===== -->
             <div class="flex items-center gap-3 px-1">
@@ -9358,16 +9374,20 @@
             const rekapCabang = {};
             labelsCabang.forEach(c => rekapCabang[c] = 0);
             let countDone = 0, countWip = 0, countReject = 0, countFootage = 0;
+            const klasifikasiCabang = {};
+            labelsCabang.forEach(c => klasifikasiCabang[c] = { done: 0, reject: 0, footage: 0, wip: 0, lain: 0 });
 
             filteredData.forEach(item => {
                 const namaCabang = (item.Cabang || item.cabang).trim();
                 if (rekapCabang.hasOwnProperty(namaCabang)) rekapCabang[namaCabang]++;
 
                 const segmen = (item.Segmen || item.segmen || '').trim().toUpperCase();
-                if (segmen.includes('DONE')) countDone++;
-                else if (segmen.includes('WIP') || segmen.includes('WAITING')) countWip++;
-                else if (segmen.includes('REJECT') || segmen.includes('TOLAK')) countReject++;
-                else if (segmen.includes('FOOTAGE')) countFootage++;
+                const kc = klasifikasiCabang[namaCabang];
+                if (segmen.includes('DONE')) { countDone++; if (kc) kc.done++; }
+                else if (segmen.includes('WIP') || segmen.includes('WAITING')) { countWip++; if (kc) kc.wip++; }
+                else if (segmen.includes('REJECT') || segmen.includes('TOLAK')) { countReject++; if (kc) kc.reject++; }
+                else if (segmen.includes('FOOTAGE')) { countFootage++; if (kc) kc.footage++; }
+                else if (kc) kc.lain++;
 
             });
 
@@ -9378,6 +9398,7 @@
             document.getElementById('cb-card-footage').innerText = countFootage;
 
             cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filteredData.length);
+            cbRenderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal);
         }
         async function ovRefreshSharedDashboardFilters() {
             await cbRenderDashboardAndChart();
@@ -9387,8 +9408,86 @@
         document.getElementById('cb-filter-bulan').addEventListener('change', ovRefreshSharedDashboardFilters);
         document.getElementById('cb-filter-cabang-dashboard').addEventListener('change', ovRefreshSharedDashboardFilters);
 
+        // Klasifikasi video per cabang: batang bertumpuk OK / Reject / Footage / WIP.
+        let cbKlasifikasiChart = null;
+        function cbRenderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal) {
+            const canvas = document.getElementById('cb-chartKlasifikasi');
+            if (!canvas) return;
+            const total = k => k.done + k.reject + k.footage + k.wip + k.lain;
+            const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
+                .map(nama => ({ nama, ...klasifikasiCabang[nama] }))
+                .filter(d => total(d) > 0)
+                .sort((x, y) => total(y) - total(x) || x.nama.localeCompare(y.nama));
+            const periode = filterBulanVal === 'all' ? 'seluruh bulan' : `bulan ${CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal}`;
+            document.getElementById('cb-klasifikasi-subtitle').textContent =
+                `Rincian status video tiap cabang (${periode}). Angka di atas batang = total kiriman.`;
+
+            if (cbKlasifikasiChart) { cbKlasifikasiChart.destroy(); cbKlasifikasiChart = null; }
+            if (daftar.length === 0) {
+                const c = canvas.getContext('2d');
+                c.clearRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+            const mk = (label, key, color) => ({
+                label, data: daftar.map(d => d[key]), backgroundColor: color, stack: 'k', maxBarThickness: 56,
+                datalabels: {
+                    color: '#fff', font: { weight: 'bold', size: 11 },
+                    display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
+                    formatter: v => v
+                }
+            });
+            const totalLabel = {
+                id: 'cbKlasTotal',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
+                    ctx.save();
+                    ctx.fillStyle = '#334155';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.textAlign = 'center';
+                    daftar.forEach((d, i) => {
+                        let top = Infinity, x = null;
+                        metas.forEach(m => { const el = m.data[i]; if (el && !m.hidden) { top = Math.min(top, el.y); x = el.x; } });
+                        if (x !== null) ctx.fillText(total(d), x, top - 6);
+                    });
+                    ctx.restore();
+                }
+            };
+            cbKlasifikasiChart = new Chart(canvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: daftar.map(d => d.nama),
+                    datasets: [
+                        mk('OK (Done)', 'done', '#10b981'),
+                        mk('Reject', 'reject', '#f43f5e'),
+                        mk('Footage', 'footage', '#0ea5e9'),
+                        mk('WIP / Waiting List', 'wip', '#f59e0b')
+                    ]
+                },
+                plugins: [totalLabel],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: { padding: { top: 20 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10,
+                            callbacks: {
+                                footer: items => `Total: ${total(daftar[items[0].dataIndex])} video`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
         // Detail Grafik Kiriman Cabang: grafik batang per cabang + garis target.
-        // Target: 2 video/bulan per cabang; untuk "Semua Bulan" (setahun, kumulatif) = 2 x 12 = 24 video.
+        // Target: 2 video/bulan per cabang; untuk "Semua Bulan" = 2 x nomor bulan berjalan (mis. November = 22).
         let cbDetailChart = null;
         function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman) {
             const canvas = document.getElementById('cb-chartDetailKiriman');
@@ -9396,7 +9495,8 @@
 
             const semuaBulan = filterBulanVal === 'all';
             const namaBulan = semuaBulan ? null : (CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal);
-            const target = semuaBulan ? CB_TARGET_PER_CABANG_PER_BULAN * 12 : CB_TARGET_PER_CABANG_PER_BULAN;
+            const bulanBerjalan = new Date().getMonth() + 1;
+            const target = semuaBulan ? CB_TARGET_PER_CABANG_PER_BULAN * bulanBerjalan : CB_TARGET_PER_CABANG_PER_BULAN;
 
             const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
                 .map(nama => ({ nama, qty: rekapCabang[nama] || 0 }))
@@ -9404,7 +9504,7 @@
 
             const tercapai = daftar.filter(d => d.qty >= target).length;
             document.getElementById('cb-detail-subtitle').textContent = semuaBulan
-                ? `Kiriman kumulatif seluruh bulan per cabang. Target ${target} video/tahun (2 video x 12 bulan).`
+                ? `Kiriman kumulatif seluruh bulan per cabang. Target sampai bulan berjalan: ${target} video (2 video x ${bulanBerjalan} bulan).`
                 : `Kiriman bulan ${namaBulan} per cabang. Target minimal ${target} video/bulan.`;
             const badge = document.getElementById('cb-detail-total-badge');
             badge.textContent = `${tercapai}/${daftar.length} cabang tercapai · Total ${totalKiriman} video`;
