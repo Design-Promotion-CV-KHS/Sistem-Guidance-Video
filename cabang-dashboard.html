@@ -789,6 +789,13 @@
           </div>
         </div>
       </div>
+
+      <!-- KLASIFIKASI VIDEO PER CABANG -->
+      <div class="glass-card p-6 md:p-8 rounded-3xl shadow-sm">
+        <h4 class="text-sm font-bold text-slate-800">Klasifikasi Video per Cabang</h4>
+        <p class="text-xs text-slate-400 mt-1 mb-3" id="klasifikasi-subtitle">Rincian OK, Reject, Footage dan WIP per cabang.</p>
+        <div class="h-[380px]"><canvas id="chartKlasifikasi"></canvas></div>
+      </div>
     </div>
 
 
@@ -2092,6 +2099,8 @@
       let countReject = 0;
       let countFootage = 0;
       const gradeCounts = {};
+      const klasifikasiCabang = {};
+      labelsCabang.forEach(c => klasifikasiCabang[c] = { done: 0, reject: 0, footage: 0, wip: 0, lain: 0 });
 
       filteredData.forEach(item => {
         const namaCabang = (item.Cabang || item.cabang).trim();
@@ -2100,10 +2109,12 @@
         }
 
         const segmen = (item.Segmen || item.segmen || '').trim().toUpperCase();
-        if (segmen.includes('DONE')) countDone++;
-        else if (segmen.includes('WIP') || segmen.includes('WAITING')) countWip++;
-        else if (segmen.includes('REJECT') || segmen.includes('TOLAK')) countReject++;
-        else if (segmen.includes('FOOTAGE')) countFootage++;
+        const kc = klasifikasiCabang[namaCabang];
+        if (segmen.includes('DONE')) { countDone++; if (kc) kc.done++; }
+        else if (segmen.includes('WIP') || segmen.includes('WAITING')) { countWip++; if (kc) kc.wip++; }
+        else if (segmen.includes('REJECT') || segmen.includes('TOLAK')) { countReject++; if (kc) kc.reject++; }
+        else if (segmen.includes('FOOTAGE')) { countFootage++; if (kc) kc.footage++; }
+        else if (kc) kc.lain++;
 
         let grade = normalizeGradeCabang(item.Grade || item.grade) || 'Belum Dinilai';
         gradeCounts[grade] = (gradeCounts[grade] || 0) + 1;
@@ -2229,8 +2240,85 @@
         }
       });
 
+      renderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal);
       renderTrendBulanan(dataCabangOnly, selectedCabangFilter, labelsCabang.length);
       await renderCustomerProfileDashboardStats();
+    }
+
+    // Klasifikasi video per cabang: batang bertumpuk OK / Reject / Footage / WIP.
+    let klasifikasiChart = null;
+    function renderKlasifikasiCabang(labelsCabang, klasifikasiCabang, selectedCabangFilter, filterBulanVal) {
+      const canvas = document.getElementById('chartKlasifikasi');
+      if (!canvas) return;
+      const total = k => k.done + k.reject + k.footage + k.wip + k.lain;
+      const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
+        .map(nama => ({ nama, ...klasifikasiCabang[nama] }))
+        .filter(d => total(d) > 0)
+        .sort((x, y) => total(y) - total(x) || x.nama.localeCompare(y.nama));
+      const periode = filterBulanVal === 'all' ? 'seluruh bulan' : `bulan ${NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal}`;
+      document.getElementById('klasifikasi-subtitle').textContent =
+        `Rincian status video tiap cabang (${periode}). Angka di atas batang = total kiriman.`;
+
+      if (klasifikasiChart) { klasifikasiChart.destroy(); klasifikasiChart = null; }
+      if (daftar.length === 0) {
+        const c = canvas.getContext('2d');
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const mk = (label, key, color) => ({
+        label, data: daftar.map(d => d[key]), backgroundColor: color, stack: 'k', maxBarThickness: 56,
+        datalabels: {
+          color: '#fff', font: { weight: 'bold', size: 11 },
+          display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
+          formatter: v => v
+        }
+      });
+      const totalLabel = {
+        id: 'klasTotal',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
+          ctx.save();
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          daftar.forEach((d, i) => {
+            let top = Infinity, x = null;
+            metas.forEach(m => { const el = m.data[i]; if (el && !m.hidden) { top = Math.min(top, el.y); x = el.x; } });
+            if (x !== null) ctx.fillText(total(d), x, top - 6);
+          });
+          ctx.restore();
+        }
+      };
+      klasifikasiChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: daftar.map(d => d.nama),
+          datasets: [
+            mk('OK (Done)', 'done', '#10b981'),
+            mk('Reject', 'reject', '#f43f5e'),
+            mk('Footage', 'footage', '#0ea5e9'),
+            mk('WIP / Waiting List', 'wip', '#f59e0b')
+          ]
+        },
+        plugins: [totalLabel],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 20 } },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: '600' } } },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 10,
+              callbacks: { footer: items => `Total: ${total(daftar[items[0].dataIndex])} video` }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#64748b' } },
+            y: { stacked: true, beginAtZero: true, ticks: { precision: 0, color: '#64748b' } }
+          }
+        }
+      });
     }
 
     function renderTrendBulanan(dataCabangOnly, selectedCabangFilter, jumlahCabangAktif) {
