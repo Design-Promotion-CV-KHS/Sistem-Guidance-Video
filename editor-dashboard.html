@@ -1403,6 +1403,23 @@
 
         <!-- FILTER TABEL CRUD -->
         <div class="flex flex-wrap items-center gap-3">
+          <div class="filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5 flex-1 min-w-[260px] max-w-[520px]">
+            <div class="w-7 h-7 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col flex-1 min-w-0">
+              <label for="crud-filter-search"
+                class="text-[9px] font-extrabold text-rose-500 uppercase tracking-widest">Cari</label>
+              <input type="text" id="crud-filter-search" autocomplete="off"
+                placeholder="Cari judul video, editor, bulan, musim..."
+                class="text-xs font-bold text-gray-800 bg-transparent outline-none mt-0.5 w-full" />
+            </div>
+            <button type="button" id="crud-search-clear" title="Hapus pencarian"
+              class="hidden w-6 h-6 rounded-full text-gray-300 hover:text-gray-500 hover:bg-gray-100 items-center justify-center shrink-0 text-base leading-none">&times;</button>
+          </div>
           <div class="filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5">
             <div class="w-7 h-7 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3819,8 +3836,16 @@
       return {
         tahun: v('crud-filter-tahun'), bulan: v('crud-filter-bulan'),
         statusEdit: v('crud-filter-status-edit'), statusUpload: v('crud-filter-status-upload'),
-        editor: v('crud-filter-editor')
+        editor: v('crud-filter-editor'),
+        search: (document.getElementById('crud-filter-search')?.value || '').trim().toLowerCase()
       };
+    }
+    // Pencarian teks bebas: judul, editor, bulan, tahun, prioritas, status, musim, tanggal.
+    function cocokPencarianCrud(item, q) {
+      if (!q) return true;
+      const kolom = ['judul', 'editor', 'bulan', 'tahun', 'prioritas', 'statusEdit', 'statusUpload', 'musim', 'dueDate', 'targetUpload'];
+      const teks = kolom.map(k => COLUMN_MAP[k] ? String(item[COLUMN_MAP[k]] ?? '') : '').join(' ').toLowerCase();
+      return q.split(/\s+/).filter(Boolean).every(kata => teks.includes(kata));
     }
     // abaikan: kunci filter yang dilewati (untuk menghitung jumlah per opsi dropdown)
     function cocokFilterCrud(item, f, abaikan) {
@@ -3839,6 +3864,10 @@
     function resetFilterCrud() {
       ['crud-filter-tahun', 'crud-filter-bulan', 'crud-filter-status-edit', 'crud-filter-status-upload', 'crud-filter-editor']
         .forEach(id => { const el = document.getElementById(id); if (el) el.value = 'all'; });
+      const searchEl = document.getElementById('crud-filter-search');
+      if (searchEl) searchEl.value = '';
+      const clearEl = document.getElementById('crud-search-clear');
+      if (clearEl) { clearEl.classList.add('hidden'); clearEl.classList.remove('flex'); }
       renderCrudTable();
     }
 
@@ -3963,6 +3992,19 @@
     ['crud-filter-status-edit', 'crud-filter-status-upload', 'crud-filter-editor', 'crud-filter-tahun', 'crud-filter-bulan'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', renderCrudTable);
     });
+    // Search tidak perlu membangun ulang dropdown, cukup gambar ulang baris tabel.
+    (function () {
+      const input = document.getElementById('crud-filter-search');
+      const clearBtn = document.getElementById('crud-search-clear');
+      const sinkron = () => {
+        if (!clearBtn) return;
+        const ada = !!input.value;
+        clearBtn.classList.toggle('hidden', !ada);
+        clearBtn.classList.toggle('flex', ada);
+      };
+      input?.addEventListener('input', () => { sinkron(); gambarBarisCrud(); });
+      clearBtn?.addEventListener('click', () => { input.value = ''; sinkron(); gambarBarisCrud(); input.focus(); });
+    })();
 
     function gambarBarisCrud() {
       const tbody = document.getElementById('crud-body');
@@ -3977,7 +4019,7 @@
       const f = bacaFilterCrud();
       let barisTerfilter = planningRawGlobal
         .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => cocokFilterCrud(item, f));
+        .filter(({ item }) => cocokFilterCrud(item, f) && cocokPencarianCrud(item, f.search));
 
       barisTerfilter = urutkanIndeksBerdasarkanBulan(barisTerfilter);
 
