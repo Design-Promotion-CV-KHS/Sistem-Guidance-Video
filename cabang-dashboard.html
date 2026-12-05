@@ -503,6 +503,11 @@
           </svg>
           Grafik & Statistik
         </button>
+        <button onclick="switchTab('workflow-produksi')" id="nav-workflow-produksi"
+          class="w-full flex items-center gap-3.5 text-left py-3 px-4 hover:bg-slate-800/60 rounded-2xl text-sm font-medium text-slate-300 transition-all duration-300 hover:text-white hover:scale-[1.02]">
+          <i class="fas fa-film w-5 text-center text-slate-400"></i>
+          Workflow Produksi
+        </button>
         <button onclick="switchTab('evaluasi')" id="nav-evaluasi"
           class="w-full flex items-center gap-3.5 text-left py-3 px-4 hover:bg-slate-800/60 rounded-2xl text-sm font-medium text-slate-300 transition-all duration-300 hover:text-white hover:scale-[1.02]">
           <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -793,6 +798,895 @@
 
 
     <!-- KONTEN TAB 2: HASIL EVALUASI -->
+        <!-- ============ TAB: WORKFLOW PRODUKSI ============ -->
+        <style>
+            #tab-workflow-produksi {
+                --wp-primary: #4f46e5;
+                --wp-dark: #4338ca;
+                --wp-soft: #eef2ff;
+                --wp-border: #c7d2fe;
+                --wp-ink: #0f172a;
+                --wp-muted: #64748b;
+            }
+
+            /* ---------- poster header ---------- */
+            #tab-workflow-produksi .wp-banner {
+                position: relative;
+                overflow: hidden;
+                border-radius: 28px;
+                padding: 30px 34px;
+                color: #fff;
+                text-align: center;
+                background:
+                    radial-gradient(700px 240px at 100% 0%, rgba(165, 180, 252, .35), transparent 60%),
+                    radial-gradient(500px 240px at 0% 100%, rgba(129, 140, 248, .35), transparent 60%),
+                    linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+                box-shadow: 0 22px 44px -22px rgba(67, 56, 202, .7);
+            }
+
+            #tab-workflow-produksi .wp-banner::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px);
+                background-size: 18px 18px;
+                pointer-events: none;
+            }
+
+            #tab-workflow-produksi .wp-banner>* {
+                position: relative;
+                z-index: 1;
+            }
+
+            #tab-workflow-produksi .wp-banner h3 {
+                font-size: clamp(24px, 4vw, 38px);
+                line-height: 1.1;
+                font-weight: 900;
+                letter-spacing: .01em;
+                text-transform: uppercase;
+            }
+
+            #tab-workflow-produksi .wp-banner h3 span {
+                color: #a5b4fc;
+            }
+
+            #tab-workflow-produksi .wp-banner p {
+                margin-top: 8px;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: .2em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, .8);
+            }
+
+            #tab-workflow-produksi .wp-actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin-top: 18px;
+            }
+
+            #tab-workflow-produksi .wp-play {
+                border: 0;
+                cursor: pointer;
+                font-weight: 800;
+                font-size: 13px;
+                padding: 10px 20px;
+                border-radius: 999px;
+                color: #312e81;
+                background: #fff;
+                box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .5);
+                transition: transform .2s;
+            }
+
+            #tab-workflow-produksi .wp-play:hover {
+                transform: translateY(-2px) scale(1.04);
+            }
+
+            #tab-workflow-produksi .wp-hint {
+                font-size: 12px;
+                font-weight: 700;
+                color: #c7d2fe;
+            }
+
+            #tab-workflow-produksi .wp-hint i {
+                margin-right: 6px;
+                animation: wpTap 1.6s ease-in-out infinite;
+            }
+
+            @keyframes wpTap {
+
+                0%,
+                100% {
+                    transform: translateY(0)
+                }
+
+                50% {
+                    transform: translateY(3px)
+                }
+            }
+
+            /* ---------- poster flow ---------- */
+            #tab-workflow-produksi .wp-flow {
+                --a: 46px;
+                padding: 6px 2px;
+            }
+
+            #tab-workflow-produksi .wp-row {
+                --w: calc((100% - (var(--c) - 1) * var(--a)) / var(--c));
+                display: flex;
+                align-items: stretch;
+            }
+
+            #tab-workflow-produksi .wp-card {
+                --ac: #4f46e5;
+                position: relative;
+                flex: 0 0 var(--w);
+                min-width: 0;
+                text-align: center;
+                background: #fff;
+                border: 2px solid #e2e8f0;
+                border-radius: 24px;
+                padding: 34px 14px 16px;
+                cursor: pointer;
+                box-shadow: 0 10px 22px -14px rgba(15, 23, 42, .35);
+                transition: transform .25s, box-shadow .25s, border-color .25s;
+                animation: wpIn .5s ease both;
+                animation-delay: calc(var(--i) * 45ms);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            @keyframes wpIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px) scale(.96)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none
+                }
+            }
+
+            #tab-workflow-produksi .wp-card:hover,
+            #tab-workflow-produksi .wp-card:focus-visible {
+                transform: translateY(-5px);
+                border-color: var(--ac);
+                box-shadow: 0 22px 34px -16px color-mix(in srgb, var(--ac) 55%, transparent);
+                outline: none;
+            }
+
+            #tab-workflow-produksi .wp-card.glow {
+                border-color: var(--ac);
+                transform: translateY(-5px) scale(1.04);
+                box-shadow: 0 0 0 6px color-mix(in srgb, var(--ac) 22%, transparent), 0 22px 34px -16px color-mix(in srgb, var(--ac) 60%, transparent);
+            }
+
+            #tab-workflow-produksi .wp-badge {
+                position: absolute;
+                top: -18px;
+                left: 50%;
+                transform: translateX(-50%);
+                min-width: 46px;
+                height: 46px;
+                padding: 0 8px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-size: 24px;
+                font-weight: 900;
+                line-height: 1;
+                color: #fff;
+                background: linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 60%, #fff));
+                box-shadow: 0 0 0 5px #fff, 0 10px 18px -6px color-mix(in srgb, var(--ac) 70%, transparent);
+            }
+
+            #tab-workflow-produksi .wp-ico {
+                width: 64px;
+                height: 64px;
+                border-radius: 20px;
+                display: grid;
+                place-items: center;
+                font-size: 27px;
+                color: var(--ac);
+                background: color-mix(in srgb, var(--ac) 11%, #fff);
+                transition: all .3s;
+            }
+
+            #tab-workflow-produksi .wp-card:hover .wp-ico,
+            #tab-workflow-produksi .wp-card.glow .wp-ico {
+                background: var(--ac);
+                color: #fff;
+                transform: rotate(-7deg) scale(1.08);
+            }
+
+            #tab-workflow-produksi .wp-card h4 {
+                margin-top: 12px;
+                font-size: 13px;
+                line-height: 1.35;
+                font-weight: 800;
+                color: var(--wp-ink);
+            }
+
+            #tab-workflow-produksi .wp-card small {
+                margin-top: auto;
+                padding-top: 10px;
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+            }
+
+            #tab-workflow-produksi .wp-ppl {
+                display: flex;
+                gap: 4px;
+                margin-top: 8px;
+                color: var(--ac);
+                font-size: 12px;
+            }
+
+            #tab-workflow-produksi .wp-loop {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-size: 11px;
+                color: #b45309;
+                background: #fef3c7;
+            }
+
+            #tab-workflow-produksi .wp-loop i {
+                animation: wpSpin 3s linear infinite;
+            }
+
+            @keyframes wpSpin {
+                to {
+                    transform: rotate(360deg)
+                }
+            }
+
+            #tab-workflow-produksi .wp-card.seen::after {
+                content: "\f00c";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                width: 20px;
+                height: 20px;
+                display: grid;
+                place-items: center;
+                font-size: 10px;
+                color: #fff;
+                background: #22c55e;
+                border-radius: 50%;
+            }
+
+            /* arrows between cards */
+            #tab-workflow-produksi .wp-arrow {
+                flex: 0 0 var(--a);
+                align-self: center;
+                position: relative;
+                height: 22px;
+            }
+
+            #tab-workflow-produksi .wp-arrow::before {
+                content: "";
+                position: absolute;
+                left: 4px;
+                right: 14px;
+                top: 9px;
+                height: 4px;
+                border-radius: 4px;
+                background: repeating-linear-gradient(90deg, #6366f1 0 8px, transparent 8px 14px);
+                background-size: 14px 4px;
+                animation: wpFlowX .7s linear infinite;
+            }
+
+            #tab-workflow-produksi .wp-arrow::after {
+                content: "";
+                position: absolute;
+                right: 2px;
+                top: 3px;
+                border-left: 14px solid #4f46e5;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                animation: wpNudgeX 1s ease-in-out infinite;
+            }
+
+            @keyframes wpFlowX {
+                to {
+                    background-position: 14px 0
+                }
+            }
+
+            @keyframes wpNudgeX {
+
+                0%,
+                100% {
+                    transform: translateX(0)
+                }
+
+                50% {
+                    transform: translateX(3px)
+                }
+            }
+
+            #tab-workflow-produksi .wp-arrow.on::before {
+                background: repeating-linear-gradient(90deg, #f59e0b 0 8px, transparent 8px 14px);
+            }
+
+            #tab-workflow-produksi .wp-arrow.on::after {
+                border-left-color: #f59e0b;
+            }
+
+            /* S-shaped connector between rows */
+            #tab-workflow-produksi .wp-turn {
+                --w: calc((100% - (var(--c) - 1) * var(--a)) / var(--c));
+                position: relative;
+                height: 52px;
+            }
+
+            #tab-workflow-produksi .wp-turn .h,
+            #tab-workflow-produksi .wp-turn .vr,
+            #tab-workflow-produksi .wp-turn .vl {
+                position: absolute;
+            }
+
+            #tab-workflow-produksi .wp-turn .h {
+                top: 24px;
+                height: 4px;
+                left: calc(var(--w) * .2);
+                right: calc(var(--w) * .8);
+                background: repeating-linear-gradient(90deg, #6366f1 0 8px, transparent 8px 14px);
+                background-size: 14px 4px;
+                animation: wpFlowX .7s linear infinite reverse;
+            }
+
+            #tab-workflow-produksi .wp-turn .vr,
+            #tab-workflow-produksi .wp-turn .vl {
+                width: 4px;
+                margin-left: -2px;
+                background: repeating-linear-gradient(180deg, #6366f1 0 8px, transparent 8px 14px);
+                background-size: 4px 14px;
+                animation: wpFlowY .7s linear infinite;
+            }
+
+            #tab-workflow-produksi .wp-turn .vr {
+                left: calc(100% - var(--w) * .8);
+                top: 0;
+                height: 26px;
+            }
+
+            #tab-workflow-produksi .wp-turn .vl {
+                left: calc(var(--w) * .2);
+                top: 24px;
+                height: 28px;
+            }
+
+            #tab-workflow-produksi .wp-turn .vl::after {
+                content: "";
+                position: absolute;
+                left: -6px;
+                bottom: -4px;
+                border-top: 12px solid #4f46e5;
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+            }
+
+            #tab-workflow-produksi .wp-turn.one .h {
+                display: none;
+            }
+
+            #tab-workflow-produksi .wp-turn.one .vr {
+                display: none;
+            }
+
+            #tab-workflow-produksi .wp-turn.one .vl {
+                top: 0;
+                height: 52px;
+            }
+
+            @keyframes wpFlowY {
+                to {
+                    background-position: 0 14px
+                }
+            }
+
+            /* legend + goals */
+            #tab-workflow-produksi .wp-legend {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            #tab-workflow-produksi .wp-legend span {
+                font-size: 11px;
+                font-weight: 700;
+                color: #475569;
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                padding: 5px 11px;
+                border-radius: 999px;
+                display: inline-flex;
+                gap: 6px;
+                align-items: center;
+            }
+
+            #tab-workflow-produksi .wp-legend span i {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: var(--ac);
+            }
+
+            #tab-workflow-produksi .wp-goals {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 12px;
+                padding: 18px 20px;
+                border-radius: 24px;
+                color: #fff;
+                background: linear-gradient(135deg, #1e1b4b, #312e81);
+            }
+
+            #tab-workflow-produksi .wp-goal {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                padding: 8px 6px;
+            }
+
+            #tab-workflow-produksi .wp-goal>i {
+                width: 44px;
+                height: 44px;
+                flex: none;
+                border-radius: 14px;
+                display: grid;
+                place-items: center;
+                font-size: 18px;
+                color: #c7d2fe;
+                background: rgba(255, 255, 255, .1);
+            }
+
+            #tab-workflow-produksi .wp-goal b {
+                display: block;
+                font-size: 13px;
+                color: #c7d2fe;
+            }
+
+            #tab-workflow-produksi .wp-goal span {
+                font-size: 12px;
+                color: rgba(255, 255, 255, .85);
+                line-height: 1.4;
+            }
+
+            @media (max-width: 640px) {
+                #tab-workflow-produksi .wp-banner {
+                    padding: 22px 16px;
+                }
+            }
+
+            /* ---------- modal ---------- */
+            #wp-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 80;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                background: rgba(15, 23, 42, .55);
+                backdrop-filter: blur(4px);
+            }
+
+            #wp-modal.show {
+                display: flex;
+                animation: wpFade .2s ease;
+            }
+
+            @keyframes wpFade {
+                from {
+                    opacity: 0
+                }
+            }
+
+            #wp-modal .wp-card {
+                width: 100%;
+                max-width: 560px;
+                max-height: 90vh;
+                overflow: auto;
+                background: #fff;
+                border-radius: 28px;
+                box-shadow: 0 30px 70px -20px rgba(15, 23, 42, .5);
+                animation: wpPop .3s cubic-bezier(.2, .9, .3, 1.2);
+            }
+
+            @keyframes wpPop {
+                from {
+                    opacity: 0;
+                    transform: scale(.92) translateY(10px)
+                }
+            }
+
+            #wp-modal .wp-top {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 22px 24px;
+                color: #fff;
+                background: linear-gradient(135deg, #4338ca, #6366f1);
+                border-radius: 28px 28px 0 0;
+                position: relative;
+            }
+
+            #wp-modal .wp-top .wp-bigico {
+                width: 56px;
+                height: 56px;
+                flex: none;
+                border-radius: 18px;
+                display: grid;
+                place-items: center;
+                font-size: 22px;
+                background: rgba(255, 255, 255, .18);
+            }
+
+            #wp-modal .wp-top small {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: .1em;
+                text-transform: uppercase;
+                opacity: .8;
+            }
+
+            #wp-modal .wp-top h4 {
+                font-size: 17px;
+                line-height: 1.3;
+                font-weight: 800;
+                margin-top: 2px;
+                padding-right: 28px;
+            }
+
+            #wp-modal .wp-x {
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                width: 32px;
+                height: 32px;
+                border: 0;
+                border-radius: 50%;
+                cursor: pointer;
+                color: #fff;
+                background: rgba(255, 255, 255, .18);
+                transition: background .2s, transform .2s;
+            }
+
+            #wp-modal .wp-x:hover {
+                background: rgba(255, 255, 255, .32);
+                transform: rotate(90deg);
+            }
+
+            #wp-modal .wp-body {
+                padding: 22px 24px;
+                display: grid;
+                gap: 14px;
+            }
+
+            #wp-modal .wp-desc {
+                font-size: 14px;
+                line-height: 1.7;
+                color: #334155;
+            }
+
+            #wp-modal .wp-box {
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                padding: 12px 14px;
+            }
+
+            #wp-modal .wp-box h5 {
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                color: #4f46e5;
+                margin-bottom: 6px;
+            }
+
+            #wp-modal .wp-box p {
+                font-size: 13px;
+                font-weight: 600;
+                color: #1e293b;
+            }
+
+            #wp-modal .wp-pics {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            #wp-modal .wp-pic {
+                font-size: 12px;
+                font-weight: 700;
+                padding: 5px 11px;
+                border-radius: 99px;
+                background: #eef2ff;
+                border: 1px solid #c7d2fe;
+                color: #4338ca;
+            }
+
+            #wp-modal .wp-shots {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            #wp-modal .wp-shot {
+                text-align: center;
+                padding: 10px 6px;
+                border-radius: 14px;
+                background: #eef2ff;
+            }
+
+            #wp-modal .wp-shot b {
+                display: block;
+                font-size: 24px;
+                font-weight: 900;
+                color: #4338ca;
+                line-height: 1;
+            }
+
+            #wp-modal .wp-shot span {
+                font-size: 11px;
+                font-weight: 700;
+                color: #475569;
+            }
+
+            #wp-modal .wp-social {
+                display: flex;
+                gap: 14px;
+                font-size: 24px;
+            }
+
+            #wp-modal .wp-foot {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 0 24px 22px;
+            }
+
+            #wp-modal .wp-nav {
+                border: 1px solid #c7d2fe;
+                background: #fff;
+                color: #4338ca;
+                font-size: 13px;
+                font-weight: 800;
+                padding: 10px 16px;
+                border-radius: 14px;
+                cursor: pointer;
+                transition: all .2s;
+            }
+
+            #wp-modal .wp-nav:hover:not(:disabled) {
+                background: #4f46e5;
+                color: #fff;
+                border-color: #4f46e5;
+            }
+
+            #wp-modal .wp-nav:disabled {
+                opacity: .35;
+                cursor: default;
+            }
+
+            #wp-modal .wp-count {
+                font-size: 12px;
+                font-weight: 700;
+                color: #64748b;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+
+                #tab-workflow-produksi *,
+                #wp-modal,
+                #wp-modal * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+        </style>
+
+        <div class="p-5 md:p-8 space-y-6 w-full hidden" id="tab-workflow-produksi">
+            <div class="wp-banner">
+                <h3>Workflow <span>Video Produksi</span></h3>
+                <p>Alur kerja kolaboratif untuk hasil video terbaik</p>
+                <div class="wp-actions">
+                    <button type="button" class="wp-play" id="wp-play" onclick="wpPlay()"><i class="fas fa-play"></i>
+                        Putar alur</button>
+                    <span class="wp-hint"><i class="fas fa-hand-pointer"></i>Klik langkah untuk melihat penjelasan</span>
+                </div>
+            </div>
+
+            <div class="wp-flow" id="wp-flow"></div>
+
+            <div class="wp-legend" id="wp-legend"></div>
+
+            <div class="wp-goals">
+                <div class="wp-goal"><i class="fas fa-bullseye"></i><div><b>Tujuan</b><span>Video relevan, menarik, dan efektif untuk brand awareness dan penjualan Traktor Quick.</span></div></div>
+                <div class="wp-goal"><i class="fas fa-people-group"></i><div><b>Kolaboratif</b><span>Kerja sama yang solid untuk hasil terbaik.</span></div></div>
+                <div class="wp-goal"><i class="fas fa-stopwatch"></i><div><b>Efisien</b><span>Proses jelas, waktu lebih efektif.</span></div></div>
+                <div class="wp-goal"><i class="fas fa-shield-halved"></i><div><b>Berkualitas</b><span>Konten menarik, hasil maksimal.</span></div></div>
+            </div>
+        </div>
+
+        <div id="wp-modal" onclick="if(event.target===this)wpClose()">
+            <div class="wp-card" role="dialog" aria-modal="true" aria-labelledby="wp-m-title">
+                <div class="wp-top">
+                    <span class="wp-bigico"><i class="fas" id="wp-m-ico"></i></span>
+                    <div><small id="wp-m-phase"></small>
+                        <h4 id="wp-m-title"></h4>
+                    </div>
+                    <button class="wp-x" type="button" onclick="wpClose()" aria-label="Tutup"><i
+                            class="fas fa-xmark"></i></button>
+                </div>
+                <div class="wp-body" id="wp-m-body"></div>
+                <div class="wp-foot">
+                    <button class="wp-nav" type="button" id="wp-prev" onclick="wpStep(-1)"><i
+                            class="fas fa-arrow-left"></i> Sebelumnya</button>
+                    <span class="wp-count" id="wp-m-count"></span>
+                    <button class="wp-nav" type="button" id="wp-next" onclick="wpStep(1)">Berikutnya <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const PH = {
+                    persiapan: 'Persiapan', lapangan: 'Produksi lapangan', skenario: 'Skenario',
+                    editing: 'Editing', narasumber: 'Narasumber', thumbnail: 'Thumbnail', publikasi: 'Publikasi'
+                };
+                const P1 = ['Kepala Seksi Desain Promosi', 'Koordinator Seksi Desain Promosi', 'Direktur Utama'];
+                const P2 = ['Kepala Seksi Desain Promosi', 'Koordinator Seksi Pemasaran Promosi', 'Direktur Utama'];
+                const S = [
+                    { p: 'persiapan', ico: 'fa-paper-plane', t: 'Cabang kirim data & form customer profile', d: 'Cabang mengirimkan data nama, produk, lokasi, serta form customer profile narasumber yang akan diambil video testimoninya.', pic: ['Cabang'], out: 'Data narasumber dan form customer profile terkirim ke Tim Desain Promosi.' },
+                    { p: 'persiapan', ico: 'fa-list-check', t: 'Tim Desain Promosi membuat skenario wawancara', d: 'Tim Desain Promosi membuat pertanyaan wawancara dan menentukan tema yang relevan berdasarkan form customer profile tersebut, lalu dikirimkan ke cabang.', pic: ['Tim Desain Promosi'], out: 'Skenario wawancara (pertanyaan dan tema) dikirim ke cabang.' },
+                    { p: 'lapangan', ico: 'fa-video', t: 'Take video oleh cabang', d: 'Cabang menerima skenario wawancara dan melakukan take video dengan mengacu pada shotlist, beserta rekaman wawancara sesuai skenario.', pic: ['Cabang'], out: 'Rekaman video lahan dan wawancara narasumber.', shots: 1 },
+                    { p: 'lapangan', ico: 'fa-cloud-arrow-up', t: 'Cabang kirim file video mentah & surat persetujuan publikasi', d: 'Cabang mengirimkan file video mentah dan surat persetujuan publikasi ke Tim Desain Promosi. Setelah itu dilakukan evaluasi dan file disimpan pada server promosi.', pic: ['Cabang', 'Tim Desain Promosi'], out: 'File mentah dan surat persetujuan publikasi tersimpan di server promosi.' },
+                    { p: 'skenario', ico: 'fa-file-pen', t: 'Transkripsi & penyusunan skenario', d: 'Tim Desain Promosi melakukan transkripsi wawancara menjadi teks dan mengubahnya menjadi skenario video utuh.', pic: ['Tim Desain Promosi'], out: 'Skenario video utuh.' },
+                    { p: 'skenario', ico: 'fa-clipboard-check', t: 'Review skenario oleh Koordinator Pemasaran Promosi', d: 'Koordinator Pemasaran Promosi mereview skenario video sebelum masuk ke tahap editing.', pic: ['Koordinator Pemasaran Promosi'], out: 'Skenario disetujui dan siap diedit.' },
+                    { p: 'editing', ico: 'fa-scissors', t: 'Penyusunan roughcut', d: 'Setelah skenario disetujui, editor video menyusun roughcut video berdasarkan skenario tersebut.', pic: ['Editor Video'], out: 'Roughcut video.' },
+                    { p: 'editing', ico: 'fa-eye', t: 'Review roughcut', d: 'Video roughcut direview oleh Kepala Seksi Desain Promosi, Koordinator Seksi Desain Promosi, dan Direktur Utama.', pic: P1, out: 'Roughcut disetujui, atau catatan revisi untuk editor.', note: 'Perlu persetujuan dari ketiga pihak sebelum lanjut.' },
+                    { p: 'editing', ico: 'fa-gears', t: 'Revisi atau finishing', d: 'Jika ada revisi pada roughcut, tim editor melakukan perbaikan. Jika sudah disetujui, dilanjutkan ke proses finishing: penambahan poin penekanan, motion grafis, dan animasi yang relevan.', pic: ['Tim Editor'], out: 'Video hasil finishing.', note: 'Bisa berulang sampai roughcut disetujui.' },
+                    { p: 'editing', ico: 'fa-circle-check', t: 'Review finishing', d: 'Video hasil finishing direview kembali oleh Kepala Seksi Desain Promosi, Koordinator Pemasaran Promosi, dan Direktur Utama.', pic: P2, out: 'Finishing disetujui, atau catatan revisi.', note: 'Perlu persetujuan dari ketiga pihak sebelum lanjut.' },
+                    { p: 'narasumber', ico: 'fa-user-check', t: 'Review oleh narasumber', d: 'Jika masih ada revisi pada tahap finishing, tim editor memperbaikinya dan video direview ulang. Jika sudah disetujui, video dilanjutkan untuk direview oleh narasumber yang bersangkutan.', pic: ['Narasumber'], out: 'Persetujuan atau permintaan revisi dari narasumber.' },
+                    { p: 'narasumber', ico: 'fa-pen-to-square', t: 'Revisi oleh narasumber', d: 'Jika narasumber meminta revisi maka dilakukan perbaikan.', pic: ['Tim Editor'], out: 'Video sesuai masukan narasumber.', note: 'Bisa berulang sampai narasumber menyetujui.' },
+                    { p: 'thumbnail', ico: 'fa-image', t: 'Review thumbnail', d: 'Thumbnail yang sudah jadi direview oleh Kepala Seksi Desain Promosi, Koordinator Seksi Pemasaran Promosi, dan Direktur Utama.', pic: P2, out: 'Thumbnail disetujui, atau catatan revisi.', note: 'Perlu persetujuan dari ketiga pihak sebelum lanjut.' },
+                    { p: 'thumbnail', ico: 'fa-pen-ruler', t: 'Revisi thumbnail', d: 'Jika ada revisi pada thumbnail, maka direvisi. Jika sudah disetujui, thumbnail siap dipasangkan dengan video.', pic: ['Tim Editor'], out: 'Thumbnail final siap dipasangkan dengan video.', note: 'Bisa berulang sampai thumbnail disetujui.' },
+                    { p: 'publikasi', ico: 'fa-calendar-days', t: 'Penjadwalan publikasi', d: 'Jika tidak ada revisi lagi, video dijadwalkan untuk publikasi media sosial.', pic: ['Tim Desain Promosi'], out: 'Jadwal publikasi video.' },
+                    { p: 'publikasi', ico: 'fa-share-nodes', t: 'Publikasi video', d: 'Video yang telah diedit dan dilengkapi thumbnail resmi dipublikasikan ke media sosial.', pic: ['Tim Desain Promosi'], out: 'Video tayang di media sosial.', social: 1 },
+                    { p: 'publikasi', ico: 'fa-chart-line', t: 'Evaluasi konten', d: 'Mengevaluasi engagement yang didapat pada konten video yang telah diunggah untuk meningkatkan performa kedepannya.', pic: ['Tim Desain Promosi'], out: 'Laporan engagement sebagai bahan perbaikan konten berikutnya.' }
+                ];
+                const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+                const seen = new Set();
+                const AC = { persiapan: '#4f46e5', lapangan: '#7c3aed', skenario: '#2563eb', editing: '#4338ca', narasumber: '#9333ea', thumbnail: '#0284c7', publikasi: '#6366f1' };
+                let cur = -1, built = false, cols = 0, timer = null;
+                const $ = id => document.getElementById(id);
+
+                function colsFor() {
+                    const w = $('wp-flow').clientWidth;
+                    if (!w) return 0;
+                    return Math.max(1, Math.min(5, Math.floor((w + 46) / (176 + 46))));
+                }
+
+                function cardHTML(s, i) {
+                    const ppl = (s.note && s.note.includes('ketiga')) ? '<span class="wp-ppl"><i class="fas fa-user-check"></i><i class="fas fa-user-check"></i><i class="fas fa-user-check"></i></span>' : '';
+                    const loop = (s.note && s.note.includes('berulang')) ? '<span class="wp-loop" title="Bisa berulang"><i class="fas fa-rotate"></i></span>' : '';
+                    return `<button type="button" class="wp-card${seen.has(i) ? ' seen' : ''}" style="--ac:${AC[s.p]};--i:${i}" data-i="${i}" onclick="wpOpen(${i})">
+                    <span class="wp-badge">${i + 1}</span>${loop}
+                    <span class="wp-ico"><i class="fas ${s.ico}"></i></span>
+                    <h4>${esc(s.t)}</h4>${ppl}
+                    <small>${PH[s.p]}</small></button>`;
+                }
+
+                function build() {
+                    const c = colsFor();
+                    if (!c) return;
+                    cols = c;
+                    let html = '';
+                    for (let r = 0; r * c < S.length; r++) {
+                        const items = S.slice(r * c, r * c + c);
+                        html += `<div class="wp-row" style="--c:${c}">` +
+                            items.map((s, k) => cardHTML(s, r * c + k) + (k < items.length - 1 ? `<span class="wp-arrow" data-to="${r * c + k + 1}"></span>` : '')).join('') +
+                            '</div>';
+                        if ((r + 1) * c < S.length) html += `<div class="wp-turn${c === 1 ? ' one' : ''}" style="--c:${c}" data-to="${(r + 1) * c}"><i class="h"></i><i class="vr"></i><i class="vl"></i></div>`;
+                    }
+                    $('wp-flow').innerHTML = html;
+                    $('wp-legend').innerHTML = Object.keys(PH).map(k => `<span style="--ac:${AC[k]}"><i></i>${PH[k]}</span>`).join('');
+                    built = true;
+                }
+
+                window.wpPlay = function () {
+                    const btn = $('wp-play');
+                    if (timer) { clearInterval(timer); timer = null; clearGlow(); btn.innerHTML = '<i class="fas fa-play"></i> Putar alur'; return; }
+                    let i = 0;
+                    btn.innerHTML = '<i class="fas fa-stop"></i> Berhenti';
+                    const step = () => {
+                        clearGlow();
+                        if (i >= S.length) { clearInterval(timer); timer = null; btn.innerHTML = '<i class="fas fa-play"></i> Putar ulang'; return; }
+                        const c = document.querySelector(`#wp-flow .wp-card[data-i="${i}"]`);
+                        if (c) { c.classList.add('glow'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                        document.querySelectorAll(`#wp-flow [data-to="${i}"]`).forEach(a => a.classList.add('on'));
+                        i++;
+                    };
+                    step(); timer = setInterval(step, 800);
+                };
+                function clearGlow() {
+                    document.querySelectorAll('#wp-flow .glow').forEach(x => x.classList.remove('glow'));
+                    document.querySelectorAll('#wp-flow .on').forEach(x => x.classList.remove('on'));
+                }
+
+                function show() {
+                    const s = S[cur];
+                    $('wp-m-ico').className = 'fas ' + s.ico;
+                    $('wp-m-phase').textContent = 'Langkah ' + (cur + 1) + ' · ' + PH[s.p];
+                    $('wp-m-title').textContent = s.t;
+                    $('wp-m-body').innerHTML =
+                        `<p class="wp-desc">${esc(s.d)}</p>
+                <div class="wp-box"><h5>Siapa yang mengerjakan</h5><div class="wp-pics">${s.pic.map(p => `<span class="wp-pic">${esc(p)}</span>`).join('')}</div></div>
+                <div class="wp-box"><h5>Hasil tahap ini</h5><p>${esc(s.out)}</p></div>` +
+                        (s.shots ? `<div class="wp-box"><h5>Shotlist minimal</h5><div class="wp-shots">
+                    <div class="wp-shot"><b>5</b><span>Video lahan sebelum diolah</span></div>
+                    <div class="wp-shot"><b>5</b><span>Video saat diolah</span></div>
+                    <div class="wp-shot"><b>5</b><span>Video setelah diolah</span></div></div></div>` : '') +
+                        (s.social ? `<div class="wp-box"><h5>Dipublikasikan di</h5><div class="wp-social">
+                    <i class="fab fa-youtube" style="color:#ef4444"></i><i class="fab fa-instagram" style="color:#d946ef"></i>
+                    <i class="fab fa-tiktok" style="color:#0f172a"></i><i class="fab fa-facebook" style="color:#2563eb"></i></div></div>` : '') +
+                        (s.note ? `<div class="wp-box"><h5>Catatan</h5><p><i class="fas fa-circle-info" style="color:#6366f1"></i> ${esc(s.note)}</p></div>` : '');
+                    $('wp-m-count').textContent = (cur + 1) + ' dari ' + S.length;
+                    $('wp-prev').disabled = cur === 0;
+                    $('wp-next').disabled = cur === S.length - 1;
+                    seen.add(cur);
+                    const t = document.querySelector(`#wp-flow .wp-card[data-i="${cur}"]`);
+                    if (t) t.classList.add('seen');
+                    $('wp-modal').querySelector('.wp-card').scrollTop = 0;
+                }
+
+                window.wpInit = function () {
+                    build();
+                    if (!window.__wpRO && 'ResizeObserver' in window) {
+                        window.__wpRO = new ResizeObserver(() => { const c = colsFor(); if (c && c !== cols) build(); });
+                        window.__wpRO.observe($('wp-flow'));
+                    }
+                };
+                window.wpOpen = function (i) {
+                    cur = i; show(); $('wp-modal').classList.add('show');
+                };
+                window.wpClose = function () { $('wp-modal').classList.remove('show'); };
+                window.wpStep = function (d) {
+                    const n = cur + d;
+                    if (n >= 0 && n < S.length) { cur = n; show(); }
+                };
+                document.addEventListener('keydown', e => {
+                    if (!$('wp-modal').classList.contains('show')) return;
+                    if (e.key === 'Escape') wpClose();
+                    if (e.key === 'ArrowRight') wpStep(1);
+                    if (e.key === 'ArrowLeft') wpStep(-1);
+                });
+            })();
+        </script>
+
     <div id="tab-evaluasi" class="p-8 space-y-6 w-full hidden">
       <div
         class="glass-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row md:items-center md:justify-between gap-6 shadow-sm">
@@ -1694,12 +2588,14 @@
       const tabPanduan = document.getElementById('tab-panduan');
       const tabCustomerProfile = document.getElementById('tab-customer-profile');
       const tabRisetPromosi = document.getElementById('tab-riset-promosi');
+      const tabWP = document.getElementById('tab-workflow-produksi');
 
       const navDashboard = document.getElementById('nav-dashboard');
       const navEvaluasi = document.getElementById('nav-evaluasi');
       const navCustomerProfile = document.getElementById('nav-customer-profile');
       const navRisetPromosi = document.getElementById('nav-riset-promosi');
       const navPanduan = document.getElementById('nav-panduan');
+      const navWP = document.getElementById('nav-workflow-produksi');
 
       const activeClass = "w-full flex items-center gap-3.5 text-left py-3 px-4 bg-indigo-600 rounded-2xl text-sm font-medium text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:scale-[1.02]";
       const inactiveClass = "w-full flex items-center gap-3.5 text-left py-3 px-4 hover:bg-slate-800/60 rounded-2xl text-sm font-medium text-slate-300 transition-all duration-300 hover:text-white hover:scale-[1.02]";
@@ -1709,6 +2605,8 @@
       tabPanduan.classList.add('hidden');
       tabCustomerProfile.classList.add('hidden');
       tabRisetPromosi.classList.add('hidden');
+      tabWP.classList.add('hidden');
+      navWP.className = inactiveClass;
       navDashboard.className = inactiveClass;
       navEvaluasi.className = inactiveClass;
       navCustomerProfile.className = inactiveClass;
@@ -1719,6 +2617,11 @@
         tabDashboard.classList.remove('hidden');
         navDashboard.className = activeClass;
         renderDashboardAndChart();
+      } else if (tabName === 'workflow-produksi') {
+        tabWP.classList.remove('hidden');
+        navWP.className = activeClass;
+        wpInit();
+        document.querySelector('main').scrollTo({ top: 0 });
       } else if (tabName === 'evaluasi') {
         tabEvaluasi.classList.remove('hidden');
         navEvaluasi.className = activeClass;
