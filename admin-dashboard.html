@@ -4575,6 +4575,17 @@
                             </select>
                         </div>
                     </div>
+                    <div class="custom-filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 shadow-inner">
+                            <i class="fas fa-calendar-days text-sm"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">Filter Tahun</label>
+                            <select class="text-xs font-bold text-slate-800 bg-transparent outline-none cursor-pointer mt-0.5" id="cb-filter-tahun">
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="custom-filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5 cursor-pointer">
                         <div
                             class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 shadow-inner">
@@ -10221,6 +10232,42 @@
             if (current) setSelectValueEnsureOption(select, current);
         }
 
+        const ovCpAvailableYears = new Set();
+
+        function cbGetOverviewYearFromItem(item) {
+            const fromFile = cbGetYearMonthFromItem(item);
+            if (fromFile) return fromFile.year;
+            const raw = item?.created_at || item?.Created_At || item?.tanggal_kiriman || item?.Tanggal_Kiriman;
+            if (raw) {
+                const d = new Date(raw);
+                if (!Number.isNaN(d.getTime())) return String(d.getFullYear());
+            }
+            return String(new Date().getFullYear());
+        }
+
+        function cbPopulateOverviewYearFilter(items) {
+            const select = document.getElementById('cb-filter-tahun');
+            if (!select) return;
+            const currentYear = new Date().getFullYear();
+            const currentValue = select.dataset.initialized === '1'
+                ? (select.value || String(currentYear))
+                : String(currentYear);
+            const years = new Set();
+            // Rentang dinamis agar tahun lampau maupun tahun mendatang tetap bisa dipilih.
+            for (let y = currentYear - 5; y <= currentYear + 5; y++) years.add(String(y));
+            (items || []).forEach(item => {
+                const year = cbGetOverviewYearFromItem(item);
+                if (year) years.add(year);
+            });
+            ovCpAvailableYears.forEach(year => years.add(year));
+            const sorted = Array.from(years).sort((a, b) => Number(b) - Number(a));
+            select.innerHTML = sorted.map(year =>
+                `<option value="${year}">${year}</option>`
+            ).join('');
+            select.value = sorted.includes(currentValue) ? currentValue : String(currentYear);
+            select.dataset.initialized = '1';
+        }
+
         async function cbRenderDashboardAndChart() {
             cbListEvaluasiGlobal = await ambilDataEvaluasiSupabase();
             const dataCabangOnly = cbListEvaluasiGlobal.filter(isDataCabangValid);
@@ -10237,21 +10284,24 @@
                 selectFilterCabangDash.innerHTML += `<option value="${c}" ${selectedAttr}>${c}</option>`;
             });
 
+            cbPopulateOverviewYearFilter(dataCabangOnly);
             const filterBulanVal = document.getElementById('cb-filter-bulan').value;
+            const filterTahunVal = document.getElementById('cb-filter-tahun').value;
             const selectedCabangFilter = selectFilterCabangDash.value;
 
-            let filteredData = dataCabangOnly;
+            let filteredData = dataCabangOnly.filter(item => cbGetOverviewYearFromItem(item) === filterTahunVal);
             if (selectedCabangFilter !== 'all') {
                 filteredData = filteredData.filter(item => (item.Cabang || item.cabang || '').trim() === selectedCabangFilter);
             }
             if (filterBulanVal !== 'all') {
                 filteredData = filteredData.filter(item => {
-                    const textSumber = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '';
-                    if (textSumber.length >= 6) {
-                        const potentialDate = textSumber.substring(0, 8);
-                        if (!isNaN(potentialDate)) return potentialDate.substring(4, 6) === filterBulanVal;
-                    }
-                    return false;
+                    const period = cbGetYearMonthFromItem(item);
+                    if (period) return period.month === filterBulanVal;
+                    const raw = item?.created_at || item?.Created_At || item?.tanggal_kiriman || item?.Tanggal_Kiriman;
+                    if (!raw) return false;
+                    const d = new Date(raw);
+                    return !Number.isNaN(d.getTime()) &&
+                        String(d.getMonth() + 1).padStart(2, '0') === filterBulanVal;
                 });
             }
 
@@ -10281,7 +10331,7 @@
             document.getElementById('cb-card-reject').innerText = countReject;
             document.getElementById('cb-card-footage').innerText = countFootage;
 
-            cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filteredData.length, klasifikasiCabang);
+            cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filterTahunVal, filteredData.length, klasifikasiCabang);
         }
         async function ovRefreshSharedDashboardFilters() {
             await cbRenderDashboardAndChart();
@@ -10289,19 +10339,23 @@
         }
 
         document.getElementById('cb-filter-bulan').addEventListener('change', ovRefreshSharedDashboardFilters);
+        document.getElementById('cb-filter-tahun').addEventListener('change', ovRefreshSharedDashboardFilters);
         document.getElementById('cb-filter-cabang-dashboard').addEventListener('change', ovRefreshSharedDashboardFilters);
 
         // Detail Grafik Kiriman Cabang: grafik batang per cabang + garis target.
         // Target: 2 video/bulan per cabang; untuk "Semua Bulan" = 2 x nomor bulan berjalan (mis. November = 22).
         let cbDetailChart = null;
-        function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, totalKiriman, klasifikasiCabang) {
+        function cbRenderDetailKirimanCabang(labelsCabang, rekapCabang, selectedCabangFilter, filterBulanVal, filterTahunVal, totalKiriman, klasifikasiCabang) {
             const canvas = document.getElementById('cb-chartDetailKiriman');
             if (!canvas) return;
 
             const semuaBulan = filterBulanVal === 'all';
             const namaBulan = semuaBulan ? null : (CB_NAMA_BULAN_MAP[filterBulanVal] || filterBulanVal);
-            const bulanBerjalan = new Date().getMonth() + 1;
-            const target = semuaBulan ? CB_TARGET_PER_CABANG_PER_BULAN * bulanBerjalan : CB_TARGET_PER_CABANG_PER_BULAN;
+            const currentYear = String(new Date().getFullYear());
+            const bulanTarget = String(filterTahunVal) === currentYear ? new Date().getMonth() + 1 : 12;
+            const target = semuaBulan
+                ? CB_TARGET_PER_CABANG_PER_BULAN * bulanTarget
+                : CB_TARGET_PER_CABANG_PER_BULAN;
 
             const daftar = (selectedCabangFilter === 'all' ? labelsCabang : [selectedCabangFilter])
                 .map(nama => ({ nama, qty: rekapCabang[nama] || 0, ...(klasifikasiCabang[nama] || { done: 0, reject: 0, footage: 0, wip: 0, lain: 0 }) }))
@@ -10309,8 +10363,8 @@
 
             const tercapai = daftar.filter(d => d.qty >= target).length;
             document.getElementById('cb-detail-subtitle').textContent = semuaBulan
-                ? `Kiriman kumulatif seluruh bulan per cabang, dirinci per klasifikasi. Target sampai bulan berjalan: ${target} video (2 video x ${bulanBerjalan} bulan).`
-                : `Kiriman bulan ${namaBulan} per cabang, dirinci per klasifikasi. Target minimal ${target} video/bulan.`;
+                ? `Rekap tahun ${filterTahunVal} per cabang, dirinci per klasifikasi. Target periode: ${target} video (2 video x ${bulanTarget} bulan).`
+                : `Kiriman bulan ${namaBulan} ${filterTahunVal} per cabang, dirinci per klasifikasi. Target minimal ${target} video/bulan.`;
             const badge = document.getElementById('cb-detail-total-badge');
             badge.textContent = `${tercapai}/${daftar.length} cabang tercapai · Total ${totalKiriman} video`;
             const semuaOk = daftar.length > 0 && tercapai === daftar.length;
@@ -11356,10 +11410,12 @@
         function ovCpGetSharedFilters() {
             const cabangEl = document.getElementById('cb-filter-cabang-dashboard');
             const bulanEl = document.getElementById('cb-filter-bulan');
+            const tahunEl = document.getElementById('cb-filter-tahun');
 
             return {
                 cabang: cabangEl ? String(cabangEl.value || 'all').trim() : 'all',
-                bulan: bulanEl ? String(bulanEl.value || 'all').trim() : 'all'
+                bulan: bulanEl ? String(bulanEl.value || 'all').trim() : 'all',
+                tahun: tahunEl ? String(tahunEl.value || String(new Date().getFullYear())).trim() : String(new Date().getFullYear())
             };
         }
 
@@ -11404,6 +11460,26 @@
             // Pastikan kolom tanggal terdeteksi juga ketika overview dibuka langsung,
             // tanpa harus masuk dulu ke tab Customer Profile.
             cpDetectDateColumn(data && data.length ? data[0] : null);
+            const yearSelect = document.getElementById('cb-filter-tahun');
+            if (yearSelect && cpDateColumnDetected) {
+                const cpYears = (data || [])
+                    .map(item => cpGetYearMonthFromItem(item))
+                    .filter(Boolean)
+                    .map(period => period.year);
+                const existingYears = new Set(Array.from(yearSelect.options).map(option => option.value));
+                cpYears.forEach(year => {
+                    ovCpAvailableYears.add(year);
+                    if (!existingYears.has(year)) {
+                        const option = document.createElement('option');
+                        option.value = year;
+                        option.textContent = year;
+                        yearSelect.appendChild(option);
+                    }
+                });
+                const sortedOptions = Array.from(yearSelect.options)
+                    .sort((a, b) => Number(b.value) - Number(a.value));
+                yearSelect.replaceChildren(...sortedOptions);
+            }
 
             const filters = ovCpGetSharedFilters();
 
@@ -11412,9 +11488,11 @@
                     return false;
                 }
 
+                const ym = cpGetYearMonthFromItem(item);
+                if (!ym || ym.year !== filters.tahun) return false;
+
                 if (filters.bulan !== 'all') {
-                    const ym = cpGetYearMonthFromItem(item);
-                    if (!ym || ym.month !== filters.bulan) return false;
+                    if (ym.month !== filters.bulan) return false;
                 }
 
                 return true;
@@ -11431,22 +11509,14 @@
             // data bulan tersebut dengan target bulan tersebut.
             // Saat "Semua Bulan", kartu tetap informatif dengan membandingkan
             // bulan berjalan terhadap target bulan berjalan.
+            const bulanTargetCP = filters.tahun === String(new Date().getFullYear())
+                ? new Date().getMonth() + 1 : 12;
             let achievementValue = filteredData.length;
-            let achievementTarget = targetPerMonth;
-            let achievementPeriodLabel = filters.bulan === 'all' ? 'Bulan berjalan' : ovCpFormatFilterLabel(filters);
-
-            if (filters.bulan === 'all' && cpDateColumnDetected) {
-                const now = new Date();
-                const currentYear = now.getFullYear();
-                const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
-
-                achievementValue = filteredData.filter(item => {
-                    const ym = cpGetYearMonthFromItem(item);
-                    return ym && ym.key === `${currentYear}-${currentMonth}`;
-                }).length;
-
-                achievementPeriodLabel = 'Bulan berjalan';
-            }
+            let achievementTarget = filters.bulan === 'all'
+                ? targetPerMonth * bulanTargetCP
+                : targetPerMonth;
+            let achievementPeriodLabel = filters.bulan === 'all'
+                ? `Tahun ${filters.tahun}` : ovCpFormatFilterLabel(filters);
 
             if (targetEl) {
                 targetEl.innerText = `${achievementTarget} CP`;
@@ -11469,7 +11539,7 @@
                     `text-[11px] mt-1 ${achievementValue >= achievementTarget ? 'text-emerald-600 font-bold' : 'text-slate-400'}`;
             }
 
-            const filterLabel = ovCpFormatFilterLabel(filters);
+            const filterLabel = `${ovCpFormatFilterLabel(filters)} • ${filters.tahun}`;
             if (filterInfoEl) filterInfoEl.innerText = filterLabel;
             if (subtitleEl) subtitleEl.innerText = `Data yang ditampilkan: ${filterLabel}. Target: 2 Customer Profile / bulan / cabang.`;
 
