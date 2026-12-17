@@ -640,18 +640,6 @@
               </select>
             </div>
           </div>
-          <!-- Filter Tahun -->
-          <div class="custom-filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5 cursor-pointer">
-            <div class="w-7 h-7 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 shadow-inner">
-              <i class="fas fa-calendar-days text-sm"></i>
-            </div>
-            <div class="flex flex-col">
-              <label class="text-[9px] font-extrabold text-violet-600 uppercase tracking-widest">Filter Tahun</label>
-              <select id="filter-tahun-dashboard" class="text-xs font-bold text-slate-800 bg-transparent outline-none cursor-pointer mt-0.5">
-                <option value="">Memuat tahun...</option>
-              </select>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1950,17 +1938,6 @@
               </select>
             </div>
           </div>
-          <div class="custom-filter-box px-3.5 py-2 rounded-2xl flex items-center gap-2.5 cursor-pointer">
-            <div class="w-7 h-7 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 shadow-inner">
-              <i class="fas fa-calendar-days text-sm"></i>
-            </div>
-            <div class="flex flex-col">
-              <label class="text-[9px] font-extrabold text-violet-600 uppercase tracking-widest">Filter Tahun</label>
-              <select id="cp-filter-tahun" class="text-xs font-bold text-slate-800 bg-transparent outline-none cursor-pointer mt-0.5">
-                <option value="">Memuat tahun...</option>
-              </select>
-            </div>
-          </div>
         </div>
       </div>
       <!-- Kartu ringkas -->
@@ -2468,37 +2445,20 @@
 
     // Ambil tahun & bulan dari 8 digit awal nama file (format YYYYMMDD...)
     function getYearMonthFromItem(item) {
-      const textSumber = String(item?.File_Direktori_Sumber_Video || item?.['File Direktori Sumber Video'] || '');
-      const match = textSumber.match(/(?:^|\\D)(20\\d{2})(\\d{2})(\\d{2})?(?=\\D|$)/);
-      if (match) {
-        const year = match[1], month = match[2], monthNum = Number(month), yearNum = Number(year);
-        if (monthNum >= 1 && monthNum <= 12 && yearNum >= 2000 && yearNum <= 2100) {
-          return { year, month, key: `${year}-${month}` };
+      const textSumber = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '';
+      if (textSumber.length >= 8) {
+        const potentialDate = textSumber.substring(0, 8);
+        if (!isNaN(potentialDate)) {
+          const year = potentialDate.substring(0, 4);
+          const month = potentialDate.substring(4, 6);
+          const monthNum = parseInt(month, 10);
+          const yearNum = parseInt(year, 10);
+          if (monthNum >= 1 && monthNum <= 12 && yearNum >= 2000 && yearNum <= 2100) {
+            return { year, month, key: `${year}-${month}` };
+          }
         }
       }
-      const timestamp = getTanggalEvaluasi(item);
-      if (timestamp !== null) {
-        const d = new Date(timestamp);
-        const year = String(d.getFullYear()), month = String(d.getMonth() + 1).padStart(2, '0');
-        return { year, month, key: `${year}-${month}` };
-      }
       return null;
-    }
-
-    function populateYearFilter(selectId, rows, getYear) {
-      const select = document.getElementById(selectId);
-      if (!select) return;
-      const currentValue = select.value;
-      const currentYear = new Date().getFullYear();
-      const years = new Set();
-      for (let y = currentYear - 5; y <= currentYear + 5; y++) years.add(String(y));
-      (rows || []).forEach(row => {
-        const year = getYear(row);
-        if (year && /^20\\d{2}$/.test(String(year))) years.add(String(year));
-      });
-      const sorted = [...years].sort((a, b) => Number(b) - Number(a));
-      select.innerHTML = sorted.map(y => `<option value="${y}">${y}</option>`).join('');
-      select.value = sorted.includes(currentValue) ? currentValue : String(currentYear);
     }
 
     function getBulanBerjalanKey() {
@@ -2779,7 +2739,6 @@
       if (!totalEl || !monthEl || !targetEl || !canvas) return;
 
       const allCp = branchCpData.length ? branchCpData : await ambilDataCustomerProfileSupabase();
-      populateYearFilter('filter-tahun-dashboard', allCp, item => cpDashboardGetYearMonth(item)?.split('-')[0]);
 
       // Gunakan FILTER UTAMA dashboard yang berada di bagian atas halaman.
       // Jadi kartu + grafik Customer Profile selalu ikut berubah ketika
@@ -2788,10 +2747,10 @@
       const monthFilterEl = document.getElementById('filter-bulan');
       const selectedBranch = branchFilterEl?.value || 'all';
       const selectedMonth = monthFilterEl?.value || 'all';
-      const yearFilterEl = document.getElementById('filter-tahun-dashboard');
-      const currentYear = Number(yearFilterEl?.value || new Date().getFullYear());
+
       const now = new Date();
-      const currentMonth = currentYear === now.getFullYear() ? now.getMonth() + 1 : 12;
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
 
       const branchName = selectedBranch === 'all' ? 'Semua Cabang' : selectedBranch;
       const periodMonth = selectedMonth !== 'all' ? Number(selectedMonth) : currentMonth;
@@ -3002,12 +2961,9 @@
       });
 
       const filterBulanVal = document.getElementById('filter-bulan').value;
-      const yearFilterEl = document.getElementById('filter-tahun-dashboard');
-      populateYearFilter('filter-tahun-dashboard', dataCabangOnly, item => getYearMonthFromItem(item)?.year);
-      const selectedYear = yearFilterEl?.value || String(new Date().getFullYear());
       const selectedCabangFilter = selectFilterCabangDash.value;
 
-      let filteredData = dataCabangOnly.filter(item => getYearMonthFromItem(item)?.year === selectedYear);
+      let filteredData = dataCabangOnly;
 
       // Filter berdasarkan Cabang
       if (selectedCabangFilter !== 'all') {
@@ -3019,7 +2975,16 @@
 
       // Filter berdasarkan Bulan
       if (filterBulanVal !== 'all') {
-        filteredData = filteredData.filter(item => getYearMonthFromItem(item)?.month === filterBulanVal);
+        filteredData = filteredData.filter(item => {
+          const textSumber = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '';
+          if (textSumber.length >= 6) {
+            const potentialDate = textSumber.substring(0, 8);
+            if (!isNaN(potentialDate)) {
+              return potentialDate.substring(4, 6) === filterBulanVal;
+            }
+          }
+          return false;
+        });
       }
 
       const rekapCabang = {};
@@ -3071,8 +3036,7 @@
       // Kalau Filter Bulan = "Semua Bulan" -> target kumulatif (2 x nomor bulan kalender saat ini,
       // misal September = bulan ke-9 -> target 2*9=18, Oktober -> 2*10=20, dst).
       // Kalau Filter Bulan = bulan tertentu -> target flat 2 video/bulan (bukan kumulatif).
-      const bulanBerjalanNum = selectedYear === String(new Date().getFullYear())
-        ? getBulanBerjalanNumber() : 12;
+      const bulanBerjalanNum = getBulanBerjalanNumber();
       const isSemuaBulan = filterBulanVal === 'all';
       const targetPerCabang = isSemuaBulan
         ? TARGET_PER_CABANG_PER_BULAN * bulanBerjalanNum
@@ -3209,8 +3173,7 @@
     }
 
     function renderTrendBulanan(dataCabangOnly, selectedCabangFilter, jumlahCabangAktif) {
-      const selectedYear = document.getElementById('filter-tahun-dashboard')?.value || String(new Date().getFullYear());
-      let dataUntukTrend = dataCabangOnly.filter(item => getYearMonthFromItem(item)?.year === selectedYear);
+      let dataUntukTrend = dataCabangOnly;
       if (selectedCabangFilter !== 'all') {
         dataUntukTrend = dataCabangOnly.filter(item => (item.Cabang || item.cabang || '').trim() === selectedCabangFilter);
       }
@@ -3222,11 +3185,7 @@
         rekapBulan[ym.key] = (rekapBulan[ym.key] || 0) + 1;
       });
 
-      const now = new Date();
-      const maxMonth = Number(selectedYear) === now.getFullYear() ? now.getMonth() + 1 : 12;
-      const sortedKeys = Array.from({ length: maxMonth }, (_, i) =>
-        `${selectedYear}-${String(i + 1).padStart(2, '0')}`
-      );
+      const sortedKeys = Object.keys(rekapBulan).sort();
 
       const targetPerBulan = selectedCabangFilter === 'all'
         ? TARGET_PER_CABANG_PER_BULAN * Math.max(jumlahCabangAktif, 1)
@@ -3242,8 +3201,8 @@
 
       // Badge status bulan berjalan (atau bulan terbaru yang tersedia kalau bulan berjalan belum ada datanya)
       const badgeEl = document.getElementById('trend-bulan-berjalan-badge');
-      const bulanBerjalanKey = `${selectedYear}-${String(maxMonth).padStart(2, '0')}`;
-      const keyUntukBadge = bulanBerjalanKey;
+      const bulanBerjalanKey = getBulanBerjalanKey();
+      const keyUntukBadge = sortedKeys.includes(bulanBerjalanKey) ? bulanBerjalanKey : sortedKeys[sortedKeys.length - 1];
 
       if (!keyUntukBadge) {
         badgeEl.innerText = 'Belum ada data bulan untuk ditampilkan';
@@ -3313,10 +3272,6 @@
     }
 
     document.getElementById('filter-bulan').addEventListener('change', async () => {
-      await renderDashboardAndChart();
-      await renderCustomerProfileDashboardStats();
-    });
-    document.getElementById('filter-tahun-dashboard')?.addEventListener('change', async () => {
       await renderDashboardAndChart();
       await renderCustomerProfileDashboardStats();
     });
@@ -3844,15 +3799,13 @@
     function cpBranchGetFilteredData() {
       const bulanEl = document.getElementById('cp-filter-bulan');
       const cabangEl = document.getElementById('cp-filter-cabang');
-      const tahunEl = document.getElementById('cp-filter-tahun');
       const bulan = bulanEl ? bulanEl.value : 'all';
       const cabang = cabangEl ? cabangEl.value : 'all';
-      populateYearFilter('cp-filter-tahun', branchCpData, item => cpBranchGetYearMonthFromItem(item)?.year);
-      const tahun = tahunEl?.value || String(new Date().getFullYear());
       return branchCpData.filter(item => {
         if (cabang !== 'all' && cpBranchGetCabang(item).trim() !== cabang) return false;
         const ym = cpBranchGetYearMonthFromItem(item);
-        if (!ym || String(ym.year) !== tahun) return false;
+        const currentYear = new Date().getFullYear();
+        if (!ym || Number(ym.year) !== currentYear) return false;
         if (bulan !== 'all' && ym.month !== bulan) return false;
         return true;
       });
@@ -3935,8 +3888,8 @@
       }
 
       const now = new Date();
-      const currentYear = Number(document.getElementById('cp-filter-tahun')?.value || now.getFullYear());
-      const currentMonth = currentYear === now.getFullYear() ? now.getMonth() + 1 : 12;
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
       const periodMonth = bulanFilter === 'all' ? currentMonth : Number(bulanFilter);
       const periodKey = `${currentYear}-${String(periodMonth).padStart(2, '0')}`;
 
@@ -3969,8 +3922,8 @@
       const bulanFilter = bulanEl ? bulanEl.value : 'all';
 
       const now = new Date();
-      const currentYear = Number(document.getElementById('cp-filter-tahun')?.value || now.getFullYear());
-      const currentMonth = currentYear === now.getFullYear() ? now.getMonth() + 1 : 12;
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
 
       // Jika bulan dipilih, grafik hanya menampilkan bulan tersebut.
       // Jika tidak, grafik menampilkan Januari sampai bulan berjalan,
@@ -4072,8 +4025,8 @@
       const bulanFilter = bulanEl ? bulanEl.value : 'all';
 
       const now = new Date();
-      const currentYear = Number(document.getElementById('cp-filter-tahun')?.value || now.getFullYear());
-      const currentMonth = currentYear === now.getFullYear() ? now.getMonth() + 1 : 12;
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
 
       // Jika tidak memilih bulan, status target selalu menggunakan bulan berjalan.
       // Jika memilih bulan tertentu, status target mengikuti bulan tersebut.
@@ -4270,7 +4223,6 @@
     }
 
     document.getElementById('cp-filter-bulan')?.addEventListener('change', cpBranchApplyFilters);
-    document.getElementById('cp-filter-tahun')?.addEventListener('change', cpBranchApplyFilters);
     document.getElementById('cp-filter-cabang')?.addEventListener('change', cpBranchApplyFilters);
 
     /* ================================================================
