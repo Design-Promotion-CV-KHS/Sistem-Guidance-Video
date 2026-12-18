@@ -24633,7 +24633,7 @@
     <script id="arsip-footage-module">
         /* ===================================================================
            ARSIP FOOTAGE
-           Memakai klien Supabase utama (window.db). Tabel berawalan af_ dan
+           Memakai klien Supabase khusus Arsip Footage (window.afDb). Tabel berawalan af_ dan
            bucket af-thumbnails dibuat lewat arsip-footage.sql.
         =================================================================== */
         (function () {
@@ -24654,7 +24654,11 @@
             };
 
             const $ = id => document.getElementById(id);
-            const client = () => window.db;
+            // Arsip Footage memakai project Supabase tersendiri (bukan `db`).
+            // Hanya kunci publishable yang boleh ada di sini. Jangan pernah menaruh secret key di file ini.
+            const AF_URL = 'https://xcfpkfieearvgqdkqnbf.supabase.co';
+            const AF_KEY = 'sb_publishable_2wrzqAwmpK7nTDaHDN6kzw_H6xBQIhf';
+            const client = () => (window.afDb = window.afDb || window.supabase.createClient(AF_URL, AF_KEY, { auth: { persistSession: false, autoRefreshToken: false } }));
             const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             const nf = (n, d = 0) => Number(n || 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
             const fmtTgl = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} ${BLN[+m[2] - 1]} ${m[1]}` : (s || '-'); };
@@ -24663,7 +24667,7 @@
 
             function showSetup(error) {
                 const msg = isMissing(error)
-                    ? 'Tabel Arsip Footage belum dibuat. Jalankan file arsip-footage.sql di Supabase SQL Editor (project utama), lalu muat ulang halaman ini.'
+                    ? 'Tabel Arsip Footage belum dibuat. Jalankan file arsip-footage.sql di Supabase SQL Editor (project Arsip Footage), lalu muat ulang halaman ini.'
                     : (error?.message || 'Terjadi kesalahan saat menghubungi database.');
                 $('af-setup-message').textContent = msg;
                 $('af-setup-banner').classList.remove('hidden');
