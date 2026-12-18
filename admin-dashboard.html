@@ -4334,6 +4334,123 @@
             display: none !important;
         }
     </style>
+    <style id="arsip-footage-style">
+        /* ===== Arsip Footage (prefix af-) ===== */
+        .af-input {
+            width: 100%;
+            background: #fff;
+            color: #334155;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .af-input:hover { border-color: rgba(99, 102, 241, 0.5); }
+
+        .af-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        textarea.af-input { resize: vertical; }
+
+        .af-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .af-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .af-full { grid-column: 1 / -1; }
+
+        .af-label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .af-hint {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #94a3b8;
+        }
+
+        .af-sub-btn { color: #64748b; }
+        .af-sub-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.7); }
+        .af-sub-btn.af-on {
+            background: #4f46e5;
+            color: #fff;
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+        }
+
+        .af-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .af-card { border-radius: 1.5rem; overflow: hidden; border: 1px solid #e2e8f0; }
+        .af-card:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.45); }
+
+        .af-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #eef2ff, #f1f5f9);
+            display: grid;
+            place-items: center;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .af-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .af-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.15rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .af-bar {
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #6366f1, #818cf8);
+        }
+
+        .af-dim {
+            padding: 0.4rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            color: #64748b;
+            transition: all .2s;
+        }
+
+        .af-dim:hover { border-color: rgba(99, 102, 241, 0.5); color: #4f46e5; }
+        .af-dim.af-on { background: #eef2ff; border-color: #6366f1; color: #4f46e5; }
+    </style>
 </head>
 
 <body class="flex h-screen overflow-hidden opacity-0 transition-opacity duration-700 ease-in text-slate-800"
@@ -4421,6 +4538,13 @@
                     class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]"
                     id="nav-editor-of-week" onclick="switchTab('editor-of-week')">
                     <i class="fas fa-trophy w-5 text-center"></i> Editor of the Week
+                </button>
+                <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Arsip
+                </p>
+                <button
+                    class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]"
+                    id="nav-arsip-footage" onclick="switchTab('arsip-footage')">
+                    <i class="fas fa-photo-film w-5 text-center"></i> Arsip Footage
                 </button>
                 <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Order
                     Desain</p>
@@ -7552,6 +7676,225 @@
                 </div>
             </div>
         </div>
+        <!-- ============ TAB: ARSIP FOOTAGE ============ -->
+        <div class="p-8 space-y-6 w-full hidden" id="tab-arsip-footage">
+            <div
+                class="glass-card p-6 md:p-8 rounded-3xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-sm bg-gradient-to-r from-indigo-500/5 via-white to-white">
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Arsip Footage</h3>
+                    <p class="text-sm text-slate-500 mt-1">Katalog metadata footage video (nama file, sumber, produk,
+                        jenis lahan, lokasi di server, dan thumbnail). File videonya tetap di server.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl w-full lg:w-auto"
+                    id="af-subnav">
+                    <button type="button" data-af-sub="galeri" onclick="afSub('galeri')"
+                        class="af-sub-btn flex-1 lg:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all"><i
+                            class="fas fa-table-cells-large mr-1.5"></i>Galeri</button>
+                    <button type="button" data-af-sub="tambah" onclick="afSub('tambah')"
+                        class="af-sub-btn flex-1 lg:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all"><i
+                            class="fas fa-plus mr-1.5"></i>Tambah</button>
+                    <button type="button" data-af-sub="rekap" onclick="afSub('rekap')"
+                        class="af-sub-btn flex-1 lg:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all"><i
+                            class="fas fa-chart-column mr-1.5"></i>Rekap</button>
+                    <button type="button" data-af-sub="master" onclick="afSub('master')"
+                        class="af-sub-btn flex-1 lg:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all"><i
+                            class="fas fa-sliders mr-1.5"></i>Master Data</button>
+                </div>
+            </div>
+
+            <div class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-5 text-sm"
+                id="af-setup-banner">
+                <p class="font-bold mb-1">⚠️ Database Arsip Footage belum siap</p>
+                <p class="text-rose-600" id="af-setup-message"></p>
+            </div>
+
+            <!-- ===== GALERI ===== -->
+            <section class="space-y-5" id="af-pane-galeri">
+                <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="af-filter-grid">
+                        <input class="af-input" id="af-f-q" placeholder="Cari nama file, lokasi, tag, catatan"
+                            type="search" />
+                        <select class="af-input" id="af-f-produk"></select>
+                        <select class="af-input" id="af-f-lahan"></select>
+                        <select class="af-input" id="af-f-sumber"></select>
+                        <input class="af-input" id="af-f-dari" title="Dari tanggal" type="date" />
+                        <input class="af-input" id="af-f-sampai" title="Sampai tanggal" type="date" />
+                    </div>
+                    <div class="flex items-center justify-between mt-4 text-xs font-semibold text-slate-500">
+                        <span id="af-galeri-count">Memuat...</span>
+                        <button class="text-indigo-600 hover:text-indigo-800 font-bold" id="af-f-reset"
+                            type="button"><i class="fas fa-rotate-left mr-1"></i>Reset filter</button>
+                    </div>
+                </div>
+                <div class="hidden glass-card rounded-3xl p-10 text-center text-slate-400 text-sm" id="af-galeri-empty">
+                    <i class="fas fa-film text-3xl mb-3 text-slate-300"></i>
+                    <p>Belum ada footage yang cocok. Ubah filter atau tambahkan footage baru.</p>
+                </div>
+                <div class="af-grid" id="af-galeri-grid"></div>
+            </section>
+
+            <!-- ===== TAMBAH ===== -->
+            <section class="hidden" id="af-pane-tambah">
+                <form class="glass-card p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200" id="af-form"
+                    novalidate>
+                    <div class="af-form-grid">
+                        <label class="af-label af-full">Nama file
+                            <span class="af-hint">Awali dengan tanggal, contoh 20261208_panen-kebun. Tanggal terisi otomatis.</span>
+                            <input class="af-input" id="af-nama-file" placeholder="20261208_panen-kebun" required
+                                type="text" />
+                        </label>
+                        <label class="af-label">Tanggal shooting
+                            <input class="af-input" id="af-tanggal" required type="date" />
+                        </label>
+                        <label class="af-label">Sumber
+                            <select class="af-input" id="af-sumber" required></select>
+                        </label>
+                        <label class="af-label">Produk
+                            <select class="af-input" id="af-produk" required></select>
+                        </label>
+                        <label class="af-label">Jenis lahan
+                            <select class="af-input" id="af-lahan" required></select>
+                        </label>
+                        <label class="af-label">Lokasi shooting
+                            <input class="af-input" id="af-lokasi" type="text" />
+                        </label>
+                        <label class="af-label">Durasi (menit)
+                            <input class="af-input" id="af-durasi" min="0" step="0.1" type="number" />
+                        </label>
+                        <label class="af-label">Ukuran (GB)
+                            <input class="af-input" id="af-ukuran" min="0" step="0.01" type="number" />
+                        </label>
+                        <label class="af-label">Kameramen
+                            <input class="af-input" id="af-kameramen" type="text" />
+                        </label>
+                        <label class="af-label">Status
+                            <select class="af-input" id="af-status">
+                                <option>belum diedit</option>
+                                <option>sedang diedit</option>
+                                <option>sudah dipakai</option>
+                            </select>
+                        </label>
+                        <label class="af-label af-full">Lokasi file di server
+                            <input class="af-input" id="af-path" placeholder="contoh: \\server\footage\2026\..."
+                                type="text" />
+                        </label>
+                        <label class="af-label af-full">Tag (pisahkan dengan koma)
+                            <input class="af-input" id="af-tag" type="text" />
+                        </label>
+                        <label class="af-label af-full">Catatan
+                            <textarea class="af-input" id="af-catatan" rows="2"></textarea>
+                        </label>
+                        <div class="af-label af-full">Thumbnail lahan
+                            <div class="flex items-center gap-4">
+                                <label
+                                    class="cursor-pointer inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-2xl transition-all">
+                                    <i class="fas fa-image text-indigo-500"></i> Pilih gambar
+                                    <input accept="image/*" class="hidden" id="af-thumb" type="file" />
+                                </label>
+                                <span class="text-xs text-slate-400" id="af-thumb-name">Belum ada gambar (opsional)</span>
+                                <img alt="" class="hidden w-24 h-14 object-cover rounded-xl border border-slate-200"
+                                    id="af-thumb-preview" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 mt-6">
+                        <button
+                            class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-6 py-3 rounded-2xl transition-all shadow-md interactive-btn"
+                            id="af-btn-simpan" type="submit"><i class="fas fa-floppy-disk"></i> Simpan footage</button>
+                        <span class="text-sm font-semibold" id="af-msg"></span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===== REKAP ===== -->
+            <section class="hidden space-y-5" id="af-pane-rekap">
+                <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2">Kelompokkan
+                            berdasarkan</p>
+                        <div class="flex flex-wrap gap-2" id="af-dims"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select class="af-input !w-auto min-w-[160px]" id="af-rekap-tahun"></select>
+                        <button
+                            class="flex items-center gap-2 bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-2xl transition-all interactive-btn"
+                            id="af-btn-csv" type="button"><i class="fas fa-file-csv text-emerald-600"></i> Ekspor
+                            CSV</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="glass-card p-5 rounded-3xl border border-slate-200">
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Total klip</p>
+                        <p class="text-3xl font-black text-slate-900 mt-1" id="af-st-jumlah">0</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-3xl border border-slate-200">
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Total durasi
+                            (menit)</p>
+                        <p class="text-3xl font-black text-slate-900 mt-1" id="af-st-durasi">0</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-3xl border border-slate-200">
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Total ukuran (GB)
+                        </p>
+                        <p class="text-3xl font-black text-slate-900 mt-1" id="af-st-ukuran">0</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden shadow-sm border border-slate-200">
+                    <div class="overflow-x-auto max-h-[550px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 z-10 bg-slate-100 shadow-sm">
+                                <tr
+                                    class="border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <th class="py-4 px-5 bg-slate-100" id="af-th-dim">Total</th>
+                                    <th class="py-4 px-5 bg-slate-100 text-right">Jumlah klip</th>
+                                    <th class="py-4 px-5 bg-slate-100 text-right">Durasi (menit)</th>
+                                    <th class="py-4 px-5 bg-slate-100 text-right">Ukuran (GB)</th>
+                                    <th class="py-4 px-5 bg-slate-100 w-1/4"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm text-slate-700 font-medium"
+                                id="af-rekap-body">
+                                <tr>
+                                    <td class="text-center py-8 text-slate-400" colspan="5">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== MASTER DATA ===== -->
+            <section class="hidden" id="af-pane-master">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+                    <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="sumber">
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
+                                class="fas fa-building text-indigo-500 mr-2"></i>Sumber (Internal &amp; cabang)</h4>
+                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
+                                required type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
+                        <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
+                    </div>
+                    <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="produk">
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
+                                class="fas fa-seedling text-emerald-500 mr-2"></i>Produk</h4>
+                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
+                                required type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
+                        <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
+                    </div>
+                    <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="lahan">
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
+                                class="fas fa-mountain-sun text-amber-500 mr-2"></i>Jenis lahan</h4>
+                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
+                                required type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
+                        <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
         <!-- ============ TAB: PANDUAN TAKE VIDEO ============ -->
         <!-- ============ TAB: WORKFLOW & TOOLS ============ -->
         <div class="p-8 space-y-7 w-full mx-auto hidden" id="tab-workflow-tools">
@@ -10067,7 +10410,7 @@
         }
 
         /* ================= NAVIGASI TAB UTAMA ================= */
-        const ALL_TABS = ['overview', 'workflow-produksi', 'cabang-crud', 'cabang-evaluasi', 'customer-profile', 'stock-gudang', 'jadwal-5s', 'riset-promosi', 'editor-crud', 'portrait-crud', 'carousel-crud', 'editor-of-week', 'order-desain', 'user-crud', 'workflow-tools', 'panduan', 'tools'];
+        const ALL_TABS = ['overview', 'workflow-produksi', 'cabang-crud', 'cabang-evaluasi', 'customer-profile', 'stock-gudang', 'jadwal-5s', 'riset-promosi', 'editor-crud', 'portrait-crud', 'carousel-crud', 'editor-of-week', 'order-desain', 'user-crud', 'workflow-tools', 'panduan', 'tools', 'arsip-footage'];
         const HEADER_SUBTITLE = {
             'overview': '| Ringkasan, Grafik & Statistik Seluruh Sistem',
             'workflow-produksi': '| Workflow Produksi Video',
@@ -10085,7 +10428,8 @@
             'user-crud': '| Kelola User & Role',
             'workflow-tools': '| Workflow Editing Video',
             'panduan': '| Panduan Take Video',
-            'tools': '| Tools AI Production'
+            'tools': '| Tools AI Production',
+            'arsip-footage': '| Arsip Footage'
         };
         const activeNavClass = "nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 bg-indigo-600 rounded-2xl text-sm font-medium text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:scale-[1.02]";
         const inactiveNavClass = "nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 hover:bg-slate-800/60 rounded-2xl text-sm font-medium text-slate-300 transition-all duration-300 hover:text-white hover:scale-[1.02]";
@@ -10139,6 +10483,7 @@
             else if (tabName === 'editor-of-week') eowTampilkanTab();
             else if (tabName === 'order-desain') odpMuatData();
             else if (tabName === 'user-crud') usMuatDataUser();
+            else if (tabName === 'arsip-footage') afInit();
             else if (tabName === 'panduan') tutupPanduanWorkspace();
             else if (tabName === 'workflow-tools' || tabName === 'tools') { /* static content */ }
         }
@@ -24283,6 +24628,354 @@
             document.getElementById('j5s-modal-overlay')?.addEventListener('click', function (e) {
                 if (e.target === this) j5sTutupForm();
             });
+        })();
+    </script>
+    <script id="arsip-footage-module">
+        /* ===================================================================
+           ARSIP FOOTAGE
+           Memakai klien Supabase utama (window.db). Tabel berawalan af_ dan
+           bucket af-thumbnails dibuat lewat arsip_footage.sql.
+        =================================================================== */
+        (function () {
+            const T = { sumber: 'af_sumber', produk: 'af_produk', lahan: 'af_jenis_lahan', footage: 'af_footage', rekap: 'af_rekap_footage' };
+            const BUCKET = 'af-thumbnails';
+            const DIM = { tahun: 'Tahun', bulan: 'Bulan', produk: 'Produk', lahan: 'Jenis lahan', sumber: 'Sumber' };
+            const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const BLN_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const STATUS_CLS = {
+                'belum diedit': 'bg-amber-50 text-amber-700 border-amber-200',
+                'sedang diedit': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                'sudah dipakai': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            };
+            const state = {
+                sub: 'galeri', ready: false, bound: false, seq: 0, timer: null,
+                master: { sumber: [], produk: [], lahan: [] },
+                rekap: [], dims: ['tahun', 'produk'], hasil: [], thumbUrl: null
+            };
+
+            const $ = id => document.getElementById(id);
+            const client = () => window.db;
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const nf = (n, d = 0) => Number(n || 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+            const fmtTgl = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} ${BLN[+m[2] - 1]} ${m[1]}` : (s || '-'); };
+            const namaUser = () => { try { return JSON.parse(localStorage.getItem('data_user') || '{}').nama_user || 'Admin'; } catch (e) { return 'Admin'; } };
+            const isMissing = e => e && (e.code === 'PGRST205' || e.code === '42P01' || /does not exist|schema cache/i.test(e.message || ''));
+
+            function showSetup(error) {
+                const msg = isMissing(error)
+                    ? 'Tabel Arsip Footage belum dibuat. Jalankan file arsip_footage.sql di Supabase SQL Editor (project utama), lalu muat ulang halaman ini.'
+                    : (error?.message || 'Terjadi kesalahan saat menghubungi database.');
+                $('af-setup-message').textContent = msg;
+                $('af-setup-banner').classList.remove('hidden');
+            }
+
+            /* ---------------- Sub-menu ---------------- */
+            function paintSub(name) {
+                ['galeri', 'tambah', 'rekap', 'master'].forEach(n => $('af-pane-' + n).classList.toggle('hidden', !state.ready || n !== name));
+                document.querySelectorAll('#af-subnav .af-sub-btn').forEach(b => b.classList.toggle('af-on', b.dataset.afSub === name));
+            }
+            window.afSub = function (name) {
+                state.sub = name; paintSub(name);
+                if (!state.ready) return;
+                if (name === 'galeri') loadGaleri();
+                else if (name === 'rekap') loadRekap();
+            };
+
+            /* ---------------- Master data ---------------- */
+            async function loadMaster() {
+                const res = await Promise.all([T.sumber, T.produk, T.lahan].map(t => client().from(t).select('*').order('nama')));
+                const bad = res.find(r => r.error);
+                if (bad) { showSetup(bad.error); return false; }
+                state.master = { sumber: res[0].data || [], produk: res[1].data || [], lahan: res[2].data || [] };
+                $('af-setup-banner').classList.add('hidden');
+                fillSelects(); renderMaster();
+                return true;
+            }
+
+            function fillSelect(id, list, placeholder) {
+                const el = $(id), cur = el.value;
+                el.innerHTML = `<option value="">${esc(placeholder)}</option>` + list.map(x => `<option value="${x.id}">${esc(x.nama)}</option>`).join('');
+                if (list.some(x => String(x.id) === cur)) el.value = cur;
+            }
+            function fillSelects() {
+                const m = state.master;
+                fillSelect('af-f-produk', m.produk, 'Semua produk');
+                fillSelect('af-f-lahan', m.lahan, 'Semua jenis lahan');
+                fillSelect('af-f-sumber', m.sumber, 'Semua sumber');
+                fillSelect('af-produk', m.produk, 'Pilih produk');
+                fillSelect('af-lahan', m.lahan, 'Pilih jenis lahan');
+                fillSelect('af-sumber', m.sumber, 'Pilih sumber');
+            }
+            function renderMaster() {
+                document.querySelectorAll('#af-pane-master [data-af-master]').forEach(box => {
+                    const k = box.dataset.afMaster, list = state.master[k] || [];
+                    box.querySelector('.af-master-list').innerHTML = list.length
+                        ? list.map(r => `<li class="flex items-center justify-between py-2.5"><span>${esc(r.nama)}</span>
+                            <button type="button" data-af-del="${r.id}" data-af-nama="${esc(r.nama)}" class="text-xs font-bold text-rose-500 hover:text-rose-700 px-3 py-1.5 rounded-xl hover:bg-rose-50 transition-all">Hapus</button></li>`).join('')
+                        : '<li class="py-4 text-center text-slate-400 text-xs">Belum ada data.</li>';
+                });
+            }
+            function masterErr(box, text) {
+                const p = box.querySelector('.af-master-err');
+                p.textContent = text || ''; p.classList.toggle('hidden', !text);
+            }
+            async function masterTambah(box, input) {
+                const k = box.dataset.afMaster, nama = input.value.trim();
+                if (!nama) return;
+                const { error } = await client().from(T[k]).insert({ nama });
+                if (error) return masterErr(box, error.code === '23505' ? 'Nama tersebut sudah ada.' : 'Gagal menambah: ' + error.message);
+                masterErr(box, ''); input.value = '';
+                await loadMaster();
+            }
+            async function masterHapus(box, id, nama) {
+                if (!confirm(`Hapus "${nama}"?`)) return;
+                const k = box.dataset.afMaster;
+                const { error } = await client().from(T[k]).delete().eq('id', id);
+                if (error) return masterErr(box, error.code === '23503' ? 'Tidak bisa dihapus: masih dipakai footage.' : 'Gagal menghapus: ' + error.message);
+                masterErr(box, '');
+                await loadMaster();
+            }
+
+            /* ---------------- Galeri ---------------- */
+            async function loadGaleri() {
+                const seq = ++state.seq, c = client();
+                $('af-galeri-count').textContent = 'Memuat...';
+                let q = c.from(T.footage).select('*, af_produk(nama), af_jenis_lahan(nama), af_sumber(nama)')
+                    .order('tanggal', { ascending: false }).order('id', { ascending: false }).limit(200);
+                const v = id => $(id).value;
+                if (v('af-f-produk')) q = q.eq('produk_id', v('af-f-produk'));
+                if (v('af-f-lahan')) q = q.eq('jenis_lahan_id', v('af-f-lahan'));
+                if (v('af-f-sumber')) q = q.eq('sumber_id', v('af-f-sumber'));
+                if (v('af-f-dari')) q = q.gte('tanggal', v('af-f-dari'));
+                if (v('af-f-sampai')) q = q.lte('tanggal', v('af-f-sampai'));
+                const s = v('af-f-q').replace(/[,()%*\\"]/g, ' ').trim();
+                if (s) q = q.or(['nama_file', 'lokasi', 'tag', 'catatan'].map(k => `${k}.ilike.%${s}%`).join(','));
+                const { data, error } = await q;
+                if (seq !== state.seq) return; // ada permintaan yang lebih baru
+                if (error) { showSetup(error); $('af-galeri-count').textContent = 'Gagal memuat'; return; }
+                const rows = data || [];
+                const paths = rows.map(r => r.thumbnail_path).filter(Boolean);
+                let map = {};
+                if (paths.length) {
+                    const { data: sg } = await c.storage.from(BUCKET).createSignedUrls(paths, 3600);
+                    if (seq !== state.seq) return;
+                    map = Object.fromEntries((sg || []).filter(x => x.signedUrl).map(x => [x.path, x.signedUrl]));
+                }
+                renderGaleri(rows, map);
+            }
+
+            function renderGaleri(rows, map) {
+                $('af-galeri-count').textContent = rows.length >= 200 ? 'Menampilkan 200 footage terbaru' : `${rows.length} footage`;
+                $('af-galeri-empty').classList.toggle('hidden', rows.length > 0);
+                $('af-galeri-grid').innerHTML = rows.map(r => {
+                    const url = map[r.thumbnail_path], st = r.status || 'belum diedit';
+                    const tags = (r.tag || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 3);
+                    return `<div class="glass-card af-card flex flex-col">
+                        <div class="af-thumb">${url ? `<img src="${esc(url)}" alt="" loading="lazy" />` : '<span><i class="fas fa-video mr-1.5"></i>Tanpa thumbnail</span>'}
+                            <span class="af-chip ${STATUS_CLS[st] || STATUS_CLS['belum diedit']} absolute top-3 right-3 shadow-sm">${esc(st)}</span>
+                        </div>
+                        <div class="p-4 space-y-3 flex-1 flex flex-col">
+                            <p class="font-bold text-slate-900 text-sm break-all leading-snug">${esc(r.nama_file)}</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${r.af_produk?.nama ? `<span class="af-chip bg-indigo-50 text-indigo-700 border-indigo-100">${esc(r.af_produk.nama)}</span>` : ''}
+                                ${r.af_jenis_lahan?.nama ? `<span class="af-chip bg-emerald-50 text-emerald-700 border-emerald-100">${esc(r.af_jenis_lahan.nama)}</span>` : ''}
+                                ${r.af_sumber?.nama ? `<span class="af-chip bg-slate-100 text-slate-600 border-slate-200">${esc(r.af_sumber.nama)}</span>` : ''}
+                            </div>
+                            <div class="text-xs text-slate-500 space-y-1">
+                                <p><i class="far fa-calendar w-4 text-slate-400"></i> ${fmtTgl(r.tanggal)}</p>
+                                <p><i class="far fa-clock w-4 text-slate-400"></i> ${nf(r.durasi_menit, 1)} menit &middot; <i class="far fa-hard-drive w-4 text-slate-400"></i> ${nf(r.ukuran_gb, 2)} GB</p>
+                                ${r.lokasi ? `<p><i class="fas fa-location-dot w-4 text-slate-400"></i> ${esc(r.lokasi)}</p>` : ''}
+                            </div>
+                            ${tags.length ? `<div class="flex flex-wrap gap-1">${tags.map(t => `<span class="text-[10px] font-semibold text-slate-400">#${esc(t)}</span>`).join('')}</div>` : ''}
+                            <button type="button" data-af-copy="${esc(r.path_server || r.nama_file)}"
+                                class="mt-auto w-full bg-white border border-slate-200 hover:border-indigo-400 text-indigo-600 text-xs font-bold py-2.5 rounded-xl transition-all interactive-btn"><i class="far fa-copy mr-1.5"></i>Salin lokasi di server</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            async function salin(btn) {
+                const text = btn.dataset.afCopy, label = btn.innerHTML;
+                try { await navigator.clipboard.writeText(text); }
+                catch (e) {
+                    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+                    try { document.execCommand('copy'); } catch (_) { } t.remove();
+                }
+                btn.innerHTML = '<i class="fas fa-check mr-1.5"></i>Tersalin';
+                setTimeout(() => { btn.innerHTML = label; }, 1400);
+            }
+
+            function resetFilter() {
+                ['af-f-q', 'af-f-produk', 'af-f-lahan', 'af-f-sumber', 'af-f-dari', 'af-f-sampai'].forEach(id => { $(id).value = ''; });
+                loadGaleri();
+            }
+
+            /* ---------------- Tambah footage ---------------- */
+            async function kecilkan(file) {
+                const bmp = await createImageBitmap(file), w = Math.min(600, bmp.width), c = document.createElement('canvas');
+                c.width = w; c.height = Math.round(bmp.height * w / bmp.width);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                if (bmp.close) bmp.close();
+                const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.8));
+                if (!blob) throw new Error('Gambar tidak dapat diproses.');
+                return blob;
+            }
+
+            function ubahNama(e) { // 20261208_nama -> tanggal terisi otomatis (jika valid)
+                const d = e.target.value.slice(0, 8);
+                if (!/^\d{8}$/.test(d)) return;
+                const iso = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, dt = new Date(iso + 'T00:00:00Z');
+                if (!isNaN(dt) && dt.toISOString().slice(0, 10) === iso) $('af-tanggal').value = iso;
+            }
+
+            function ubahThumb(e) {
+                const f = e.target.files[0], pv = $('af-thumb-preview');
+                if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+                state.thumbUrl = f ? URL.createObjectURL(f) : null;
+                $('af-thumb-name').textContent = f ? f.name : 'Belum ada gambar (opsional)';
+                pv.classList.toggle('hidden', !f); if (f) pv.src = state.thumbUrl;
+            }
+
+            function pesan(text, ok) {
+                const el = $('af-msg');
+                el.textContent = text; el.className = 'text-sm font-semibold ' + (ok ? 'text-emerald-600' : 'text-rose-600');
+            }
+
+            async function simpan(e) {
+                e.preventDefault();
+                const form = e.target, nama = $('af-nama-file').value.trim();
+                if (!/^\d{8}_\S+$/.test(nama)) return pesan('Gagal: nama file harus diawali tanggal 8 digit lalu garis bawah, contoh 20261208_panen-kebun.', false);
+                if (!form.reportValidity()) return;
+                const btn = $('af-btn-simpan'), file = $('af-thumb').files[0], c = client();
+                btn.disabled = true; btn.classList.add('opacity-60'); pesan('Menyimpan...', true);
+                let thumb = null;
+                try {
+                    if (file) {
+                        const blob = await kecilkan(file), ext = blob.type === 'image/png' ? 'png' : 'webp';
+                        thumb = `${nama.replace(/\W+/g, '-')}-${Date.now()}.${ext}`;
+                        const up = await c.storage.from(BUCKET).upload(thumb, blob, { contentType: blob.type });
+                        if (up.error) { thumb = null; throw new Error('Gagal mengunggah thumbnail: ' + up.error.message); }
+                    }
+                    const row = {
+                        nama_file: nama, tanggal: $('af-tanggal').value,
+                        sumber_id: Number($('af-sumber').value), produk_id: Number($('af-produk').value), jenis_lahan_id: Number($('af-lahan').value),
+                        status: $('af-status').value, thumbnail_path: thumb, created_by: namaUser()
+                    };
+                    [['lokasi', 'af-lokasi'], ['path_server', 'af-path'], ['kameramen', 'af-kameramen'], ['tag', 'af-tag'], ['catatan', 'af-catatan']]
+                        .forEach(([k, id]) => { const v = $(id).value.trim(); if (v) row[k] = v; });
+                    [['durasi_menit', 'af-durasi'], ['ukuran_gb', 'af-ukuran']]
+                        .forEach(([k, id]) => { const v = $(id).value; if (v !== '') row[k] = Number(v); }); // kosong = default 0 di database
+                    const { error } = await c.from(T.footage).insert(row);
+                    if (error) {
+                        if (thumb) await c.storage.from(BUCKET).remove([thumb]); // bersihkan thumbnail yatim
+                        throw new Error(error.code === '23505' ? 'nama file sudah terdaftar.' : error.message);
+                    }
+                    form.reset(); ubahThumb({ target: { files: [] } });
+                    pesan('Footage tersimpan.', true);
+                } catch (err) {
+                    pesan((String(err.message).startsWith('Gagal') ? '' : 'Gagal menyimpan: ') + err.message, false);
+                } finally {
+                    btn.disabled = false; btn.classList.remove('opacity-60');
+                }
+            }
+
+            /* ---------------- Rekap ---------------- */
+            async function loadRekap() {
+                $('af-rekap-body').innerHTML = '<tr><td class="text-center py-8 text-slate-400" colspan="5">Memuat data...</td></tr>';
+                let all = [];
+                for (let from = 0; ; from += 1000) {
+                    const { data, error } = await client().from(T.rekap).select('*').range(from, from + 999);
+                    if (error) { showSetup(error); return; }
+                    all = all.concat(data || []);
+                    if (!data || data.length < 1000) break;
+                }
+                state.rekap = all;
+                const cur = $('af-rekap-tahun').value, th = [...new Set(all.map(d => d.tahun))].sort((a, b) => b - a);
+                $('af-rekap-tahun').innerHTML = '<option value="">Semua tahun</option>' + th.map(t => `<option value="${t}">${t}</option>`).join('');
+                if (th.map(String).includes(cur)) $('af-rekap-tahun').value = cur;
+                renderRekap();
+            }
+
+            function renderDims() {
+                $('af-dims').innerHTML = Object.entries(DIM).map(([k, l]) =>
+                    `<button type="button" data-af-dim="${k}" class="af-dim ${state.dims.includes(k) ? 'af-on' : ''}">${state.dims.includes(k) ? '<i class="fas fa-check mr-1.5 text-[10px]"></i>' : ''}${l}</button>`).join('');
+            }
+
+            const labelNilai = (dim, v) => dim === 'bulan' ? (BLN_FULL[v - 1] || v) : v;
+            const cmpVals = (a, b) => {
+                for (let i = 0; i < a.length; i++) {
+                    const r = typeof a[i] === 'number' && typeof b[i] === 'number' ? a[i] - b[i] : String(a[i]).localeCompare(String(b[i]), 'id', { numeric: true });
+                    if (r) return r;
+                }
+                return 0;
+            };
+
+            function renderRekap() {
+                const tahun = $('af-rekap-tahun').value, dims = state.dims, g = new Map();
+                state.rekap.filter(d => !tahun || String(d.tahun) === tahun).forEach(d => {
+                    const vals = dims.map(x => d[x]), k = JSON.stringify(vals);
+                    let o = g.get(k); if (!o) { o = { vals, jumlah: 0, durasi: 0, gb: 0 }; g.set(k, o); }
+                    o.jumlah += d.jumlah; o.durasi += +d.durasi_menit; o.gb += +d.ukuran_gb;
+                });
+                const hasil = [...g.values()].sort((a, b) => cmpVals(a.vals, b.vals));
+                state.hasil = hasil;
+                const max = Math.max(1, ...hasil.map(h => h.jumlah));
+                const tot = hasil.reduce((s, h) => ({ j: s.j + h.jumlah, d: s.d + h.durasi, g: s.g + h.gb }), { j: 0, d: 0, g: 0 });
+                $('af-th-dim').textContent = dims.map(d => DIM[d]).join(' | ') || 'Total';
+                $('af-st-jumlah').textContent = nf(tot.j); $('af-st-durasi').textContent = nf(tot.d, 1); $('af-st-ukuran').textContent = nf(tot.g, 2);
+                $('af-rekap-body').innerHTML = hasil.length
+                    ? hasil.map(h => `<tr class="hover:bg-slate-50/70 transition-colors"><td class="py-3.5 px-5 font-semibold text-slate-800">${esc(h.vals.map((v, i) => labelNilai(dims[i], v)).join(' | ') || 'Semua')}</td>
+                        <td class="py-3.5 px-5 text-right">${nf(h.jumlah)}</td><td class="py-3.5 px-5 text-right">${nf(h.durasi, 1)}</td><td class="py-3.5 px-5 text-right">${nf(h.gb, 2)}</td>
+                        <td class="py-3.5 px-5"><div class="af-bar" style="width:${h.jumlah / max * 100}%"></div></td></tr>`).join('') +
+                    `<tr class="bg-slate-50 font-extrabold text-slate-900"><td class="py-3.5 px-5">Total</td><td class="py-3.5 px-5 text-right">${nf(tot.j)}</td><td class="py-3.5 px-5 text-right">${nf(tot.d, 1)}</td><td class="py-3.5 px-5 text-right">${nf(tot.g, 2)}</td><td></td></tr>`
+                    : '<tr><td class="text-center py-8 text-slate-400" colspan="5">Belum ada data footage.</td></tr>';
+            }
+
+            function ekspor() {
+                const cell = v => { v = String(v ?? ''); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+                const dims = state.dims;
+                const lines = [[...dims.map(d => DIM[d]), 'Jumlah klip', 'Durasi (menit)', 'Ukuran (GB)'],
+                ...state.hasil.map(h => [...h.vals.map((v, i) => labelNilai(dims[i], v)), h.jumlah, h.durasi.toFixed(1), h.gb.toFixed(2)])]
+                    .map(r => r.map(cell).join(','));
+                const url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+                const a = document.createElement('a'); a.href = url; a.download = 'rekap-footage.csv'; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+            }
+
+            /* ---------------- Pasang event (sekali) ---------------- */
+            function bind() {
+                ['af-f-produk', 'af-f-lahan', 'af-f-sumber', 'af-f-dari', 'af-f-sampai'].forEach(id => $(id).addEventListener('change', loadGaleri));
+                $('af-f-q').addEventListener('input', () => { clearTimeout(state.timer); state.timer = setTimeout(loadGaleri, 300); });
+                $('af-f-reset').addEventListener('click', resetFilter);
+                $('af-galeri-grid').addEventListener('click', e => { const b = e.target.closest('[data-af-copy]'); if (b) salin(b); });
+                $('af-form').addEventListener('submit', simpan);
+                $('af-nama-file').addEventListener('input', ubahNama);
+                $('af-thumb').addEventListener('change', ubahThumb);
+                $('af-rekap-tahun').addEventListener('change', renderRekap);
+                $('af-btn-csv').addEventListener('click', ekspor);
+                $('af-dims').addEventListener('click', e => {
+                    const b = e.target.closest('[data-af-dim]'); if (!b) return;
+                    const k = b.dataset.afDim;
+                    state.dims = state.dims.includes(k) ? state.dims.filter(x => x !== k) : [...state.dims, k];
+                    renderDims(); renderRekap();
+                });
+                const pane = $('af-pane-master');
+                pane.addEventListener('submit', e => {
+                    const f = e.target.closest('.af-master-form'); if (!f) return;
+                    e.preventDefault(); masterTambah(f.closest('[data-af-master]'), f.querySelector('input'));
+                });
+                pane.addEventListener('click', e => {
+                    const b = e.target.closest('[data-af-del]'); if (!b) return;
+                    masterHapus(b.closest('[data-af-master]'), b.dataset.afDel, b.dataset.afNama);
+                });
+            }
+
+            /* ---------------- Dipanggil switchTab ---------------- */
+            window.afInit = async function () {
+                if (!state.bound) { bind(); renderDims(); state.bound = true; }
+                state.ready = await loadMaster();
+                window.afSub(state.sub);
+            };
         })();
     </script>
 </body>
