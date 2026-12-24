@@ -7737,6 +7737,20 @@
             <section class="hidden" id="af-pane-tambah">
                 <form class="glass-card p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200" id="af-form"
                     novalidate>
+                    <div class="mb-5 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                        id="af-pastebox">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i class="fas fa-paste"></i></div>
+                        <div class="flex-1 text-sm text-slate-600">
+                            <p class="font-bold text-slate-800">Isi cepat dengan Ctrl + V</p>
+                            <p class="text-xs mt-0.5">Tempel hasil <b>Salin info footage</b> (nama, lokasi server, total GB),
+                                lalu tempel screenshot thumbnail (Win + Shift + S). Cukup tekan Ctrl + V di halaman ini.</p>
+                            <p class="text-xs font-semibold mt-1.5 hidden" id="af-paste-msg"></p>
+                        </div>
+                        <button type="button" id="af-btn-tempel"
+                            class="shrink-0 flex items-center gap-2 bg-white border border-slate-200 hover:border-indigo-400 text-indigo-600 text-sm font-semibold px-4 py-2.5 rounded-2xl transition-all interactive-btn"><i
+                                class="far fa-clipboard"></i> Tempel dari clipboard</button>
+                    </div>
                     <div class="af-form-grid">
                         <label class="af-label af-full">Nama file
                             <span class="af-hint">Awali dengan tanggal, contoh 20261208_panen-kebun. Tanggal terisi otomatis.</span>
@@ -7765,7 +7779,8 @@
                             <input class="af-input" id="af-ukuran" min="0" step="0.01" type="number" />
                         </label>
                         <label class="af-label">Kameramen
-                            <input class="af-input" id="af-kameramen" type="text" />
+                            <input class="af-input" id="af-kameramen" autocomplete="off" type="text" />
+                            <div class="flex flex-wrap gap-1.5 normal-case tracking-normal" id="af-kam-chips"></div>
                         </label>
                         <label class="af-label">Status
                             <select class="af-input" id="af-status">
@@ -24637,6 +24652,7 @@
            bucket af-thumbnails dibuat lewat arsip-footage.sql.
         =================================================================== */
         (function () {
+            const READONLY = !!window.AF_READONLY; // dashboard editor: hanya Galeri & Rekap
             const T = { sumber: 'af_sumber', produk: 'af_produk', lahan: 'af_jenis_lahan', footage: 'af_footage', rekap: 'af_rekap_footage' };
             const BUCKET = 'af-thumbnails';
             const DIM = { tahun: 'Tahun', bulan: 'Bulan', produk: 'Produk', lahan: 'Jenis lahan', sumber: 'Sumber' };
@@ -24679,6 +24695,7 @@
                 document.querySelectorAll('#af-subnav .af-sub-btn').forEach(b => b.classList.toggle('af-on', b.dataset.afSub === name));
             }
             window.afSub = function (name) {
+                if (READONLY && (name === 'tambah' || name === 'master')) name = 'galeri';
                 state.sub = name; paintSub(name);
                 if (!state.ready) return;
                 if (name === 'galeri') loadGaleri();
@@ -24869,12 +24886,14 @@
                         .forEach(([k, id]) => { const v = $(id).value.trim(); if (v) row[k] = v; });
                     [['durasi_menit', 'af-durasi'], ['ukuran_gb', 'af-ukuran']]
                         .forEach(([k, id]) => { const v = $(id).value; if (v !== '') row[k] = Number(v); }); // kosong = default 0 di database
+                    const kam = $('af-kameramen').value.trim();
                     const { error } = await c.from(T.footage).insert(row);
                     if (error) {
                         if (thumb) await c.storage.from(BUCKET).remove([thumb]); // bersihkan thumbnail yatim
                         throw new Error(error.code === '23505' ? 'nama file sudah terdaftar.' : error.message);
                     }
                     form.reset(); ubahThumb({ target: { files: [] } });
+                    ingatKameramen(kam); isiKameramen(); $('af-paste-msg').classList.add('hidden');
                     pesan('Footage tersimpan.', true);
                 } catch (err) {
                     pesan((String(err.message).startsWith('Gagal') ? '' : 'Gagal menyimpan: ') + err.message, false);
@@ -24946,6 +24965,79 @@
                 setTimeout(() => URL.revokeObjectURL(url), 2000);
             }
 
+            /* ---------------- Tempel cepat (Ctrl+V) & ingatan kameramen ---------------- */
+            const KAM_KEY = 'af_kameramen';
+            function bacaKameramen() {
+                try { const a = JSON.parse(localStorage.getItem(KAM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+            }
+            function renderKameramen() {
+                $('af-kam-chips').innerHTML = bacaKameramen().slice(0, 8).map(n =>
+                    `<button type="button" data-af-kam="${esc(n)}" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200 transition-colors">${esc(n)}</button>`).join('');
+            }
+            function ingatKameramen(nama) {
+                if (!nama) return;
+                const a = [nama, ...bacaKameramen().filter(x => x.toLowerCase() !== nama.toLowerCase())].slice(0, 20);
+                try { localStorage.setItem(KAM_KEY, JSON.stringify(a)); } catch (e) { }
+                renderKameramen();
+            }
+            function isiKameramen() { const el = $('af-kameramen'); if (!el.value) el.value = bacaKameramen()[0] || ''; }
+
+            function infoPaste(text, ok) {
+                const el = $('af-paste-msg');
+                el.textContent = text; el.className = 'text-xs font-semibold mt-1.5 ' + (ok ? 'text-emerald-600' : 'text-amber-600');
+            }
+            function parseInfo(text) { // format dari skrip "Salin info footage": AF1 / nama= / lokasi= / gb=
+                const lines = String(text || '').replace(/\r/g, '').split('\n').map(s => s.trim());
+                if (lines[0] !== 'AF1') return null;
+                const o = {};
+                lines.slice(1).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i)] = l.slice(i + 1); });
+                return o.nama ? o : null;
+            }
+            function terapkanInfo(o) {
+                $('af-nama-file').value = o.nama; ubahNama({ target: $('af-nama-file') });
+                if (o.lokasi) $('af-path').value = o.lokasi;
+                const gb = Number(o.gb), adaGb = o.gb !== undefined && o.gb !== '' && !isNaN(gb);
+                if (adaGb) $('af-ukuran').value = gb;
+                const warn = /^\d{8}_\S+$/.test(o.nama) ? '' : ' Perhatian: nama belum diawali tanggal 8 digit (contoh 20261208_nama).';
+                infoPaste(`Terisi dari folder: ${o.nama}${adaGb ? ' (' + nf(gb, 2) + ' GB)' : ''}.` + warn, !warn);
+            }
+            function pasangGambar(file) {
+                if (!file || !/^image\//.test(file.type)) return false;
+                const dt = new DataTransfer(); dt.items.add(file);
+                $('af-thumb').files = dt.files; ubahThumb({ target: $('af-thumb') });
+                infoPaste('Thumbnail dari clipboard terpasang.', true);
+                return true;
+            }
+            function tanganiPaste(e) {
+                if (!$('af-pane-tambah').offsetParent) return; // hanya saat form Tambah terlihat
+                const cd = e.clipboardData; if (!cd) return;
+                const img = [...cd.items].find(i => i.kind === 'file' && i.type.startsWith('image/'));
+                if (img) { if (pasangGambar(img.getAsFile())) e.preventDefault(); return; }
+                const info = parseInfo(cd.getData('text/plain'));
+                if (info) { e.preventDefault(); terapkanInfo(info); }
+            }
+            async function tempelDariClipboard() { // tombol; butuh izin browser, Ctrl+V tetap cara utama
+                try {
+                    let ada = false;
+                    if (navigator.clipboard && navigator.clipboard.read) {
+                        for (const it of await navigator.clipboard.read()) {
+                            const tg = it.types.find(t => t.startsWith('image/'));
+                            if (tg) { const blob = await it.getType(tg); ada = pasangGambar(new File([blob], 'clipboard.' + tg.split('/')[1], { type: tg })) || ada; }
+                            else if (it.types.includes('text/plain')) {
+                                const info = parseInfo(await (await it.getType('text/plain')).text());
+                                if (info) { terapkanInfo(info); ada = true; }
+                            }
+                        }
+                    } else {
+                        const info = parseInfo(await navigator.clipboard.readText());
+                        if (info) { terapkanInfo(info); ada = true; }
+                    }
+                    if (!ada) infoPaste('Isi clipboard bukan hasil Salin info footage maupun gambar.', false);
+                } catch (err) {
+                    infoPaste('Browser tidak mengizinkan membaca clipboard. Tekan Ctrl + V di halaman ini.', false);
+                }
+            }
+
             /* ---------------- Pasang event (sekali) ---------------- */
             function bind() {
                 ['af-f-produk', 'af-f-lahan', 'af-f-sumber', 'af-f-dari', 'af-f-sampai'].forEach(id => $(id).addEventListener('change', loadGaleri));
@@ -24963,6 +25055,10 @@
                     state.dims = state.dims.includes(k) ? state.dims.filter(x => x !== k) : [...state.dims, k];
                     renderDims(); renderRekap();
                 });
+                document.addEventListener('paste', tanganiPaste);
+                $('af-btn-tempel').addEventListener('click', tempelDariClipboard);
+                $('af-kam-chips').addEventListener('click', e => { const b = e.target.closest('[data-af-kam]'); if (b) $('af-kameramen').value = b.dataset.afKam; });
+                renderKameramen(); isiKameramen();
                 const pane = $('af-pane-master');
                 pane.addEventListener('submit', e => {
                     const f = e.target.closest('.af-master-form'); if (!f) return;
@@ -24976,7 +25072,10 @@
 
             /* ---------------- Dipanggil switchTab ---------------- */
             window.afInit = async function () {
-                if (!state.bound) { bind(); renderDims(); state.bound = true; }
+                if (!state.bound) {
+                    bind(); renderDims(); state.bound = true;
+                    if (READONLY) document.querySelectorAll('#af-subnav [data-af-sub=tambah], #af-subnav [data-af-sub=master]').forEach(b => b.classList.add('hidden'));
+                }
                 state.ready = await loadMaster();
                 window.afSub(state.sub);
             };
