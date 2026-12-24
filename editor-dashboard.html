@@ -3376,6 +3376,7 @@
                                 GB), lalu tempel screenshot (Win + Shift + S) atau seret gambarnya ke kotak gambar.
                                 Produk, jenis lahan, dan sumber ikut terisi bila namanya ada di nama folder.</p>
                             <p class="text-xs font-semibold mt-1.5 hidden" id="af-paste-msg"></p>
+                            <p class="text-xs font-semibold mt-1 hidden whitespace-pre-line" id="af-paste-warn"></p>
                         </div>
                         <button type="button" id="af-btn-tempel"
                             class="shrink-0 flex items-center gap-2 bg-white border border-slate-200 hover:border-indigo-400 text-indigo-600 text-sm font-semibold px-4 py-2.5 rounded-2xl transition-all interactive-btn"><i
@@ -3383,22 +3384,29 @@
                     </div>
                     <div class="af-form-grid">
                         <label class="af-label af-full">Nama file
-                            <span class="af-hint">Awali dengan tanggal, contoh 20261208_panen-kebun. Tanggal, produk, jenis
-                                lahan, dan sumber terisi otomatis bila terbaca dari nama.</span>
-                            <input class="af-input" id="af-nama-file" placeholder="20261208_panen-kebun" required
+                            <span class="af-hint">Awali dengan 8 digit tanggal, contoh 20261208 Panen kebun. Setelah itu boleh karakter apa saja.
+                                Tanggal, produk, jenis lahan, kegunaan, sumber, dan lokasi terisi otomatis bila terbaca.</span>
+                            <input class="af-input" id="af-nama-file" placeholder="20261208 Panen kebun" required
                                 type="text" />
+                        </label>
+                        <label class="af-label af-full">Judul (opsional)
+                            <span class="af-hint">Kosong = otomatis "Produk - Jenis lahan".</span>
+                            <input class="af-input" id="af-judul" type="text" />
                         </label>
                         <label class="af-label">Tanggal shooting
                             <input class="af-input" id="af-tanggal" required type="date" />
                         </label>
                         <label class="af-label">Sumber
-                            <select class="af-input" id="af-sumber" required></select>
+                            <select class="af-input" id="af-sumber"></select>
                         </label>
                         <label class="af-label">Produk
                             <select class="af-input" id="af-produk" required></select>
                         </label>
                         <label class="af-label">Jenis lahan
-                            <select class="af-input" id="af-lahan" required></select>
+                            <select class="af-input" id="af-lahan"></select>
+                        </label>
+                        <label class="af-label">Kegunaan
+                            <select class="af-input" id="af-kegunaan"></select>
                         </label>
                         <label class="af-label">Lokasi shooting
                             <input class="af-input" id="af-lokasi" type="text" />
@@ -3493,31 +3501,38 @@
 
             <!-- ===== MASTER DATA ===== -->
             <section class="hidden" id="af-pane-master">
-                <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+                <p class="text-xs text-slate-500 mb-4">Kata kunci dipakai untuk mengisi otomatis dari nama file. Pencocokan tidak membedakan huruf besar/kecil,
+                    spasi, atau tanda baca ("Cab.Medan" = "cab. medan"). Pisahkan beberapa kata kunci dengan koma.</p>
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
                     <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="sumber">
-                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
-                                class="fas fa-building text-indigo-500 mr-2"></i>Sumber (Internal &amp; cabang)</h4>
-                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
-                                required type="text" /><button
-                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i class="fas fa-building text-indigo-500 mr-2"></i>Sumber (Internal &amp; cabang)</h4>
+                        <form class="grid gap-2 mb-3 af-master-form"><input class="af-input" name="nama" placeholder="Nama baru" required
+                                type="text" /><input class="af-input" name="kk" placeholder="Kata kunci (pisahkan dengan koma)" type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl">Tambah</button></form>
                         <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
                         <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
                     </div>
                     <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="produk">
-                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
-                                class="fas fa-seedling text-emerald-500 mr-2"></i>Produk</h4>
-                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
-                                required type="text" /><button
-                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i class="fas fa-seedling text-emerald-500 mr-2"></i>Produk</h4>
+                        <form class="grid gap-2 mb-3 af-master-form"><input class="af-input" name="nama" placeholder="Nama baru" required
+                                type="text" /><input class="af-input" name="kk" placeholder="Kata kunci (pisahkan dengan koma)" type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl">Tambah</button></form>
                         <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
                         <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
                     </div>
                     <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="lahan">
-                        <h4 class="text-base font-bold text-slate-800 mb-3"><i
-                                class="fas fa-mountain-sun text-amber-500 mr-2"></i>Jenis lahan</h4>
-                        <form class="flex gap-2 mb-3 af-master-form"><input class="af-input" placeholder="Nama baru"
-                                required type="text" /><button
-                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 rounded-2xl shrink-0">Tambah</button></form>
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i class="fas fa-mountain-sun text-amber-500 mr-2"></i>Jenis lahan</h4>
+                        <form class="grid gap-2 mb-3 af-master-form"><input class="af-input" name="nama" placeholder="Nama baru" required
+                                type="text" /><input class="af-input" name="kk" placeholder="Kata kunci (pisahkan dengan koma)" type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl">Tambah</button></form>
+                        <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
+                        <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
+                    </div>
+                    <div class="glass-card p-5 rounded-3xl shadow-sm border border-slate-200" data-af-master="kegunaan">
+                        <h4 class="text-base font-bold text-slate-800 mb-3"><i class="fas fa-bullseye text-rose-500 mr-2"></i>Kegunaan</h4>
+                        <form class="grid gap-2 mb-3 af-master-form"><input class="af-input" name="nama" placeholder="Nama baru" required
+                                type="text" /><input class="af-input" name="kk" placeholder="Kata kunci (pisahkan dengan koma)" type="text" /><button
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl">Tambah</button></form>
                         <p class="text-xs font-semibold text-rose-600 mb-2 hidden af-master-err"></p>
                         <ul class="divide-y divide-slate-100 text-sm font-medium text-slate-700 af-master-list"></ul>
                     </div>
@@ -6588,17 +6603,17 @@
             const AF_KEY = 'sb_publishable_2wrzqAwmpK7nTDaHDN6kzw_H6xBQIhf';
             const client = () => (window.afDb = window.afDb || window.supabase.createClient(AF_URL, AF_KEY, { auth: { persistSession: false, autoRefreshToken: false } }));
 
-            const T = { sumber: 'af_sumber', produk: 'af_produk', lahan: 'af_jenis_lahan', footage: 'af_footage', gambar: 'af_gambar', rekap: 'af_rekap_footage' };
+            const T = { sumber: 'af_sumber', produk: 'af_produk', lahan: 'af_jenis_lahan', footage: 'af_footage', gambar: 'af_gambar', kegunaan: 'af_kegunaan', rekap: 'af_rekap_footage' };
             const BUCKET = 'af-thumbnails';
-            const SEL = '*, af_produk(nama), af_jenis_lahan(nama), af_sumber(nama), af_gambar(id,path,urut)';
+            const SEL = '*, af_produk(nama), af_jenis_lahan(nama), af_sumber(nama), af_kegunaan(nama), af_gambar(id,path,urut)';
             const DIM = { tahun: 'Tahun', bulan: 'Bulan', produk: 'Produk', lahan: 'Jenis lahan', sumber: 'Sumber' };
             const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const BLN_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const state = {
                 sub: 'galeri', ready: false, bound: false, seq: 0, timer: null,
-                master: { sumber: [], produk: [], lahan: [] },
+                master: { sumber: [], produk: [], lahan: [], kegunaan: [] }, masterEdit: '',
                 rows: [], urls: {}, view: 'daftar',
-                pending: [], pendUrls: [], manual: {},
+                pending: [], pendUrls: [], auto: {}, induk: '',
                 rekap: [], dims: ['tahun', 'produk'], hasil: [],
                 modal: null
             };
@@ -6610,8 +6625,8 @@
             const fmtTgl = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} ${BLN[+m[2] - 1]} ${m[1]}` : (s || '-'); };
             const namaUser = () => { try { return JSON.parse(localStorage.getItem('data_user') || '{}').nama_user || 'Admin'; } catch (e) { return 'Admin'; } };
             const isMissing = e => e && (e.code === 'PGRST205' || e.code === '42P01' || e.code === 'PGRST200' || /does not exist|schema cache|relationship/i.test(e.message || ''));
-            // Judul preview otomatis: "Nama produk - Jenis lahan", contoh "Quick Boxer Rotary - Lahan Bekas Combine"
-            const judul = r => [r.af_produk?.nama, r.af_jenis_lahan?.nama].filter(Boolean).join(' - ') || r.nama_file;
+            // Judul: isian manual, bila kosong otomatis "Produk - Jenis lahan" (jika lahan kosong pakai kegunaan)
+            const judul = r => (r.judul && r.judul.trim()) || [r.af_produk?.nama, r.af_jenis_lahan?.nama || r.af_kegunaan?.nama].filter(Boolean).join(' - ') || r.nama_file;
             const urutGambar = r => (r.af_gambar || []).slice().sort((a, b) => a.urut - b.urut);
             const coverPath = r => r.thumbnail_path || urutGambar(r)[0]?.path || null;
 
@@ -6662,10 +6677,10 @@
 
             /* ---------------- Master data ---------------- */
             async function loadMaster() {
-                const res = await Promise.all([T.sumber, T.produk, T.lahan].map(t => client().from(t).select('*').order('nama')));
+                const res = await Promise.all([T.sumber, T.produk, T.lahan, T.kegunaan].map(t => client().from(t).select('*').order('nama')));
                 const bad = res.find(r => r.error);
                 if (bad) { showSetup(bad.error); return false; }
-                state.master = { sumber: res[0].data || [], produk: res[1].data || [], lahan: res[2].data || [] };
+                state.master = { sumber: res[0].data || [], produk: res[1].data || [], lahan: res[2].data || [], kegunaan: res[3].data || [] };
                 $('af-setup-banner').classList.add('hidden');
                 fillSelects(); renderMaster();
                 return true;
@@ -6681,15 +6696,23 @@
                 fillSelect('af-f-lahan', m.lahan, 'Semua jenis lahan');
                 fillSelect('af-f-sumber', m.sumber, 'Semua sumber');
                 fillSelect('af-produk', m.produk, 'Pilih produk');
-                fillSelect('af-lahan', m.lahan, 'Pilih jenis lahan');
-                fillSelect('af-sumber', m.sumber, 'Pilih sumber');
+                fillSelect('af-lahan', m.lahan, 'Pilih jenis lahan (opsional)');
+                fillSelect('af-sumber', m.sumber, 'Pilih sumber (opsional)');
+                fillSelect('af-kegunaan', m.kegunaan, 'Pilih kegunaan (opsional)');
             }
             function renderMaster() {
                 document.querySelectorAll('#af-pane-master [data-af-master]').forEach(box => {
                     const k = box.dataset.afMaster, list = state.master[k] || [];
-                    box.querySelector('.af-master-list').innerHTML = list.length
-                        ? list.map(r => `<li class="flex items-center justify-between py-2.5"><span>${esc(r.nama)}</span>
-                            <button type="button" data-af-del="${r.id}" data-af-nama="${esc(r.nama)}" class="text-xs font-bold text-rose-500 hover:text-rose-700 px-3 py-1.5 rounded-xl hover:bg-rose-50 transition-all">Hapus</button></li>`).join('')
+                    box.querySelector('.af-master-list').innerHTML = list.length ? list.map(r => state.masterEdit === `${k}:${r.id}`
+                        ? `<li class="py-3 space-y-2"><input class="af-input af-me-nama" value="${esc(r.nama)}" placeholder="Nama" />
+                            <input class="af-input af-me-kk" value="${esc(r.kata_kunci)}" placeholder="Kata kunci (pisahkan dengan koma)" />
+                            <div class="flex gap-2"><button type="button" data-af-save="${r.id}" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-xl">Simpan</button>
+                            <button type="button" data-af-cancel="1" class="bg-white border border-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-xl">Batal</button></div></li>`
+                        : `<li class="flex items-start justify-between gap-3 py-2.5"><div class="min-w-0"><span>${esc(r.nama)}</span>
+                            ${r.kata_kunci ? `<p class="text-[11px] text-slate-400 font-medium break-words">${esc(r.kata_kunci)}</p>` : ''}</div>
+                            <div class="flex shrink-0">
+                            <button type="button" data-af-edit="${r.id}" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-xl hover:bg-indigo-50 transition-all">Ubah</button>
+                            <button type="button" data-af-del="${r.id}" data-af-nama="${esc(r.nama)}" class="text-xs font-bold text-rose-500 hover:text-rose-700 px-3 py-1.5 rounded-xl hover:bg-rose-50 transition-all">Hapus</button></div></li>`).join('')
                         : '<li class="py-4 text-center text-slate-400 text-xs">Belum ada data.</li>';
                 });
             }
@@ -6697,12 +6720,21 @@
                 const p = box.querySelector('.af-master-err');
                 p.textContent = text || ''; p.classList.toggle('hidden', !text);
             }
-            async function masterTambah(box, input) {
-                const k = box.dataset.afMaster, nama = input.value.trim();
-                if (!nama) return;
-                const { error } = await client().from(T[k]).insert({ nama });
+            async function masterTambah(box, form) {
+                const k = box.dataset.afMaster, inNama = form.querySelector('[name=nama]'), inKk = form.querySelector('[name=kk]');
+                const nama = inNama.value.trim(); if (!nama) return;
+                const { error } = await client().from(T[k]).insert({ nama, kata_kunci: inKk.value.trim() || null });
                 if (error) return masterErr(box, error.code === '23505' ? 'Nama tersebut sudah ada.' : 'Gagal menambah: ' + error.message);
-                masterErr(box, ''); input.value = '';
+                masterErr(box, ''); inNama.value = ''; inKk.value = '';
+                await loadMaster();
+            }
+            async function masterSimpan(box, id) { // ubah nama dan kata kunci
+                const k = box.dataset.afMaster, li = box.querySelector('.af-me-nama').closest('li');
+                const nama = li.querySelector('.af-me-nama').value.trim(), kk = li.querySelector('.af-me-kk').value.trim();
+                if (!nama) return masterErr(box, 'Nama tidak boleh kosong.');
+                const { error } = await client().from(T[k]).update({ nama, kata_kunci: kk || null }).eq('id', id);
+                if (error) return masterErr(box, error.code === '23505' ? 'Nama tersebut sudah ada.' : 'Gagal menyimpan: ' + error.message);
+                masterErr(box, ''); state.masterEdit = '';
                 await loadMaster();
             }
             async function masterHapus(box, id, nama) {
@@ -6872,8 +6904,9 @@
                     <dl class="grid grid-cols-2 gap-x-4 gap-y-4">
                         ${info('Tanggal shooting', esc(fmtTgl(r.tanggal)))}${info('Sumber', esc(r.af_sumber?.nama))}
                         ${info('Produk', esc(r.af_produk?.nama))}${info('Jenis lahan', esc(r.af_jenis_lahan?.nama))}
-                        ${info('Lokasi shooting', esc(r.lokasi))}${info('Ukuran', nf(r.ukuran_gb, 2) + ' GB')}
-                        ${info('Kameramen', esc(r.kameramen))}${info('Dibuat oleh', esc(r.created_by))}
+                        ${info('Kegunaan', esc(r.af_kegunaan?.nama))}${info('Lokasi shooting', esc(r.lokasi))}
+                        ${info('Ukuran', nf(r.ukuran_gb, 2) + ' GB')}${info('Kameramen', esc(r.kameramen))}
+                        ${info('Dibuat oleh', esc(r.created_by))}
                     </dl>
                     <div><p class="${lbl}">Lokasi file di server</p>
                         <p class="text-sm font-medium text-slate-800 mt-0.5 break-all">${r.path_server ? esc(r.path_server) : '<span class="text-slate-300">-</span>'}</p></div>
@@ -6889,10 +6922,12 @@
                     <h3 class="text-lg font-black text-slate-900">Edit footage</h3>
                     <div class="grid grid-cols-2 gap-4">
                         ${fld('Nama file', `<input class="af-input" id="afm-nama" required value="${esc(r.nama_file)}" />`, true)}
+                        ${fld('Judul (opsional, kosong = otomatis)', `<input class="af-input" id="afm-judul" value="${esc(r.judul)}" />`, true)}
                         ${fld('Tanggal shooting', `<input class="af-input" id="afm-tanggal" required type="date" value="${esc(r.tanggal)}" />`)}
-                        ${fld('Sumber', `<select class="af-input" id="afm-sumber" required>${opt(state.master.sumber, r.sumber_id, 'Pilih sumber')}</select>`)}
+                        ${fld('Sumber', `<select class="af-input" id="afm-sumber">${opt(state.master.sumber, r.sumber_id, 'Tanpa sumber')}</select>`)}
                         ${fld('Produk', `<select class="af-input" id="afm-produk" required>${opt(state.master.produk, r.produk_id, 'Pilih produk')}</select>`)}
-                        ${fld('Jenis lahan', `<select class="af-input" id="afm-lahan" required>${opt(state.master.lahan, r.jenis_lahan_id, 'Pilih jenis lahan')}</select>`)}
+                        ${fld('Jenis lahan', `<select class="af-input" id="afm-lahan">${opt(state.master.lahan, r.jenis_lahan_id, 'Tanpa jenis lahan')}</select>`)}
+                        ${fld('Kegunaan', `<select class="af-input" id="afm-kegunaan">${opt(state.master.kegunaan, r.kegunaan_id, 'Tanpa kegunaan')}</select>`)}
                         ${fld('Lokasi shooting', `<input class="af-input" id="afm-lokasi" value="${esc(r.lokasi)}" />`)}
                         ${fld('Ukuran (GB)', `<input class="af-input" id="afm-ukuran" min="0" step="0.01" type="number" value="${esc(r.ukuran_gb)}" />`)}
                         ${fld('Kameramen', `<input class="af-input" id="afm-kameramen" value="${esc(r.kameramen)}" />`)}
@@ -6981,12 +7016,13 @@
             async function simpanEdit() {
                 const m = state.modal; if (!m) return;
                 const v = id => $(id).value.trim(), nama = v('afm-nama');
-                if (!/^\d{8}_\S+$/.test(nama)) { setMsg('Gagal: nama file harus diawali tanggal 8 digit lalu garis bawah, contoh 20261208_panen-kebun.', false); return renderModal2(); }
+                if (!namaValid(nama)) { setMsg('Gagal: nama file harus diawali 8 digit tanggal yang valid (YYYYMMDD), contoh 20261208 Panen kebun.', false); return renderModal2(); }
                 if (!$('afm-form').reportValidity()) return;
                 const nul = id => v(id) || null;
                 const upd = {
                     nama_file: nama, tanggal: v('afm-tanggal'),
-                    sumber_id: Number(v('afm-sumber')), produk_id: Number(v('afm-produk')), jenis_lahan_id: Number(v('afm-lahan')),
+                    sumber_id: v('afm-sumber') ? Number(v('afm-sumber')) : null, produk_id: Number(v('afm-produk')),
+                    jenis_lahan_id: v('afm-lahan') ? Number(v('afm-lahan')) : null, kegunaan_id: v('afm-kegunaan') ? Number(v('afm-kegunaan')) : null, judul: nul('afm-judul'),
                     lokasi: nul('afm-lokasi'), path_server: nul('afm-path'), kameramen: nul('afm-kameramen'), tag: nul('afm-tag'), catatan: nul('afm-catatan'),
                     ukuran_gb: v('afm-ukuran') === '' ? 0 : Number(v('afm-ukuran'))
                 };
@@ -7023,28 +7059,96 @@
                 el.textContent = text; el.className = 'text-xs font-semibold mt-1.5 ' + (ok ? 'text-emerald-600' : 'text-amber-600');
             }
 
-            function isiTanggal() { // 20261208_nama -> tanggal terisi otomatis (jika valid)
-                const d = $('af-nama-file').value.slice(0, 8);
-                if (!/^\d{8}$/.test(d)) return;
+            /* ---- Deteksi dari nama file & folder ---- */
+            // A. normalisasi: huruf kecil, buang semua selain a-z dan 0-9 ("Cab.Medan" = "cab. medan")
+            const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const RE_TGL = /^\s*(\d{8})/;
+            const tglValid = d => {
+                if (!/^\d{8}$/.test(d)) return null;
                 const iso = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, dt = new Date(iso + 'T00:00:00Z');
-                if (!isNaN(dt) && dt.toISOString().slice(0, 10) === iso) $('af-tanggal').value = iso;
+                return (!isNaN(dt) && dt.toISOString().slice(0, 10) === iso) ? iso : null;
+            };
+            const namaValid = n => { const m = RE_TGL.exec(n || ''); return !!(m && tglValid(m[1])); };
+            const bersihTanggal = n => String(n || '').replace(/^\s*\d{8}(?:\s*[-&]\s*\d{1,8})?/, ''); // "20240423-26", "20250107 & 17"
+            const terms = (x, denganNama) => [...new Set([...(denganNama ? [x.nama] : []), ...String(x.kata_kunci || '').split(',')].map(norm).filter(Boolean))];
+            // cari item master pada teks ternormalisasi. 'awal' = muncul paling awal, 'akhir' = paling akhir; seri -> istilah lebih panjang
+            function cariMaster(list, teks, mode, denganNama) {
+                let best = null;
+                list.forEach(x => terms(x, denganNama).forEach(t => {
+                    const i = mode === 'akhir' ? teks.lastIndexOf(t) : teks.indexOf(t); if (i < 0) return;
+                    const pos = mode === 'akhir' ? i + t.length : -i;
+                    if (!best || pos > best.pos || (pos === best.pos && t.length > best.len)) best = { x, pos, len: t.length };
+                }));
+                return best ? best.x : null;
             }
-            const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\d{8}[_\s-]*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
-            function cocok(list, namaFile) { // nama master terpanjang yang muncul di nama file
-                const f = ' ' + norm(namaFile) + ' '; let best = null, bl = 0;
-                list.forEach(x => { const n = norm(x.nama); if (n && f.includes(' ' + n + ' ') && n.length > bl) { best = x; bl = n.length; } });
-                return best;
+            // D. sumber: (1) isi kurung terakhir, (2) hanya kata kunci pada seluruh nama, (3) pola Foto & Video / (Promosi), (4) kosong
+            function deteksiSumber(nama, teks) {
+                const S = state.master.sumber, kur = /\(([^()]*)\)\s*$/.exec(nama);
+                if (kur) { const m = cariMaster(S, norm(kur[1]), 'akhir', true); if (m) return m; }
+                const k = cariMaster(S, teks, 'akhir', false); if (k) return k;
+                if (/^\s*\d{8}(?:\s*[-&]\s*\d{1,8})?\s+foto\s*(?:&|dan)\s*video\b/i.test(nama) || /\(\s*promosi\s*\)\s*$/i.test(nama))
+                    return S.find(x => norm(x.nama) === 'desainpromosi') || S.find(x => norm(x.nama) === 'internal') || null;
+                return null;
             }
-            function deteksiDariNama() { // produk, jenis lahan, sumber dibaca dari nama file (kecuali sudah dipilih manual)
-                const nama = $('af-nama-file').value, hasil = [];
-                [['af-produk', 'produk', 'Produk'], ['af-lahan', 'lahan', 'Jenis lahan'], ['af-sumber', 'sumber', 'Sumber']].forEach(([id, k, l]) => {
-                    if (state.manual[id]) return;
-                    const m = cocok(state.master[k], nama);
-                    if (m) { $(id).value = String(m.id); hasil.push(`${l}: ${m.nama}`); }
-                });
-                return hasil;
+            // E. lokasi shooting: segmen setelah " - " terakhir, tanpa kurung akhir; nama orang di depan dibuang; ambil kota/kabupaten
+            function deteksiLokasi(nama) {
+                const i = nama.lastIndexOf(' - '); if (i < 0) return '';
+                const seg = nama.slice(i + 3).trim().replace(/\s*\([^()]*\)\s*$/, '').replace(/\)\s*$/, '').trim();
+                const parts = seg.split(',').map(x => x.trim()).filter(Boolean);
+                if (parts.length && /^(?:p\.|(?:pak|bu|bpk|ibu|mas|mbak)(?=[\s.]|$))/i.test(parts[0])) parts.shift();
+                return parts[0] || '';
             }
-            function ubahNama() { isiTanggal(); return deteksiDariNama(); }
+            function deteksiNama(nama, induk) {
+                const teks = norm(bersihTanggal(nama)), M = state.master, m = RE_TGL.exec(nama);
+                // C. produk: folder induk lebih dulu, baru nama file
+                let produk = induk ? cariMaster(M.produk, norm(induk), 'awal', true) : null;
+                if (!produk) produk = cariMaster(M.produk, teks, 'awal', true);
+                return {
+                    tanggal: m ? tglValid(m[1]) : null, produk,
+                    lahan: cariMaster(M.lahan, teks, 'awal', true), kegunaan: cariMaster(M.kegunaan, teks, 'awal', true),
+                    sumber: deteksiSumber(nama, teks), lokasi: deteksiLokasi(nama)
+                };
+            }
+
+            /* Isi hanya kolom yang masih kosong. Isian otomatis sebelumnya boleh diperbarui, isian manual tidak ditimpa. */
+            function isi(id, val) {
+                const el = $(id), ada = val !== undefined && val !== null && val !== '';
+                if (!ada) { if (state.auto[id]) { el.value = ''; delete state.auto[id]; } return false; } // tidak terdeteksi lagi: kosongkan isian otomatis lama
+                if (el.value !== '' && !state.auto[id]) return false;
+                el.value = val; state.auto[id] = true; return true;
+            }
+            const LABEL = [['af-tanggal', 'Tanggal'], ['af-produk', 'Produk'], ['af-lahan', 'Jenis lahan'], ['af-kegunaan', 'Kegunaan'], ['af-sumber', 'Sumber'], ['af-lokasi', 'Lokasi shooting'], ['af-ukuran', 'Ukuran'], ['af-path', 'Lokasi server']];
+            function nilaiTampil(id) {
+                const el = $(id);
+                if (el.tagName === 'SELECT') return el.options[el.selectedIndex]?.text || '';
+                return id === 'af-ukuran' ? el.value + ' GB' : id === 'af-path' ? 'terisi' : el.value;
+            }
+            function laporDeteksi(ctx) { // baris hijau = semua yang terisi otomatis, baris kuning = yang belum terdeteksi
+                const g = $('af-paste-msg'), w = $('af-paste-warn'), nama = $('af-nama-file').value.trim();
+                const got = LABEL.filter(([id]) => state.auto[id] && $(id).value !== '').map(([id, l]) => `${l}: ${nilaiTampil(id)}`);
+                const kosong = id => $(id).value === '', warn = [];
+                if (nama) {
+                    if (kosong('af-tanggal')) warn.push('Tanggal tidak terbaca: nama file harus diawali 8 digit YYYYMMDD.');
+                    if (kosong('af-produk')) warn.push('Produk tidak terdeteksi: pilih manual (wajib) atau tambahkan kata kunci di Master data.');
+                    if (kosong('af-sumber')) warn.push('Sumber tidak terdeteksi: pilih manual atau tambahkan kata kunci di Master data.');
+                    const opsi = [['af-lahan', 'jenis lahan'], ['af-kegunaan', 'kegunaan'], ['af-lokasi', 'lokasi shooting']].filter(([id]) => kosong(id)).map(x => x[1]);
+                    if (opsi.length) warn.push(`Boleh kosong, tidak terdeteksi: ${opsi.join(', ')}.`);
+                }
+                if (ctx && ctx.paste && kosong('af-ukuran')) warn.push('Ukuran tidak ditemukan di tempelan: isi manual.');
+                g.textContent = got.length ? 'Terdeteksi dari nama file: ' + got.join(' · ') : '';
+                g.className = 'text-xs font-semibold mt-1.5 text-emerald-600' + (got.length ? '' : ' hidden');
+                w.textContent = warn.join('\n');
+                w.className = 'text-xs font-semibold mt-1 text-amber-600 whitespace-pre-line' + (warn.length ? '' : ' hidden');
+            }
+            function jalankanDeteksi(ctx) {
+                const nama = $('af-nama-file').value.trim();
+                if (nama) {
+                    const d = deteksiNama(nama, state.induk);
+                    isi('af-tanggal', d.tanggal); isi('af-produk', d.produk && String(d.produk.id)); isi('af-lahan', d.lahan && String(d.lahan.id));
+                    isi('af-kegunaan', d.kegunaan && String(d.kegunaan.id)); isi('af-sumber', d.sumber && String(d.sumber.id)); isi('af-lokasi', d.lokasi);
+                }
+                laporDeteksi(ctx);
+            }
 
             /* gambar yang menunggu diunggah (gambar pertama = sampul) */
             function renderPending() {
@@ -7066,7 +7170,7 @@
             async function simpan(e) {
                 e.preventDefault();
                 const form = e.target, nama = $('af-nama-file').value.trim();
-                if (!/^\d{8}_\S+$/.test(nama)) return pesan('Gagal: nama file harus diawali tanggal 8 digit lalu garis bawah, contoh 20261208_panen-kebun.', false);
+                if (!namaValid(nama)) return pesan('Gagal: nama file harus diawali 8 digit tanggal yang valid (YYYYMMDD), contoh 20261208 Panen kebun.', false);
                 if (!form.reportValidity()) return;
                 const btn = $('af-btn-simpan'), c = client(), files = state.pending.slice(), up = [];
                 btn.disabled = true; btn.classList.add('opacity-60'); pesan('Menyimpan...', true);
@@ -7077,10 +7181,11 @@
                     }
                     const row = {
                         nama_file: nama, tanggal: $('af-tanggal').value,
-                        sumber_id: Number($('af-sumber').value), produk_id: Number($('af-produk').value), jenis_lahan_id: Number($('af-lahan').value),
+                        sumber_id: $('af-sumber').value ? Number($('af-sumber').value) : null, produk_id: Number($('af-produk').value),
+                        jenis_lahan_id: $('af-lahan').value ? Number($('af-lahan').value) : null, kegunaan_id: $('af-kegunaan').value ? Number($('af-kegunaan').value) : null,
                         thumbnail_path: up[0] || null, created_by: namaUser()
                     };
-                    [['lokasi', 'af-lokasi'], ['path_server', 'af-path'], ['kameramen', 'af-kameramen'], ['tag', 'af-tag'], ['catatan', 'af-catatan']]
+                    [['lokasi', 'af-lokasi'], ['path_server', 'af-path'], ['kameramen', 'af-kameramen'], ['tag', 'af-tag'], ['catatan', 'af-catatan'], ['judul', 'af-judul']]
                         .forEach(([k, id]) => { const v = $(id).value.trim(); if (v) row[k] = v; });
                     if ($('af-ukuran').value !== '') row.ukuran_gb = Number($('af-ukuran').value); // kosong = default 0 di database
                     const kam = $('af-kameramen').value.trim();
@@ -7090,8 +7195,8 @@
                         const g = await c.from(T.gambar).insert(up.map((path, i) => ({ footage_id: ins.data.id, path, urut: i })));
                         if (g.error) { await c.from(T.footage).delete().eq('id', ins.data.id); throw new Error(g.error.message); }
                     }
-                    form.reset(); state.pending = []; renderPending(); state.manual = {};
-                    ingatKameramen(kam); isiKameramen(); $('af-paste-msg').classList.add('hidden');
+                    form.reset(); state.pending = []; renderPending(); state.auto = {}; state.induk = '';
+                    ingatKameramen(kam); isiKameramen(); $('af-paste-msg').classList.add('hidden'); $('af-paste-warn').classList.add('hidden');
                     pesan('Footage tersimpan.', true);
                 } catch (err) {
                     if (up.length) await c.storage.from(BUCKET).remove(up); // bersihkan gambar yatim
@@ -7118,29 +7223,54 @@
             }
             function isiKameramen() { const el = $('af-kameramen'); if (!el.value) el.value = bacaKameramen()[0] || ''; }
 
-            function parseInfo(text) { // hasil skrip "Salin info footage" (AF1) atau alamat folder dari "Copy as path"
-                const t = String(text || '').replace(/\r/g, '').trim(), lines = t.split('\n').map(s => s.trim());
-                if (lines[0] === 'AF1') {
-                    const o = {};
-                    lines.slice(1).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i)] = l.slice(i + 1); });
-                    return o.nama ? o : null;
+            // ukuran: angka sebelum GB/MB/TB (titik atau koma desimal), dikonversi ke GB, 2 desimal
+            function angkaGb(teks) {
+                const m = /(\d[\d.,]*)\s*(TB|GB|MB)\b/i.exec(teks); if (!m) return null;
+                let n = m[1].replace(/[.,]+$/, ''); const lc = n.lastIndexOf(','), ld = n.lastIndexOf('.');
+                if (lc >= 0 && ld >= 0) { const dec = lc > ld ? ',' : '.'; n = n.split(dec === ',' ? '.' : ',').join('').replace(dec, '.'); }
+                else if (lc >= 0) n = n.replace(',', '.');
+                let v = parseFloat(n); if (isNaN(v)) return null;
+                const u = m[2].toUpperCase(); if (u === 'MB') v /= 1024; else if (u === 'TB') v *= 1024;
+                return Math.round(v * 100) / 100;
+            }
+            function cariPath(teks) { // baris berawalan \\ (UNC) atau D:\ ; toleran terhadap kutip dan path di tengah baris
+                const baris = teks.split('\n');
+                for (const raw of baris) {
+                    const l = raw.trim().replace(/^[\s"'`]+|[\s"'`]+$/g, '');
+                    if (/^(\\\\[^\\\s]|[A-Za-z]:[\\/])/.test(l)) return l;
                 }
-                const one = t.replace(/^"|"$/g, '').replace(/[\\/]+$/, '');
-                if (lines.length === 1 && /^([A-Za-z]:[\\/]|\\\\)/.test(one)) {
-                    const nama = one.split(/[\\/]/).pop();
-                    return nama ? { nama, lokasi: one, dariPath: true } : null;
+                for (const raw of baris) {
+                    const m = /(\\\\[^\\\s"'][^\r\n"']*|[A-Za-z]:\\[^\r\n"']*)/.exec(raw);
+                    if (m) return m[1].trim().replace(/[\s"'`]+$/, '');
                 }
-                return null;
+                return '';
+            }
+            const bersihInduk = s => String(s || '').trim().replace(/^\[\s*\d+\s*[.)\-]*\s*/, '').replace(/\]\s*$/, '').trim(); // "[1. QUICK BOXER ROTARY]" -> "QUICK BOXER ROTARY"
+            function parseInfo(text) { // toleran: urutan baris bebas, CRLF, BOM, spasi berlebih, tanda kutip, format AF1 maupun "Tersalin: .. GB" + path
+                const t = String(text || '').replace(/^\uFEFF/, '').replace(/\r/g, '');
+                const baris = t.split('\n').map(x => x.trim()).filter(Boolean);
+                if (!baris.length) return null;
+                const o = {};
+                if (baris[0] === 'AF1') baris.slice(1).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+                const path = (o.lokasi ? cariPath(o.lokasi) || o.lokasi : cariPath(t)).replace(/[\\/]+$/, '');
+                const seg = path.split(/[\\/]/).filter(Boolean);
+                let nama = (o.nama || '').replace(/^"|"$/g, '').trim();
+                if (!nama && seg.length && !/^[A-Za-z]:$/.test(seg[seg.length - 1])) nama = seg[seg.length - 1].replace(/^[\s"'`]+|[\s"'`]+$/g, '');
+                if (!nama && !path) return null;
+                const induk = seg.length > 1 ? bersihInduk(seg[seg.length - 2]) : '';
+                let gb = null;
+                if (o.gb !== undefined && o.gb !== '' && !isNaN(Number(o.gb))) gb = Math.round(Number(o.gb) * 100) / 100;
+                if (gb === null) gb = angkaGb(t.split('\n').filter(l => !path || !l.includes(path)).join('\n'));
+                if (gb === null) gb = angkaGb(t);
+                return { nama, lokasi: path, induk, gb, sendiri: baris.length === 1 && gb === null && !o.nama };
             }
             function terapkanInfo(o) {
-                $('af-nama-file').value = o.nama;
-                const det = ubahNama();
-                if (o.lokasi) $('af-path').value = o.lokasi;
-                const gb = Number(o.gb), adaGb = o.gb !== undefined && o.gb !== '' && !isNaN(gb);
-                if (adaGb) $('af-ukuran').value = gb;
+                state.induk = o.induk || '';
+                if (o.nama) isi('af-nama-file', o.nama);
+                if (o.lokasi) isi('af-path', o.lokasi);
+                if (o.gb !== null && o.gb !== undefined) isi('af-ukuran', o.gb);
                 isiKameramen();
-                const warn = /^\d{8}_\S+$/.test(o.nama) ? '' : ' Perhatian: nama belum diawali tanggal 8 digit (contoh 20261208_nama).';
-                infoPaste(`Terisi dari folder: ${o.nama}${adaGb ? ' (' + nf(gb, 2) + ' GB)' : ''}.` + (det.length ? ` Terdeteksi: ${det.join(', ')}.` : '') + warn, !warn);
+                jalankanDeteksi({ paste: true });
             }
             function tanganiPaste(e) {
                 const cd = e.clipboardData; if (!cd) return;
@@ -7149,12 +7279,11 @@
                     if (img) { e.preventDefault(); tambahGambar([img.getAsFile()]); }
                     return;
                 }
-                if (!$('af-pane-tambah').offsetParent) return; // hanya saat form Tambah terlihat
-                if (img) { if (tambahPending([img.getAsFile()])) e.preventDefault(); return; }
+                if (!$('af-pane-tambah').offsetParent) return; // aktif di mana saja pada halaman Tambah
+                if (img) { if (tambahPending([img.getAsFile()])) e.preventDefault(); return; } // gambar ditangani fungsi lain
                 const info = parseInfo(cd.getData('text/plain'));
                 if (!info) return;
-                const diKolom = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-                if (info.dariPath && diKolom) return; // tempel alamat biasa ke kolom: biarkan normal
+                if (info.sendiri && e.target.id === 'af-path') return; // alamat biasa ke kolom lokasi server: tempel normal
                 e.preventDefault(); terapkanInfo(info);
             }
             async function tempelDariClipboard() { // tombol; butuh izin browser, Ctrl+V tetap cara utama
@@ -7264,10 +7393,10 @@
                 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.modal) tutupModal(); });
 
                 $('af-form').addEventListener('submit', simpan);
-                $('af-nama-file').addEventListener('input', () => {
-                    const det = ubahNama(); if (det.length) infoPaste('Terdeteksi dari nama file: ' + det.join(', ') + '.', true);
-                });
-                ['af-sumber', 'af-produk', 'af-lahan'].forEach(id => $(id).addEventListener('change', () => { state.manual[id] = true; }));
+                $('af-nama-file').addEventListener('input', () => { delete state.auto['af-nama-file']; jalankanDeteksi({}); });
+                // isian yang diubah pengguna dianggap manual (tidak ditimpa deteksi berikutnya)
+                ['af-tanggal', 'af-produk', 'af-lahan', 'af-kegunaan', 'af-sumber', 'af-lokasi', 'af-ukuran', 'af-path']
+                    .forEach(id => $(id).addEventListener($(id).tagName === 'SELECT' ? 'change' : 'input', () => { delete state.auto[id]; }));
                 const drop = $('af-drop');
                 drop.addEventListener('click', e => { if (e.target.id !== 'af-thumb') $('af-thumb').click(); });
                 drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('af-thumb').click(); } });
@@ -7293,11 +7422,15 @@
                 const pane = $('af-pane-master');
                 pane.addEventListener('submit', e => {
                     const f = e.target.closest('.af-master-form'); if (!f) return;
-                    e.preventDefault(); masterTambah(f.closest('[data-af-master]'), f.querySelector('input'));
+                    e.preventDefault(); masterTambah(f.closest('[data-af-master]'), f);
                 });
                 pane.addEventListener('click', e => {
-                    const b = e.target.closest('[data-af-del]'); if (!b) return;
-                    masterHapus(b.closest('[data-af-master]'), b.dataset.afDel, b.dataset.afNama);
+                    const box = e.target.closest('[data-af-master]'); if (!box) return;
+                    const k = box.dataset.afMaster, ed = e.target.closest('[data-af-edit]'), sv = e.target.closest('[data-af-save]');
+                    if (ed) { state.masterEdit = `${k}:${ed.dataset.afEdit}`; renderMaster(); return; }
+                    if (e.target.closest('[data-af-cancel]')) { state.masterEdit = ''; renderMaster(); return; }
+                    if (sv) { masterSimpan(box, sv.dataset.afSave); return; }
+                    const b = e.target.closest('[data-af-del]'); if (b) masterHapus(box, b.dataset.afDel, b.dataset.afNama);
                 });
             }
 
