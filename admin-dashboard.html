@@ -25239,7 +25239,7 @@
                     const opsi = [['af-lahan', 'jenis lahan'], ['af-kegunaan', 'kegunaan'], ['af-lokasi', 'lokasi shooting']].filter(([id]) => kosong(id)).map(x => x[1]);
                     if (opsi.length) warn.push(`Boleh kosong, tidak terdeteksi: ${opsi.join(', ')}.`);
                 }
-                if (ctx && ctx.paste && kosong('af-ukuran')) warn.push('Ukuran tidak ditemukan di tempelan: isi manual.');
+                if (ctx && ctx.paste && kosong('af-ukuran')) warn.push('Ukuran tidak ditemukan di tempelan: isi manual.' + (ctx.cuplikan ? ` Isi tempelan: "${ctx.cuplikan}"` : ''));
                 g.textContent = got.length ? 'Terdeteksi dari nama file: ' + got.join(' · ') : '';
                 g.className = 'text-xs font-semibold mt-1.5 text-emerald-600' + (got.length ? '' : ' hidden');
                 w.textContent = warn.join('\n');
@@ -25328,46 +25328,81 @@
             }
             function isiKameramen() { const el = $('af-kameramen'); if (!el.value) el.value = bacaKameramen()[0] || ''; }
 
-            // ukuran: angka sebelum GB/MB/TB (titik atau koma desimal), dikonversi ke GB, 2 desimal
-            function angkaGb(teks) {
-                const m = /(\d[\d.,]*)\s*(TB|GB|MB)\b/i.exec(teks); if (!m) return null;
-                let n = m[1].replace(/[.,]+$/, ''); const lc = n.lastIndexOf(','), ld = n.lastIndexOf('.');
+            // angka dengan pemisah campur: "58,22" "58.22" "1.234,5" "62.514.528.768" -> number
+            function angkaDari(str) {
+                let n = String(str).replace(/[^\d.,]/g, '').replace(/^[.,]+|[.,]+$/g, ''); if (!n) return NaN;
+                const lc = n.lastIndexOf(','), ld = n.lastIndexOf('.'), nc = (n.match(/,/g) || []).length, nd = (n.match(/\./g) || []).length;
                 if (lc >= 0 && ld >= 0) { const dec = lc > ld ? ',' : '.'; n = n.split(dec === ',' ? '.' : ',').join('').replace(dec, '.'); }
-                else if (lc >= 0) n = n.replace(',', '.');
-                let v = parseFloat(n); if (isNaN(v)) return null;
-                const u = m[2].toUpperCase(); if (u === 'MB') v /= 1024; else if (u === 'TB') v *= 1024;
-                return Math.round(v * 100) / 100;
+                else if (nc > 1) n = n.split(',').join('');
+                else if (nd > 1) n = n.split('.').join('');
+                else if (nc === 1) n = n.replace(',', '.');
+                return parseFloat(n);
             }
-            function cariPath(teks) { // baris berawalan \\ (UNC) atau D:\ ; toleran terhadap kutip dan path di tengah baris
-                const baris = teks.split('\n');
+            const KE_GB = { tb: 1024, tib: 1024, gb: 1, gib: 1, gigabyte: 1, gigabytes: 1, mb: 1 / 1024, mib: 1 / 1024, megabyte: 1 / 1024, megabytes: 1 / 1024, kb: 1 / 1048576, kib: 1 / 1048576, byte: 1 / 1073741824, bytes: 1 / 1073741824 };
+            const bulat2 = v => Math.round(v * 100) / 100;
+            const angkaTanpaSatuan = v => bulat2(v >= 1e6 ? v / 1073741824 : v); // >= 1 juta dianggap byte
+            // ukuran dalam GB (2 desimal) atau null. Urutan: (1) angka + satuan, (2) baris berlabel tanpa satuan, (3) baris berisi angka saja
+            function angkaGb(teks) {
+                const t = String(teks || '').replace(/\r/g, '');
+                const m = /(\d[\d.,]*)[\s|]*(TiB|GiB|MiB|KiB|TB|GB|MB|KB|gigabytes?|megabytes?|bytes?)\b/i.exec(t);
+                if (m) { const v = angkaDari(m[1]) * KE_GB[m[2].toLowerCase()]; if (!isNaN(v)) return bulat2(v); }
+                for (const l of t.split('\n')) {
+                    const k = /^\s*(?:gb|ukuran|size|total|tersalin|besar|jumlah)\b[^\d\n]*?(\d[\d.,]*)\s*$/i.exec(l);
+                    if (k) { const v = angkaDari(k[1]); if (!isNaN(v)) return angkaTanpaSatuan(v); }
+                }
+                for (const l of t.split('\n')) {
+                    const k = /^\s*(\d[\d.,]*)\s*$/.exec(l);
+                    if (k && !tglValid(k[1])) { const v = angkaDari(k[1]); if (!isNaN(v)) return angkaTanpaSatuan(v); } // angka 8 digit yang berupa tanggal diabaikan
+                }
+                return null;
+            }
+            // baris berawalan \\ (UNC) atau D:\ ; toleran terhadap kutip, pemisah tab, "(58.22 GB)" di ujung baris, dan path di tengah baris.
+            // 'sisa' = bagian baris selain path (tempat ukuran mungkin berada)
+            function cariPath(teks) {
+                const baris = teks.split('\n'), trim = x => x.replace(/^[\s"'`]+|[\s"'`]+$/g, '');
                 for (const raw of baris) {
-                    const l = raw.trim().replace(/^[\s"'`]+|[\s"'`]+$/g, '');
-                    if (/^(\\\\[^\\\s]|[A-Za-z]:[\\/])/.test(l)) return l;
+                    const l = trim(raw);
+                    if (/^(\\\\[^\\\s]|[A-Za-z]:[\\/])/.test(l)) {
+                        const bagian = l.split(/\t|\|/); let path = trim(bagian[0]), sisa = bagian.slice(1).join(' ');
+                        const mk = /\s*[(\[]\s*(\d[\d.,]*\s*(?:TiB|GiB|MiB|KiB|TB|GB|MB|KB|bytes?))\s*[)\]]\s*$/i.exec(path);
+                        if (mk) { sisa += ' ' + mk[1]; path = trim(path.slice(0, mk.index)); }
+                        return { path, raw, sisa };
+                    }
                 }
                 for (const raw of baris) {
-                    const m = /(\\\\[^\\\s"'][^\r\n"']*|[A-Za-z]:\\[^\r\n"']*)/.exec(raw);
-                    if (m) return m[1].trim().replace(/[\s"'`]+$/, '');
+                    const m = /(\\\\[^\\\s"'][^\r\n"'\t|]*|[A-Za-z]:\\[^\r\n"'\t|]*)/.exec(raw);
+                    if (m) return { path: trim(m[1]), raw, sisa: raw.replace(m[0], ' ') };
                 }
-                return '';
+                return { path: '', raw: '', sisa: '' };
             }
             const bersihInduk = s => String(s || '').trim().replace(/^\[\s*\d+\s*[.)\-]*\s*/, '').replace(/\]\s*$/, '').trim(); // "[1. QUICK BOXER ROTARY]" -> "QUICK BOXER ROTARY"
-            function parseInfo(text) { // toleran: urutan baris bebas, CRLF, BOM, spasi berlebih, tanda kutip, format AF1 maupun "Tersalin: .. GB" + path
+            function parseInfo(text) { // toleran: urutan baris bebas, CRLF, BOM, spasi berlebih, tanda kutip; format AF1 maupun "Tersalin: .. GB" + path
                 const t = String(text || '').replace(/^\uFEFF/, '').replace(/\r/g, '');
                 const baris = t.split('\n').map(x => x.trim()).filter(Boolean);
                 if (!baris.length) return null;
                 const o = {};
                 if (baris[0] === 'AF1') baris.slice(1).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
-                const path = (o.lokasi ? cariPath(o.lokasi) || o.lokasi : cariPath(t)).replace(/[\\/]+$/, '');
-                const seg = path.split(/[\\/]/).filter(Boolean);
+                // format skrip "Salin info footage": ARSIP|path|angka|satuan  (contoh: ARSIP|\\srv\share\folder|29.12|GB)
+                let gbPasti = null;
+                const ar = baris.find(l => /^ARSIP\s*\|/i.test(l));
+                if (ar) {
+                    const f = ar.split('|').map(x => x.trim());
+                    if (f[1]) o.lokasi = f[1];
+                    if (f.length >= 4) { const v = angkaDari(f[2]), k = KE_GB[f[3].toLowerCase()]; if (!isNaN(v) && k) gbPasti = bulat2(v * k); }
+                    else if (f.length === 3) { const v = angkaDari(f[2]); if (!isNaN(v)) gbPasti = angkaTanpaSatuan(v); }
+                }
+                let pr = cariPath(t);
+                if (o.lokasi) { const r = cariPath(o.lokasi); pr = r.path ? r : { path: o.lokasi, raw: '', sisa: '' }; }
+                const path = pr.path.replace(/[\\/]+$/, ''), seg = path.split(/[\\/]/).filter(Boolean);
                 let nama = (o.nama || '').replace(/^"|"$/g, '').trim();
                 if (!nama && seg.length && !/^[A-Za-z]:$/.test(seg[seg.length - 1])) nama = seg[seg.length - 1].replace(/^[\s"'`]+|[\s"'`]+$/g, '');
                 if (!nama && !path) return null;
                 const induk = seg.length > 1 ? bersihInduk(seg[seg.length - 2]) : '';
-                let gb = null;
-                if (o.gb !== undefined && o.gb !== '' && !isNaN(Number(o.gb))) gb = Math.round(Number(o.gb) * 100) / 100;
-                if (gb === null) gb = angkaGb(t.split('\n').filter(l => !path || !l.includes(path)).join('\n'));
-                if (gb === null) gb = angkaGb(t);
-                return { nama, lokasi: path, induk, gb, sendiri: baris.length === 1 && gb === null && !o.nama };
+                let gb = gbPasti;
+                if (gb === null && o.gb !== undefined && o.gb !== '') { const v = angkaDari(o.gb); if (!isNaN(v)) gb = angkaTanpaSatuan(v); }
+                if (gb === null) gb = angkaGb(t.split('\n').filter(l => !pr.raw || l.trim() !== pr.raw.trim()).join('\n') + '\n' + pr.sisa);
+                if (gb === null) { const m = /(\d[\d.,]*)\s*(TiB|GiB|MiB|KiB|TB|GB|MB|KB|bytes?)\b/i.exec(t); if (m) gb = bulat2(angkaDari(m[1]) * KE_GB[m[2].toLowerCase()]); }
+                return { nama, lokasi: path, induk, gb, mentah: t.trim(), sendiri: baris.length === 1 && gb === null && !o.nama };
             }
             function terapkanInfo(o) {
                 state.induk = o.induk || '';
@@ -25375,7 +25410,7 @@
                 if (o.lokasi) isi('af-path', o.lokasi);
                 if (o.gb !== null && o.gb !== undefined) isi('af-ukuran', o.gb);
                 isiKameramen();
-                jalankanDeteksi({ paste: true });
+                jalankanDeteksi({ paste: true, cuplikan: String(o.mentah || '').replace(/\s*\n\s*/g, ' ↵ ').slice(0, 160) });
             }
             function tanganiPaste(e) {
                 const cd = e.clipboardData; if (!cd) return;
