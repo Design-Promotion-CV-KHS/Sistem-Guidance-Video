@@ -10630,17 +10630,19 @@
 
         /* ===== PENILAIAN 5 ASPEK (bintang 1-4) ===== */
         const CB_ASPEK = [
-            { col: 'nilai_kelengkapan', label: 'Kelengkapan Video', hint: 'Shot sebelum, saat, dan sesudah diolah, serta wawancara',
-              tips: ['Lengkapi video lahan sebelum, saat, dan setelah diolah (masing-masing min. 5 klip).', 'Sertakan rekaman wawancara sesuai skenario.'] },
-            { col: 'nilai_audio', label: 'Kejelasan Audio', hint: 'Suara narasumber terdengar, minim angin dan suara mesin',
-              tips: ['Gunakan mic eksternal dan dekatkan ke narasumber.', 'Matikan mesin saat wawancara dan hindari arah angin.'] },
-            { col: 'nilai_kejernihan', label: 'Kejernihan Video', hint: 'Fokus, tajam, tidak buram',
-              tips: ['Bersihkan lensa sebelum merekam.', 'Ketuk layar pada objek agar fokus, hindari zoom digital.'] },
-            { col: 'nilai_kualitas', label: 'Kualitas Video', hint: 'Pencahayaan, sudut ambil, komposisi, resolusi',
-              tips: ['Hindari membelakangi matahari, rekam pagi atau sore.', 'Rekam resolusi min. 1080p dengan variasi angle.'] },
-            { col: 'nilai_kestabilan', label: 'Kestabilan Video', hint: 'Tidak goyang, gerakan halus',
-              tips: ['Gunakan tripod atau pegang HP dengan dua tangan.', 'Tahan setiap shot min. 5-10 detik, gerakkan kamera perlahan.'] }
+            { col: 'nilai_kelengkapan', label: 'Kelengkapan Video', tips: ["Lengkapi video sebelum, saat, dan setelah olah lahan.", "Tambahkan video wawancara dan surat persetujuan publikasi."] },
+            { col: 'nilai_audio', label: 'Kejelasan Audio', tips: ["Gunakan mic eksternal dan dekatkan ke narasumber.", "Matikan mesin saat wawancara dan hindari arah angin agar bebas noise."] },
+            { col: 'nilai_kejernihan', label: 'Kejernihan Video', tips: ["Bersihkan lensa dan ketuk layar pada objek agar fokus.", "Rekam dengan resolusi tinggi (min. 1080p) dan hindari zoom digital."] },
+            { col: 'nilai_kualitas', label: 'Kualitas Video', tips: ["Susun skenario sebelum mengambil video.", "Ikuti urutan dan isi skenario saat pengambilan video."] },
+            { col: 'nilai_kestabilan', label: 'Kestabilan Video', tips: ["Gunakan tripod atau pegang HP dengan dua tangan.", "Tahan setiap shot dan gerakkan kamera perlahan."] }
         ];
+        const CB_RUBRIK = {
+          nilai_kelengkapan: ["Hanya ada salah satu video (olah lahan, sebelum, atau sesudah olah lahan).", "Ada rangkaian video sebelum, saat, dan setelah olah lahan.", "Ada rangkaian video sebelum, saat, dan setelah olah lahan, ditambah video wawancara.", "Lengkap: video sebelum, saat, dan setelah olah lahan, video wawancara, serta surat persetujuan publikasi."],
+          nilai_audio: ["Tanpa mic eksternal dan terdapat noise (bising).", "Menggunakan mic eksternal, namun masih terdapat noise.", "Tanpa mic eksternal, tetapi audio bersih / bebas noise.", "Menggunakan mic eksternal dan audio bersih / bebas noise."],
+          nilai_kejernihan: ["Buram, pecah, dan beresolusi rendah.", "Masih buram atau pecah, dengan resolusi rendah.", "Tajam (tidak buram dan tidak pecah), namun resolusi masih rendah.", "Tajam (tidak buram dan tidak pecah) serta beresolusi tinggi."],
+          nilai_kualitas: ["Alur/isi tidak terskenario sama sekali.", "Terskenario, namun isi tidak sesuai skenario.", "Isi hampir sesuai skenario (ada sedikit penyimpangan).", "Isi sesuai skenario secara menyeluruh."],
+          nilai_kestabilan: ["Sangat bergetar (sulit diikuti).", "Bergetar (mengganggu kenyamanan tonton).", "Cukup stabil (hanya sedikit goyangan).", "Sangat stabil (mulus dan nyaman ditonton)."]
+        };
         const CB_BINTANG = {
             1: { teks: 'Kurang', warna: '#e11d48', bg: '#fff1f2' },
             2: { teks: 'Cukup', warna: '#d97706', bg: '#fffbeb' },
@@ -10697,13 +10699,16 @@
         }
 
         function cbRatingRender() {
+            const terbuka = [...document.querySelectorAll('#cb-rating-box details[open]')].map(d => d.dataset.rubrik);
             document.getElementById('cb-rating-box').innerHTML = CB_ASPEK.map(a => {
                 const n = cbRatingState[a.col] || 0;
                 const b = CB_BINTANG[n];
                 return `<div class="flex items-center justify-between gap-3 px-4 py-2.5">
-                    <div><div class="text-sm font-bold text-slate-800">${a.label}</div><div class="text-[11px] text-slate-400">${a.hint}</div></div>
+                    <div><div class="text-sm font-bold text-slate-800">${a.label}</div><div class="text-[11px] mt-0.5" style="color:${b ? b.warna : '#94a3b8'}">${n ? CB_RUBRIK[a.col][n - 1] : 'Klik bintang untuk melihat kriterianya'}</div>
+                    <details class="mt-1" data-rubrik="${a.col}"${terbuka.includes(a.col) ? ' open' : ''}><summary class="text-[11px] font-bold text-indigo-600 cursor-pointer select-none">Lihat rubrik</summary>${CB_RUBRIK[a.col].map((t, i) =>
+                        `<div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">${'★'.repeat(i + 1)}</b> ${t}</div>`).join('')}</details></div>
                     <div class="text-center shrink-0" style="width:164px;white-space:nowrap">
-                        <div>${[1, 2, 3, 4].map(i => `<button type="button" data-cb-star="${i}" data-col="${a.col}" title="${CB_BINTANG[i].teks}" aria-label="${a.label}: ${CB_BINTANG[i].teks}"
+                        <div>${[1, 2, 3, 4].map(i => `<button type="button" data-cb-star="${i}" data-col="${a.col}" title="${CB_BINTANG[i].teks}: ${CB_RUBRIK[a.col][i - 1]}" aria-label="${a.label}: ${CB_BINTANG[i].teks}"
                             style="font-size:26px;line-height:1;padding:0 4px;color:${i <= n ? '#f59e0b' : '#cbd5e1'}">★</button>`).join('')}</div>
                         <div style="font-size:11px;font-weight:800;color:${b ? b.warna : '#94a3b8'}">${b ? b.teks : 'Pilih bintang'}</div>
                     </div></div>`;
