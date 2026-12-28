@@ -1794,6 +1794,17 @@
 
       <div class="glass-card p-6 rounded-3xl shadow-sm hidden" id="eval-rekap"></div>
 
+      <details class="glass-card p-6 rounded-3xl shadow-sm">
+        <summary class="text-sm font-black text-slate-800 cursor-pointer select-none">Rubrik Penilaian Video (klik untuk melihat)</summary>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
+          <div><div class="text-xs font-black text-slate-800 mb-1">Kelengkapan Video</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★</b> Hanya ada salah satu video (olah lahan, sebelum, atau sesudah olah lahan).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★</b> Ada rangkaian video sebelum, saat, dan setelah olah lahan.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★</b> Ada rangkaian video sebelum, saat, dan setelah olah lahan, ditambah video wawancara.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★★</b> Lengkap: video sebelum, saat, dan setelah olah lahan, video wawancara, serta surat persetujuan publikasi.</div></div>
+          <div><div class="text-xs font-black text-slate-800 mb-1">Kejelasan Audio</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★</b> Tanpa mic eksternal dan terdapat noise (bising).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★</b> Menggunakan mic eksternal, namun masih terdapat noise.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★</b> Tanpa mic eksternal, tetapi audio bersih / bebas noise.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★★</b> Menggunakan mic eksternal dan audio bersih / bebas noise.</div></div>
+          <div><div class="text-xs font-black text-slate-800 mb-1">Kejernihan Video</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★</b> Buram, pecah, dan beresolusi rendah.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★</b> Masih buram atau pecah, dengan resolusi rendah.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★</b> Tajam (tidak buram dan tidak pecah), namun resolusi masih rendah.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★★</b> Tajam (tidak buram dan tidak pecah) serta beresolusi tinggi.</div></div>
+          <div><div class="text-xs font-black text-slate-800 mb-1">Kualitas Video</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★</b> Alur/isi tidak terskenario sama sekali.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★</b> Terskenario, namun isi tidak sesuai skenario.</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★</b> Isi hampir sesuai skenario (ada sedikit penyimpangan).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★★</b> Isi sesuai skenario secara menyeluruh.</div></div>
+          <div><div class="text-xs font-black text-slate-800 mb-1">Kestabilan Video</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★</b> Sangat bergetar (sulit diikuti).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★</b> Bergetar (mengganggu kenyamanan tonton).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★</b> Cukup stabil (hanya sedikit goyangan).</div><div class="text-[11px] text-slate-500 mt-1"><b style="color:#f59e0b">★★★★</b> Sangat stabil (mulus dan nyaman ditonton).</div></div>
+        </div>
+      </details>
+
       <!-- Tabel Hasil Evaluasi Responsif -->
       <div class="glass-card rounded-3xl overflow-hidden shadow-sm border border-slate-200">
         <div class="overflow-x-auto max-h-[550px] overflow-y-auto">
@@ -3449,6 +3460,13 @@
       { col: 'nilai_kualitas', label: 'Kualitas Video' },
       { col: 'nilai_kestabilan', label: 'Kestabilan Video' }
     ];
+    const CB_RUBRIK = {
+      nilai_kelengkapan: ["Hanya ada salah satu video (olah lahan, sebelum, atau sesudah olah lahan).", "Ada rangkaian video sebelum, saat, dan setelah olah lahan.", "Ada rangkaian video sebelum, saat, dan setelah olah lahan, ditambah video wawancara.", "Lengkap: video sebelum, saat, dan setelah olah lahan, video wawancara, serta surat persetujuan publikasi."],
+      nilai_audio: ["Tanpa mic eksternal dan terdapat noise (bising).", "Menggunakan mic eksternal, namun masih terdapat noise.", "Tanpa mic eksternal, tetapi audio bersih / bebas noise.", "Menggunakan mic eksternal dan audio bersih / bebas noise."],
+      nilai_kejernihan: ["Buram, pecah, dan beresolusi rendah.", "Masih buram atau pecah, dengan resolusi rendah.", "Tajam (tidak buram dan tidak pecah), namun resolusi masih rendah.", "Tajam (tidak buram dan tidak pecah) serta beresolusi tinggi."],
+      nilai_kualitas: ["Alur/isi tidak terskenario sama sekali.", "Terskenario, namun isi tidak sesuai skenario.", "Isi hampir sesuai skenario (ada sedikit penyimpangan).", "Isi sesuai skenario secara menyeluruh."],
+      nilai_kestabilan: ["Sangat bergetar (sulit diikuti).", "Bergetar (mengganggu kenyamanan tonton).", "Cukup stabil (hanya sedikit goyangan).", "Sangat stabil (mulus dan nyaman ditonton)."]
+    };
     const CB_BINTANG = {
       1: { teks: 'Kurang', warna: '#e11d48', bg: '#fff1f2' },
       2: { teks: 'Cukup', warna: '#d97706', bg: '#fffbeb' },
@@ -3473,13 +3491,13 @@
       const lama = cbCatatanLama(item);
       const catatan = lama ? `<div class="text-xs text-slate-500 leading-relaxed whitespace-pre-wrap" style="max-width:300px"><b>Catatan:</b> ${cpBranchEscape(lama)}</div>` : '';
       if (!CB_ASPEK.some(a => cbNilai(item, a.col))) return catatan || '<span class="text-xs text-slate-400">Belum dinilai</span>';
-      return `<div style="min-width:270px">${CB_ASPEK.map(a => {
+      return `<div style="min-width:270px;max-width:320px">${CB_ASPEK.map(a => {
         const n = cbNilai(item, a.col);
         const b = CB_BINTANG[n];
-        return `<div class="flex items-center gap-2 py-0.5 whitespace-nowrap" aria-label="${a.label}: ${n ? n + ' dari 4 bintang, ' + b.teks : 'belum dinilai'}">
+        return `<div class="py-1"><div class="flex items-center gap-2 whitespace-nowrap" aria-label="${a.label}: ${n ? n + ' dari 4 bintang, ' + b.teks : 'belum dinilai'}">
           <span class="text-[11px] font-bold text-slate-600" style="width:112px">${a.label}</span>
           <span style="color:#f59e0b;font-size:15px;letter-spacing:1px">${'★'.repeat(n)}<span style="color:#cbd5e1">${'★'.repeat(4 - n)}</span></span>
-          <span style="padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;color:${b ? b.warna : '#94a3b8'};background:${b ? b.bg : '#f1f5f9'}">${b ? b.teks : '-'}</span></div>`;
+          <span style="padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;color:${b ? b.warna : '#94a3b8'};background:${b ? b.bg : '#f1f5f9'}">${b ? b.teks : '-'}</span></div>${n ? `<div class="text-[11px] text-slate-500 leading-snug whitespace-normal">${CB_RUBRIK[a.col][n - 1]}</div>` : ''}</div>`;
       }).join('')}</div>` + (catatan ? `<div class="mt-2">${catatan}</div>` : '');
     }
     function cbHasilHtml(item) {
