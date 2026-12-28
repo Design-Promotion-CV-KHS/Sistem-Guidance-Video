@@ -6276,17 +6276,18 @@
                         <thead class="sticky top-0 z-10 bg-slate-100 shadow-sm">
                             <tr
                                 class="border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                                <th class="py-4 px-5 bg-slate-100">ID</th>
-                                <th class="py-4 px-5 bg-slate-100">Cabang</th>
-                                <th class="py-4 px-5 bg-slate-100">File / Sumber Video</th>
-                                <th class="py-4 px-5 bg-slate-100">Segmen</th>
-                                <th class="py-4 px-5 bg-slate-100">Grade</th>
-                                <th class="py-4 px-5 text-center bg-slate-100">Aksi</th>
+                                <th class="py-4 px-3 bg-slate-100">ID</th>
+                                <th class="py-4 px-3 bg-slate-100">Cabang</th>
+                                <th class="py-4 px-3 bg-slate-100">File / Sumber Video</th>
+                                <th class="py-4 px-3 bg-slate-100">Segmen</th>
+                                <th class="py-4 px-3 bg-slate-100 text-center">Hasil Penilaian</th>
+                                <th class="py-4 px-3 bg-slate-100">Saran Perbaikan</th>
+                                <th class="py-4 px-3 text-center bg-slate-100">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 text-sm text-slate-700 font-medium" id="cb-tabel-body">
                             <tr>
-                                <td class="text-center py-8 text-slate-400" colspan="6">Memuat data dari database...
+                                <td class="text-center py-8 text-slate-400" colspan="7">Memuat data dari database...
                                 </td>
                             </tr>
                         </tbody>
@@ -6299,9 +6300,9 @@
             <div
                 class="glass-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row md:items-center md:justify-between gap-6 shadow-sm">
                 <div>
-                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Hasil Evaluasi &amp; Alternatif Solusi
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Hasil Evaluasi &amp; Saran Perbaikan
                     </h3>
-                    <p class="text-sm text-slate-500 mt-1">Tinjau evaluasi video, alternatif solusi, serta grade per
+                    <p class="text-sm text-slate-500 mt-1">Tinjau penilaian 5 aspek, saran perbaikan, serta grade per
                         cabang.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
@@ -6367,30 +6368,31 @@
                         class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl shadow-inner">
                         ⭐</div>
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Data</p>
-                        <h4 class="text-xl font-black text-slate-900 mt-0.5" id="cb-eval-grade-info">Aktif</h4>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Nilai Rata-rata</p>
+                        <h4 class="text-xl font-black text-slate-900 mt-0.5" id="cb-eval-rata">-</h4>
                     </div>
                 </div>
             </div>
+            <div class="glass-card p-6 rounded-3xl shadow-sm" id="cb-eval-rekap"></div>
             <div class="glass-card rounded-3xl overflow-hidden shadow-sm border border-slate-200">
                 <div class="overflow-x-auto max-h-[550px] overflow-y-auto">
                     <table class="w-full text-left border-collapse">
                         <thead class="sticky top-0 z-10 bg-slate-100 shadow-sm">
-                            <tr
-                                class="border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                                <th class="py-4 px-5 bg-slate-100">ID</th>
-                                <th class="py-4 px-5 bg-slate-100">Cabang</th>
-                                <th class="py-4 px-5 bg-slate-100">File / Sumber Video</th>
-                                <th class="py-4 px-5 bg-slate-100">Evaluasi</th>
-                                <th class="py-4 px-5 bg-slate-100">Alternatif Solusi</th>
-                                <th class="py-4 px-5 bg-slate-100">Grade / Status</th>
-                                <th class="py-4 px-5 bg-slate-100 text-center">Status Dibaca</th>
+                            <tr class="border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-4 px-5 bg-slate-100">Video</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Kelengkapan Video</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Kejelasan Audio</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Kejernihan Video</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Kualitas Video</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Kestabilan Video</th>
+                                <th class="py-4 px-2 bg-slate-100 text-center">Hasil Akhir</th>
+                                <th class="py-4 px-5 bg-slate-100">Saran Perbaikan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 text-sm text-slate-700 font-medium"
                             id="cb-tabel-evaluasi-body">
                             <tr>
-                                <td class="text-center py-8 text-slate-400" colspan="7">Memuat data evaluasi...</td>
+                                <td class="text-center py-8 text-slate-400" colspan="8">Memuat data evaluasi...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -8338,27 +8340,27 @@
                         id="cb-input-file" placeholder="Contoh: 20260105 Demo Quick Boxer..." required="" type="text" />
                 </div>
                 <div>
-                    <label
-                        class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Evaluasi</label>
-                    <textarea
-                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-indigo-600 outline-none bg-white shadow-sm transition-all"
-                        id="cb-input-evaluasi" placeholder="Tuliskan hasil evaluasi video..." required=""
-                        rows="3"></textarea>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Penilaian 5 Aspek</label>
+                        <button type="button" class="text-[11px] font-bold text-slate-400 hover:text-rose-600" onclick="cbRatingKosongkan()">Kosongkan bintang</button>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100" id="cb-rating-box"></div>
+                    <div class="mt-2" id="cb-rating-summary"></div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Alternatif
-                        Solusi</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Saran Perbaikan</label>
+                    <div class="flex flex-wrap gap-1.5 mb-2" id="cb-tip-chips"></div>
                     <textarea
                         class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-indigo-600 outline-none bg-white shadow-sm transition-all"
-                        id="cb-input-solusi" placeholder="Tuliskan alternatif solusi perbaikan..." required=""
-                        rows="3"></textarea>
+                        id="cb-input-solusi" placeholder="Tuliskan saran perbaikan untuk cabang..." rows="4"></textarea>
                 </div>
+                <div class="hidden text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-2xl p-3 whitespace-pre-wrap" id="cb-catatan-lama"></div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Grade</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Grade <span class="normal-case text-slate-400">(terisi otomatis dari bintang, bisa diubah)</span></label>
                     <select
                         class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-indigo-600 outline-none bg-white shadow-sm transition-all"
-                        id="cb-input-grade" required="">
-                        <option value="">- Pilih Grade -</option>
+                        id="cb-input-grade">
+                        <option value="">- Belum dinilai -</option>
                         <option value="Grade A">Grade A</option>
                         <option value="Grade B">Grade B</option>
                         <option value="Reject">Reject</option>
@@ -10626,6 +10628,148 @@
         =================================================================== */
         let cbListEvaluasiGlobal = [];
 
+        /* ===== PENILAIAN 5 ASPEK (bintang 1-4) ===== */
+        const CB_ASPEK = [
+            { col: 'nilai_kelengkapan', label: 'Kelengkapan Video', hint: 'Shot sebelum, saat, dan sesudah diolah, serta wawancara',
+              tips: ['Lengkapi video lahan sebelum, saat, dan setelah diolah (masing-masing min. 5 klip).', 'Sertakan rekaman wawancara sesuai skenario.'] },
+            { col: 'nilai_audio', label: 'Kejelasan Audio', hint: 'Suara narasumber terdengar, minim angin dan suara mesin',
+              tips: ['Gunakan mic eksternal dan dekatkan ke narasumber.', 'Matikan mesin saat wawancara dan hindari arah angin.'] },
+            { col: 'nilai_kejernihan', label: 'Kejernihan Video', hint: 'Fokus, tajam, tidak buram',
+              tips: ['Bersihkan lensa sebelum merekam.', 'Ketuk layar pada objek agar fokus, hindari zoom digital.'] },
+            { col: 'nilai_kualitas', label: 'Kualitas Video', hint: 'Pencahayaan, sudut ambil, komposisi, resolusi',
+              tips: ['Hindari membelakangi matahari, rekam pagi atau sore.', 'Rekam resolusi min. 1080p dengan variasi angle.'] },
+            { col: 'nilai_kestabilan', label: 'Kestabilan Video', hint: 'Tidak goyang, gerakan halus',
+              tips: ['Gunakan tripod atau pegang HP dengan dua tangan.', 'Tahan setiap shot min. 5-10 detik, gerakkan kamera perlahan.'] }
+        ];
+        const CB_BINTANG = {
+            1: { teks: 'Kurang', warna: '#e11d48', bg: '#fff1f2' },
+            2: { teks: 'Cukup', warna: '#d97706', bg: '#fffbeb' },
+            3: { teks: 'Baik', warna: '#2563eb', bg: '#eff6ff' },
+            4: { teks: 'Sangat Baik', warna: '#059669', bg: '#ecfdf5' }
+        };
+        const CB_TANDA_CATATAN = '\nCatatan sebelumnya: ';
+        let cbRatingState = {};
+        let cbItemSedangDiedit = null;
+
+        const cbEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const cbNilai = (item, col) => { const n = Number(item && item[col]); return [1, 2, 3, 4].includes(n) ? n : 0; };
+        const cbSaran = item => item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '';
+        const cbEvaluasiTeks = item => item.Evaluasi || item.evaluasi || '';
+
+        // Hasil hanya dihitung bila kelima aspek sudah dinilai
+        function cbHasil(item) {
+            const nilai = CB_ASPEK.map(a => cbNilai(item, a.col));
+            if (nilai.some(n => !n)) return null;
+            const rata = nilai.reduce((x, y) => x + y, 0) / nilai.length;
+            return { rata, min: Math.min(...nilai), level: Math.min(4, Math.max(1, Math.round(rata))) };
+        }
+        function cbGradeSaran(h) {
+            if (h.rata >= 3.2 && h.min >= 2) return 'Grade A';
+            return h.rata >= 2.2 ? 'Grade B' : 'Reject';
+        }
+        function cbCatatanLama(item) {
+            const t = cbEvaluasiTeks(item);
+            if (!t.startsWith('[Penilaian]')) return t;
+            const i = t.indexOf(CB_TANDA_CATATAN);
+            return i < 0 ? '' : t.slice(i + CB_TANDA_CATATAN.length);
+        }
+        function cbBintangHtml(n) {
+            if (!n) return '<span class="text-slate-300 text-xs">Belum dinilai</span>';
+            const b = CB_BINTANG[n];
+            return `<div style="text-align:center;white-space:nowrap" aria-label="${n} dari 4 bintang, ${b.teks}">
+                <div style="color:#f59e0b;font-size:15px;letter-spacing:1px">${'★'.repeat(n)}<span style="color:#cbd5e1">${'★'.repeat(4 - n)}</span></div>
+                <span style="display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;color:${b.warna};background:${b.bg}">${b.teks}</span></div>`;
+        }
+        function cbHasilHtml(item) {
+            const h = cbHasil(item);
+            const grade = normalizeGrade(item.Grade || item.grade);
+            const gradeHtml = grade ? `<div class="text-[11px] font-bold text-slate-500 mt-1">${cbEsc(grade)}</div>` : '';
+            if (!h) return '<span class="text-slate-300 text-xs whitespace-nowrap">Belum dinilai</span>' + gradeHtml;
+            const b = CB_BINTANG[h.level];
+            return `<div style="text-align:center;white-space:nowrap"><div style="font-size:20px;font-weight:900;color:${b.warna}">${h.rata.toFixed(1)}<span style="font-size:11px;color:#94a3b8"> / 4</span></div>
+                <div style="font-size:11px;font-weight:800;color:${b.warna}">${b.teks}</div>${gradeHtml}</div>`;
+        }
+        function cbPrioritasHtml(item) {
+            const lemah = CB_ASPEK.map(a => ({ a, n: cbNilai(item, a.col) })).filter(x => x.n && x.n <= 2).sort((x, y) => x.n - y.n);
+            if (!lemah.length) return '';
+            return `<div class="flex flex-wrap gap-1 mb-1.5"><span class="text-[10px] font-extrabold uppercase text-slate-400">Perbaiki dulu:</span>${lemah.map(x =>
+                `<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;color:${CB_BINTANG[x.n].warna};background:${CB_BINTANG[x.n].bg}">${x.a.label.replace(' Video', '')}</span>`).join('')}</div>`;
+        }
+
+        function cbRatingRender() {
+            document.getElementById('cb-rating-box').innerHTML = CB_ASPEK.map(a => {
+                const n = cbRatingState[a.col] || 0;
+                const b = CB_BINTANG[n];
+                return `<div class="flex items-center justify-between gap-3 px-4 py-2.5">
+                    <div><div class="text-sm font-bold text-slate-800">${a.label}</div><div class="text-[11px] text-slate-400">${a.hint}</div></div>
+                    <div class="text-center shrink-0" style="width:164px;white-space:nowrap">
+                        <div>${[1, 2, 3, 4].map(i => `<button type="button" data-cb-star="${i}" data-col="${a.col}" title="${CB_BINTANG[i].teks}" aria-label="${a.label}: ${CB_BINTANG[i].teks}"
+                            style="font-size:26px;line-height:1;padding:0 4px;color:${i <= n ? '#f59e0b' : '#cbd5e1'}">★</button>`).join('')}</div>
+                        <div style="font-size:11px;font-weight:800;color:${b ? b.warna : '#94a3b8'}">${b ? b.teks : 'Pilih bintang'}</div>
+                    </div></div>`;
+            }).join('');
+
+            const h = cbHasil(cbRatingState);
+            const jumlah = CB_ASPEK.filter(a => cbRatingState[a.col]).length;
+            document.getElementById('cb-rating-summary').innerHTML = h
+                ? `<div class="rounded-2xl px-4 py-2 text-sm font-extrabold" style="color:${CB_BINTANG[h.level].warna};background:${CB_BINTANG[h.level].bg}">Nilai akhir ${h.rata.toFixed(1)} / 4 — ${CB_BINTANG[h.level].teks}</div>`
+                : `<p class="text-[11px] text-slate-400">${jumlah} dari 5 aspek dinilai.</p>`;
+
+            const tips = CB_ASPEK.filter(a => cbRatingState[a.col] && cbRatingState[a.col] <= 2).flatMap(a => a.tips);
+            document.getElementById('cb-tip-chips').innerHTML = tips.length
+                ? '<span class="w-full text-[11px] text-slate-400">Saran cepat (klik untuk menambahkan):</span>' + tips.map(t =>
+                    `<button type="button" data-cb-tip="${cbEsc(t)}" class="text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 hover:bg-indigo-100">+ ${cbEsc(t)}</button>`).join('')
+                : '';
+        }
+        function cbRatingMuat(item) {
+            cbItemSedangDiedit = item || null;
+            cbRatingState = {};
+            CB_ASPEK.forEach(a => { cbRatingState[a.col] = cbNilai(item, a.col); });
+            const lama = item ? cbCatatanLama(item) : '';
+            const box = document.getElementById('cb-catatan-lama');
+            box.textContent = lama ? 'Catatan evaluasi lama (tetap disimpan):\n' + lama : '';
+            box.classList.toggle('hidden', !lama);
+            cbRatingRender();
+        }
+        function cbRatingKosongkan() {
+            CB_ASPEK.forEach(a => { cbRatingState[a.col] = 0; });
+            document.getElementById('cb-input-grade').value = '';
+            cbRatingRender();
+        }
+        document.getElementById('cb-rating-box').addEventListener('click', e => {
+            const btn = e.target.closest('[data-cb-star]');
+            if (!btn) return;
+            cbRatingState[btn.dataset.col] = Number(btn.dataset.cbStar);
+            const h = cbHasil(cbRatingState);
+            if (h) document.getElementById('cb-input-grade').value = cbGradeSaran(h);
+            cbRatingRender();
+        });
+        document.getElementById('cb-tip-chips').addEventListener('click', e => {
+            const btn = e.target.closest('[data-cb-tip]');
+            if (!btn) return;
+            const area = document.getElementById('cb-input-solusi');
+            if (!area.value.includes(btn.dataset.cbTip)) area.value = (area.value.trim() ? area.value.trim() + '\n' : '') + '• ' + btn.dataset.cbTip;
+        });
+
+        // Rekap rata-rata per aspek (mengikuti filter cabang)
+        function cbRenderRekapAspek(data) {
+            const dinilai = data.filter(cbHasil);
+            const el = document.getElementById('cb-eval-rekap');
+            document.getElementById('cb-eval-rata').textContent = dinilai.length
+                ? (dinilai.reduce((t, i) => t + cbHasil(i).rata, 0) / dinilai.length).toFixed(1) + ' / 4' : '-';
+            if (!dinilai.length) { el.innerHTML = '<p class="text-sm text-slate-400">Belum ada video yang dinilai dengan bintang.</p>'; return; }
+            const rekap = CB_ASPEK.map(a => ({ a, rata: dinilai.reduce((t, i) => t + cbNilai(i, a.col), 0) / dinilai.length }));
+            const terlemah = rekap.reduce((x, y) => y.rata < x.rata ? y : x);
+            el.innerHTML = `<div class="flex flex-wrap justify-between gap-2 mb-3"><h4 class="text-sm font-black text-slate-800">Rapor per Aspek (${dinilai.length} video dinilai)</h4>
+                <span class="text-xs font-bold text-slate-500">Fokus perbaikan: <span class="text-rose-600">${terlemah.a.label}</span></span></div>` +
+                rekap.map(r => {
+                    const b = CB_BINTANG[Math.min(4, Math.max(1, Math.round(r.rata)))];
+                    return `<div class="flex items-center gap-3 py-1"><span class="text-xs font-bold text-slate-600" style="width:130px">${r.a.label}</span>
+                        <div class="flex-1 h-2.5 rounded-full bg-slate-100 overflow-hidden"><div style="height:100%;width:${r.rata / 4 * 100}%;background:${b.warna}"></div></div>
+                        <span class="text-xs font-extrabold" style="width:110px;color:${b.warna}">${r.rata.toFixed(1)} · ${b.teks}</span></div>`;
+                }).join('');
+        }
+
         // ==== BARU: populate dropdown "Nama Cabang" pada form Tambah/Edit dari daftar
         // nama cabang yang sudah ada di data (dinamis, mengikuti data Supabase saat ini). ====
         function cbPopulateCabangOptions() {
@@ -10911,7 +11055,7 @@
                 dataToRender = dataToRender.filter(item => (item.Segmen || item.segmen || '').trim() === selectedSegmen);
             }
             if (dataToRender.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400">Tidak ada data untuk filter ini.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">Tidak ada data untuk filter ini.</td></tr>`;
                 return;
             }
             tbody.innerHTML = '';
@@ -10924,14 +11068,15 @@
                 const grade = normalizeGrade(item.Grade || item.grade) || '-';
                 tbody.innerHTML += `
           <tr class="hover:bg-slate-50/80 transition-all duration-200">
-            <td class="py-4 px-5 font-mono text-xs text-slate-400">${idDisplay}</td>
-            <td class="py-4 px-5 font-bold text-slate-800">${cabang}</td>
-            <td class="py-4 px-5 truncate max-w-sm text-slate-600" title="${fileVideo}">${fileVideo}</td>
-            <td class="py-4 px-5"><span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-bold border border-slate-200">${segmen}</span></td>
-            <td class="py-4 px-5 font-bold text-xs text-indigo-600">${grade}</td>
-            <td class="py-4 px-5 text-center space-x-2 whitespace-nowrap">
-              <button onclick='cbEditData(${JSON.stringify(item)})' class="text-indigo-600 hover:text-indigo-800 font-bold text-xs bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition-all interactive-btn">Edit</button>
-              <button onclick='cbHapusData(${JSON.stringify(item)})' class="text-rose-600 hover:text-rose-800 font-bold text-xs bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition-all interactive-btn">Hapus</button>
+            <td class="py-4 px-3 font-mono text-xs text-slate-400">${idDisplay}</td>
+            <td class="py-4 px-3 font-bold text-slate-800">${cabang}</td>
+            <td class="py-4 px-3 truncate text-slate-600" style="max-width:230px" title="${fileVideo}">${fileVideo}</td>
+            <td class="py-4 px-3"><span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-bold border border-slate-200">${segmen}</span></td>
+            <td class="py-4 px-3 text-center">${cbHasilHtml(item)}</td>
+            <td class="py-4 px-3 text-xs text-slate-600" style="min-width:170px;max-width:260px">${cbPrioritasHtml(item)}<div class="whitespace-pre-wrap">${cbEsc(cbSaran(item)) || '-'}</div></td>
+            <td class="py-4 px-3 text-center space-x-2 whitespace-nowrap">
+              <button onclick="cbEditData(cbListEvaluasiGlobal[${cbListEvaluasiGlobal.indexOf(item)}])" class="text-indigo-600 hover:text-indigo-800 font-bold text-xs bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition-all interactive-btn">Edit</button>
+              <button onclick="cbHapusData(cbListEvaluasiGlobal[${cbListEvaluasiGlobal.indexOf(item)}])" class="text-rose-600 hover:text-rose-800 font-bold text-xs bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition-all interactive-btn">Hapus</button>
             </td>
           </tr>`;
             });
@@ -11036,10 +11181,10 @@
 
             document.getElementById('cb-eval-total').innerText = totalEval;
             document.getElementById('cb-eval-cabang-count').innerText = setCabangUnik.size;
-            document.getElementById('cb-eval-grade-info').innerText = totalEval > 0 ? 'Tersedia' : '-';
+            cbRenderRekapAspek(filteredEval);
 
             if (filteredEval.length === 0) {
-                tbodyEval.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">Tidak ada data evaluasi untuk cabang ini.</td></tr>`;
+                tbodyEval.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-slate-400">Tidak ada data evaluasi untuk cabang ini.</td></tr>`;
                 return;
             }
             tbodyEval.innerHTML = '';
@@ -11049,34 +11194,29 @@
                 const kolomId = idInfo ? idInfo.key : '';
                 const cabang = item.Cabang || item.cabang || '-';
                 const fileVideo = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '-';
-                const evaluasi = item.Evaluasi || item.evaluasi || '-';
-                const alternatifSolusi = item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '-';
-                const grade = normalizeGrade(item.Grade || item.grade) || '-';
                 const sudahDibaca = item.evaluasi_dibaca === true ||
                     String(item.evaluasi_dibaca).toLowerCase() === 'true' ||
                     String(item.evaluasi_dibaca) === '1' ||
                     String(item.evaluasi_dibaca).toLowerCase() === 'yes';
 
-                let badgeGrade = 'bg-slate-100 text-slate-700 border-slate-200';
-                const gUpper = String(grade).toUpperCase();
-                if (gUpper.includes('A')) badgeGrade = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                else if (gUpper.includes('B')) badgeGrade = 'bg-amber-50 text-amber-700 border-amber-200';
-                else if (gUpper.includes('REJECT')) badgeGrade = 'bg-rose-50 text-rose-700 border-rose-200';
+                const lama = cbCatatanLama(item);
+                const aspek = CB_ASPEK.some(x => cbNilai(item, x.col))
+                    ? CB_ASPEK.map(x => `<td class="py-4 px-2 text-center">${cbBintangHtml(cbNilai(item, x.col))}</td>`).join('')
+                    : `<td colspan="5" class="py-4 px-5 text-xs text-slate-500">${lama ? '<b>Evaluasi lama:</b> ' + cbEsc(lama) : 'Belum dinilai'}</td>`;
 
                 tbodyEval.innerHTML += `
-          <tr class="hover:bg-slate-50/80 transition-all duration-200">
-            <td class="py-4 px-5 font-mono text-xs text-slate-400">#${idEval}</td>
-            <td class="py-4 px-5 font-bold text-slate-800">${cabang}</td>
-            <td class="py-4 px-5 text-slate-700 font-medium max-w-xs truncate" title="${fileVideo}">${fileVideo}</td>
-            <td class="py-4 px-5 text-slate-600 text-xs leading-relaxed max-w-sm">${evaluasi}</td>
-            <td class="py-4 px-5 text-slate-600 text-xs leading-relaxed max-w-sm">${alternatifSolusi}</td>
-            <td class="py-4 px-5 whitespace-nowrap"><span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeGrade}">${grade !== '-' ? grade : 'Normal'}</span></td>
-            <td class="py-4 px-5 text-center whitespace-nowrap">
+          <tr class="hover:bg-slate-50/80 transition-all duration-200 align-top">
+            <td class="py-4 px-4" style="min-width:170px;max-width:200px">
+              <div class="font-bold text-slate-800">${cbEsc(cabang)} <span class="font-mono text-[11px] text-slate-400">#${cbEsc(idEval)}</span></div>
+              <div class="text-xs text-slate-500 my-1.5 break-words">${cbEsc(fileVideo)}</div>
               ${sudahDibaca
                         ? `<button type="button" data-action="ubah-status-dibaca" data-eval-id="${String(idEval).replace(/\"/g, '&quot;')}" data-status-baru="false" data-kolom-id="${kolomId}" class="relative z-10 pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all" title="Klik untuk mengubah kembali menjadi belum dibaca"><i class="fa-solid fa-circle-check"></i> Sudah Dibaca</button>`
                         : `<button type="button" data-action="ubah-status-dibaca" data-eval-id="${String(idEval).replace(/\"/g, '&quot;')}" data-status-baru="true" data-kolom-id="${kolomId}" class="relative z-10 pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all" title="Klik untuk menandai sudah dibaca"><i class="fa-regular fa-eye"></i> Belum Dibaca</button>`
                     }
             </td>
+            ${aspek}
+            <td class="py-4 px-3 text-center">${cbHasilHtml(item)}</td>
+            <td class="py-4 px-5 text-xs text-slate-600 leading-relaxed" style="min-width:190px;max-width:320px">${cbPrioritasHtml(item)}<div class="whitespace-pre-wrap">${cbEsc(cbSaran(item)) || '-'}</div></td>
           </tr>`;
             });
         }
@@ -11100,6 +11240,23 @@
             return sudah ? 'Sudah Dibaca' : 'Belum Dibaca';
         }
 
+        const CB_HEADER_EXPORT = ['ID', 'Cabang', 'File / Sumber Video', ...CB_ASPEK.map(a => a.label), 'Nilai Akhir', 'Grade', 'Status Dibaca', 'Catatan Evaluasi Lama', 'Saran Perbaikan'];
+        function cbBarisExport(item) {
+            const idInfo = getRowIdInfo(item);
+            const h = cbHasil(item);
+            return [
+                idInfo ? idInfo.value : '',
+                item.Cabang || item.cabang || '-',
+                item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '-',
+                ...CB_ASPEK.map(a => { const n = cbNilai(item, a.col); return n ? `${n} - ${CB_BINTANG[n].teks}` : '-'; }),
+                h ? `${h.rata.toFixed(1)} - ${CB_BINTANG[h.level].teks}` : '-',
+                normalizeGrade(item.Grade || item.grade) || '-',
+                cbBacaStatusDibaca(item),
+                cbCatatanLama(item) || '-',
+                cbSaran(item) || '-'
+            ];
+        }
+
         /* ---------- Export Excel (.xlsx) — Hasil Evaluasi Cabang ---------- */
         function cbExportExcel() {
             if (typeof XLSX === 'undefined') {
@@ -11112,24 +11269,11 @@
                 return;
             }
 
-            const header = ['ID', 'Cabang', 'File / Sumber Video', 'Evaluasi', 'Alternatif Solusi', 'Grade', 'Status Dibaca'];
-            const rows = baris.map(item => {
-                const idInfo = getRowIdInfo(item);
-                return [
-                    idInfo ? idInfo.value : '',
-                    item.Cabang || item.cabang || '-',
-                    item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '-',
-                    item.Evaluasi || item.evaluasi || '-',
-                    item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '-',
-                    normalizeGrade(item.Grade || item.grade) || '-',
-                    cbBacaStatusDibaca(item)
-                ];
-            });
+            const header = CB_HEADER_EXPORT;
+            const rows = baris.map(cbBarisExport);
 
             const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
-            ws['!cols'] = [
-                { wch: 10 }, { wch: 18 }, { wch: 34 }, { wch: 44 }, { wch: 44 }, { wch: 12 }, { wch: 16 }
-            ];
+            ws['!cols'] = header.map((h, i) => ({ wch: i === 0 ? 8 : i === 2 || i >= header.length - 2 ? 40 : 18 }));
             ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: header.length - 1 } }) };
             ws['!freeze'] = { xSplit: 0, ySplit: 1 };
 
@@ -11149,21 +11293,8 @@
                 return;
             }
 
-            const header = ['ID', 'Cabang', 'File / Sumber Video', 'Evaluasi', 'Alternatif Solusi', 'Grade', 'Status Dibaca'];
-            const headerHtml = header.map(h => `<th>${edEscapeHtml(h)}</th>`).join('');
-            const rowsHtml = baris.map(item => {
-                const idInfo = getRowIdInfo(item);
-                const cells = [
-                    idInfo ? idInfo.value : '',
-                    item.Cabang || item.cabang || '-',
-                    item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '-',
-                    item.Evaluasi || item.evaluasi || '-',
-                    item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '-',
-                    normalizeGrade(item.Grade || item.grade) || '-',
-                    cbBacaStatusDibaca(item)
-                ];
-                return `<tr>${cells.map(c => `<td>${edEscapeHtml(c) === '-' ? '' : edEscapeHtml(c)}</td>`).join('')}</tr>`;
-            }).join('');
+            const headerHtml = CB_HEADER_EXPORT.map(h => `<th>${edEscapeHtml(h)}</th>`).join('');
+            const rowsHtml = baris.map(item => `<tr>${cbBarisExport(item).map(c => `<td>${cbEsc(c).replace(/\n/g, '<br>')}</td>`).join('')}</tr>`).join('');
 
             const selectedCabang = document.getElementById('cb-filter-evaluasi-cabang')?.value || 'all';
             const now = new Date();
@@ -11195,7 +11326,7 @@
 </style>
 </head>
 <body>
-  <h1>Hasil Evaluasi &amp; Alternatif Solusi Cabang</h1>
+  <h1>Hasil Evaluasi &amp; Saran Perbaikan Cabang</h1>
   <p class="subtitle">Cabang: ${edEscapeHtml(selectedCabang === 'all' ? 'Semua Cabang' : selectedCabang)} &bull; Diexport pada ${tanggalCetak} &bull; Total ${baris.length} data</p>
   <table>
     <thead><tr>${headerHtml}</tr></thead>
@@ -11226,6 +11357,7 @@
             document.getElementById('cb-form-crud-data').reset();
             document.getElementById('cb-edit-id').value = '';
             cbPopulateCabangOptions();
+            cbRatingMuat(null);
             const modal = document.getElementById('cb-modal-crud');
             modal.classList.remove('hidden'); modal.classList.add('flex');
         }
@@ -11246,9 +11378,9 @@
             setSelectValueEnsureOption(document.getElementById('cb-input-cabang'), item.Cabang || item.cabang || '');
             setSelectValueEnsureOption(document.getElementById('cb-input-segmen'), item.Segmen || item.segmen || '');
             document.getElementById('cb-input-file').value = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '';
-            document.getElementById('cb-input-evaluasi').value = item.Evaluasi || item.evaluasi || '';
             document.getElementById('cb-input-solusi').value = item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '';
             setSelectValueEnsureOption(document.getElementById('cb-input-grade'), normalizeGrade(item.Grade || item.grade));
+            cbRatingMuat(item);
             const modal = document.getElementById('cb-modal-crud');
             modal.classList.remove('hidden'); modal.classList.add('flex');
         }
@@ -11320,10 +11452,35 @@
                 Cabang: document.getElementById('cb-input-cabang').value,
                 Segmen: document.getElementById('cb-input-segmen').value,
                 File_Direktori_Sumber_Video: document.getElementById('cb-input-file').value,
-                Evaluasi: document.getElementById('cb-input-evaluasi').value,
-                Alternatif_Solusi: document.getElementById('cb-input-solusi').value,
+                Alternatif_Solusi: document.getElementById('cb-input-solusi').value.trim(),
                 Grade: document.getElementById('cb-input-grade').value
             };
+
+            const lamaItem = id ? cbItemSedangDiedit : null;
+            const jumlahDinilai = CB_ASPEK.filter(a => cbRatingState[a.col]).length;
+            const hasil = cbHasil(cbRatingState);
+            if (jumlahDinilai > 0 && !hasil) { alert('Lengkapi bintang untuk kelima aspek, atau klik "Kosongkan bintang".'); return; }
+            if (hasil && hasil.min <= 2 && !payload.Alternatif_Solusi) { alert('Ada aspek bernilai Kurang/Cukup. Isi Saran Perbaikan agar cabang tahu yang harus diperbaiki.'); return; }
+            if (hasil && !payload.Grade) payload.Grade = cbGradeSaran(hasil);
+
+            const nilaiBerubah = CB_ASPEK.some(a => (cbRatingState[a.col] || 0) !== cbNilai(lamaItem, a.col));
+            // Kolom nilai hanya dikirim bila ada bintang atau nilai lama berubah
+            if (hasil || nilaiBerubah) {
+                CB_ASPEK.forEach(a => { payload[a.col] = cbRatingState[a.col] || null; });
+            }
+            const catatan = lamaItem ? cbCatatanLama(lamaItem) : '';
+            if (hasil) {
+                // Ringkasan teks di kolom Evaluasi agar dashboard cabang yang lama tetap bisa membacanya
+                payload.Evaluasi = '[Penilaian] ' + CB_ASPEK.map(a => `${a.label}: ${cbRatingState[a.col]}/4 (${CB_BINTANG[cbRatingState[a.col]].teks})`).join('; ') +
+                    `. Nilai akhir: ${hasil.rata.toFixed(1)}/4 (${CB_BINTANG[hasil.level].teks}).` + (catatan ? CB_TANDA_CATATAN + catatan : '');
+            } else if (!lamaItem || nilaiBerubah) {
+                payload.Evaluasi = catatan;
+            }
+            // Penilaian berubah: tandai "Belum Dibaca" lagi
+            if (lamaItem && 'evaluasi_dibaca' in lamaItem && (nilaiBerubah || payload.Alternatif_Solusi !== cbSaran(lamaItem))) {
+                payload.evaluasi_dibaca = false;
+                payload.evaluasi_dibaca_at = null;
+            }
 
             let savedKiriman = null;
 
@@ -11334,7 +11491,7 @@
                     .eq(cbCurrentEditIdInfo.key, cbCurrentEditIdInfo.value)
                     .select();
 
-                if (error) { alert('Gagal memperbarui: ' + error.message); return; }
+                if (error) { alert('Gagal memperbarui: ' + error.message + (/nilai_/.test(error.message) ? '\n\nJalankan dulu file tambah_kolom_penilaian.sql di Supabase.' : '')); return; }
                 if (!data || data.length === 0) {
                     alert('Data TIDAK diperbarui meskipun tidak ada error. Kemungkinan RLS pada tabel "Kiriman_Cabang" belum punya policy UPDATE untuk role anon. Cek di Supabase: Table Editor → Kiriman_Cabang → RLS.');
                     return;
@@ -11367,7 +11524,7 @@
                     .insert([payload])
                     .select();
 
-                if (error) { alert('Gagal menambah: ' + error.message); return; }
+                if (error) { alert('Gagal menambah: ' + error.message + (/nilai_/.test(error.message) ? '\n\nJalankan dulu file tambah_kolom_penilaian.sql di Supabase.' : '')); return; }
                 if (!data || data.length === 0) {
                     alert('Data TIDAK berhasil ditambahkan meskipun tidak ada error. Kemungkinan RLS pada tabel "Kiriman_Cabang" belum punya policy INSERT untuk role anon. Cek di Supabase: Table Editor → Kiriman_Cabang → RLS.');
                     return;
@@ -25239,7 +25396,7 @@
                     const opsi = [['af-lahan', 'jenis lahan'], ['af-kegunaan', 'kegunaan'], ['af-lokasi', 'lokasi shooting']].filter(([id]) => kosong(id)).map(x => x[1]);
                     if (opsi.length) warn.push(`Boleh kosong, tidak terdeteksi: ${opsi.join(', ')}.`);
                 }
-                if (ctx && ctx.paste && kosong('af-ukuran')) warn.push('Ukuran tidak ditemukan di tempelan: isi manual.' + (ctx.cuplikan ? ` Isi tempelan: "${ctx.cuplikan}"` : ''));
+                if (ctx && ctx.paste && kosong('af-ukuran')) warn.push('Ukuran tidak ditemukan di tempelan: isi manual.');
                 g.textContent = got.length ? 'Terdeteksi dari nama file: ' + got.join(' · ') : '';
                 g.className = 'text-xs font-semibold mt-1.5 text-emerald-600' + (got.length ? '' : ' hidden');
                 w.textContent = warn.join('\n');
@@ -25328,81 +25485,46 @@
             }
             function isiKameramen() { const el = $('af-kameramen'); if (!el.value) el.value = bacaKameramen()[0] || ''; }
 
-            // angka dengan pemisah campur: "58,22" "58.22" "1.234,5" "62.514.528.768" -> number
-            function angkaDari(str) {
-                let n = String(str).replace(/[^\d.,]/g, '').replace(/^[.,]+|[.,]+$/g, ''); if (!n) return NaN;
-                const lc = n.lastIndexOf(','), ld = n.lastIndexOf('.'), nc = (n.match(/,/g) || []).length, nd = (n.match(/\./g) || []).length;
-                if (lc >= 0 && ld >= 0) { const dec = lc > ld ? ',' : '.'; n = n.split(dec === ',' ? '.' : ',').join('').replace(dec, '.'); }
-                else if (nc > 1) n = n.split(',').join('');
-                else if (nd > 1) n = n.split('.').join('');
-                else if (nc === 1) n = n.replace(',', '.');
-                return parseFloat(n);
-            }
-            const KE_GB = { tb: 1024, tib: 1024, gb: 1, gib: 1, gigabyte: 1, gigabytes: 1, mb: 1 / 1024, mib: 1 / 1024, megabyte: 1 / 1024, megabytes: 1 / 1024, kb: 1 / 1048576, kib: 1 / 1048576, byte: 1 / 1073741824, bytes: 1 / 1073741824 };
-            const bulat2 = v => Math.round(v * 100) / 100;
-            const angkaTanpaSatuan = v => bulat2(v >= 1e6 ? v / 1073741824 : v); // >= 1 juta dianggap byte
-            // ukuran dalam GB (2 desimal) atau null. Urutan: (1) angka + satuan, (2) baris berlabel tanpa satuan, (3) baris berisi angka saja
+            // ukuran: angka sebelum GB/MB/TB (titik atau koma desimal), dikonversi ke GB, 2 desimal
             function angkaGb(teks) {
-                const t = String(teks || '').replace(/\r/g, '');
-                const m = /(\d[\d.,]*)[\s|]*(TiB|GiB|MiB|KiB|TB|GB|MB|KB|gigabytes?|megabytes?|bytes?)\b/i.exec(t);
-                if (m) { const v = angkaDari(m[1]) * KE_GB[m[2].toLowerCase()]; if (!isNaN(v)) return bulat2(v); }
-                for (const l of t.split('\n')) {
-                    const k = /^\s*(?:gb|ukuran|size|total|tersalin|besar|jumlah)\b[^\d\n]*?(\d[\d.,]*)\s*$/i.exec(l);
-                    if (k) { const v = angkaDari(k[1]); if (!isNaN(v)) return angkaTanpaSatuan(v); }
-                }
-                for (const l of t.split('\n')) {
-                    const k = /^\s*(\d[\d.,]*)\s*$/.exec(l);
-                    if (k && !tglValid(k[1])) { const v = angkaDari(k[1]); if (!isNaN(v)) return angkaTanpaSatuan(v); } // angka 8 digit yang berupa tanggal diabaikan
-                }
-                return null;
+                const m = /(\d[\d.,]*)\s*(TB|GB|MB)\b/i.exec(teks); if (!m) return null;
+                let n = m[1].replace(/[.,]+$/, ''); const lc = n.lastIndexOf(','), ld = n.lastIndexOf('.');
+                if (lc >= 0 && ld >= 0) { const dec = lc > ld ? ',' : '.'; n = n.split(dec === ',' ? '.' : ',').join('').replace(dec, '.'); }
+                else if (lc >= 0) n = n.replace(',', '.');
+                let v = parseFloat(n); if (isNaN(v)) return null;
+                const u = m[2].toUpperCase(); if (u === 'MB') v /= 1024; else if (u === 'TB') v *= 1024;
+                return Math.round(v * 100) / 100;
             }
-            // baris berawalan \\ (UNC) atau D:\ ; toleran terhadap kutip, pemisah tab, "(58.22 GB)" di ujung baris, dan path di tengah baris.
-            // 'sisa' = bagian baris selain path (tempat ukuran mungkin berada)
-            function cariPath(teks) {
-                const baris = teks.split('\n'), trim = x => x.replace(/^[\s"'`]+|[\s"'`]+$/g, '');
+            function cariPath(teks) { // baris berawalan \\ (UNC) atau D:\ ; toleran terhadap kutip dan path di tengah baris
+                const baris = teks.split('\n');
                 for (const raw of baris) {
-                    const l = trim(raw);
-                    if (/^(\\\\[^\\\s]|[A-Za-z]:[\\/])/.test(l)) {
-                        const bagian = l.split(/\t|\|/); let path = trim(bagian[0]), sisa = bagian.slice(1).join(' ');
-                        const mk = /\s*[(\[]\s*(\d[\d.,]*\s*(?:TiB|GiB|MiB|KiB|TB|GB|MB|KB|bytes?))\s*[)\]]\s*$/i.exec(path);
-                        if (mk) { sisa += ' ' + mk[1]; path = trim(path.slice(0, mk.index)); }
-                        return { path, raw, sisa };
-                    }
+                    const l = raw.trim().replace(/^[\s"'`]+|[\s"'`]+$/g, '');
+                    if (/^(\\\\[^\\\s]|[A-Za-z]:[\\/])/.test(l)) return l;
                 }
                 for (const raw of baris) {
-                    const m = /(\\\\[^\\\s"'][^\r\n"'\t|]*|[A-Za-z]:\\[^\r\n"'\t|]*)/.exec(raw);
-                    if (m) return { path: trim(m[1]), raw, sisa: raw.replace(m[0], ' ') };
+                    const m = /(\\\\[^\\\s"'][^\r\n"']*|[A-Za-z]:\\[^\r\n"']*)/.exec(raw);
+                    if (m) return m[1].trim().replace(/[\s"'`]+$/, '');
                 }
-                return { path: '', raw: '', sisa: '' };
+                return '';
             }
             const bersihInduk = s => String(s || '').trim().replace(/^\[\s*\d+\s*[.)\-]*\s*/, '').replace(/\]\s*$/, '').trim(); // "[1. QUICK BOXER ROTARY]" -> "QUICK BOXER ROTARY"
-            function parseInfo(text) { // toleran: urutan baris bebas, CRLF, BOM, spasi berlebih, tanda kutip; format AF1 maupun "Tersalin: .. GB" + path
+            function parseInfo(text) { // toleran: urutan baris bebas, CRLF, BOM, spasi berlebih, tanda kutip, format AF1 maupun "Tersalin: .. GB" + path
                 const t = String(text || '').replace(/^\uFEFF/, '').replace(/\r/g, '');
                 const baris = t.split('\n').map(x => x.trim()).filter(Boolean);
                 if (!baris.length) return null;
                 const o = {};
                 if (baris[0] === 'AF1') baris.slice(1).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
-                // format skrip "Salin info footage": ARSIP|path|angka|satuan  (contoh: ARSIP|\\srv\share\folder|29.12|GB)
-                let gbPasti = null;
-                const ar = baris.find(l => /^ARSIP\s*\|/i.test(l));
-                if (ar) {
-                    const f = ar.split('|').map(x => x.trim());
-                    if (f[1]) o.lokasi = f[1];
-                    if (f.length >= 4) { const v = angkaDari(f[2]), k = KE_GB[f[3].toLowerCase()]; if (!isNaN(v) && k) gbPasti = bulat2(v * k); }
-                    else if (f.length === 3) { const v = angkaDari(f[2]); if (!isNaN(v)) gbPasti = angkaTanpaSatuan(v); }
-                }
-                let pr = cariPath(t);
-                if (o.lokasi) { const r = cariPath(o.lokasi); pr = r.path ? r : { path: o.lokasi, raw: '', sisa: '' }; }
-                const path = pr.path.replace(/[\\/]+$/, ''), seg = path.split(/[\\/]/).filter(Boolean);
+                const path = (o.lokasi ? cariPath(o.lokasi) || o.lokasi : cariPath(t)).replace(/[\\/]+$/, '');
+                const seg = path.split(/[\\/]/).filter(Boolean);
                 let nama = (o.nama || '').replace(/^"|"$/g, '').trim();
                 if (!nama && seg.length && !/^[A-Za-z]:$/.test(seg[seg.length - 1])) nama = seg[seg.length - 1].replace(/^[\s"'`]+|[\s"'`]+$/g, '');
                 if (!nama && !path) return null;
                 const induk = seg.length > 1 ? bersihInduk(seg[seg.length - 2]) : '';
-                let gb = gbPasti;
-                if (gb === null && o.gb !== undefined && o.gb !== '') { const v = angkaDari(o.gb); if (!isNaN(v)) gb = angkaTanpaSatuan(v); }
-                if (gb === null) gb = angkaGb(t.split('\n').filter(l => !pr.raw || l.trim() !== pr.raw.trim()).join('\n') + '\n' + pr.sisa);
-                if (gb === null) { const m = /(\d[\d.,]*)\s*(TiB|GiB|MiB|KiB|TB|GB|MB|KB|bytes?)\b/i.exec(t); if (m) gb = bulat2(angkaDari(m[1]) * KE_GB[m[2].toLowerCase()]); }
-                return { nama, lokasi: path, induk, gb, mentah: t.trim(), sendiri: baris.length === 1 && gb === null && !o.nama };
+                let gb = null;
+                if (o.gb !== undefined && o.gb !== '' && !isNaN(Number(o.gb))) gb = Math.round(Number(o.gb) * 100) / 100;
+                if (gb === null) gb = angkaGb(t.split('\n').filter(l => !path || !l.includes(path)).join('\n'));
+                if (gb === null) gb = angkaGb(t);
+                return { nama, lokasi: path, induk, gb, sendiri: baris.length === 1 && gb === null && !o.nama };
             }
             function terapkanInfo(o) {
                 state.induk = o.induk || '';
@@ -25410,7 +25532,7 @@
                 if (o.lokasi) isi('af-path', o.lokasi);
                 if (o.gb !== null && o.gb !== undefined) isi('af-ukuran', o.gb);
                 isiKameramen();
-                jalankanDeteksi({ paste: true, cuplikan: String(o.mentah || '').replace(/\s*\n\s*/g, ' ↵ ').slice(0, 160) });
+                jalankanDeteksi({ paste: true });
             }
             function tanganiPaste(e) {
                 const cd = e.clipboardData; if (!cd) return;
