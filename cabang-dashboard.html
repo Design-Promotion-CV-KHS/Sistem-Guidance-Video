@@ -1691,8 +1691,8 @@
       <div
         class="glass-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row md:items-center md:justify-between gap-6 shadow-sm">
         <div>
-          <h3 class="text-2xl font-black text-slate-900 tracking-tight">Hasil Evaluasi & Alternatif Solusi</h3>
-          <p class="text-sm text-slate-500 mt-1">Tinjau evaluasi video, alternatif solusi, serta grade khusus cabang
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">Hasil Evaluasi & Saran Perbaikan</h3>
+          <p class="text-sm text-slate-500 mt-1">Lihat bintang tiap aspek, saran perbaikan, serta grade khusus cabang
             Anda.</p>
         </div>
 
@@ -1786,11 +1786,13 @@
             class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl shadow-inner">
             ⭐</div>
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Data</p>
-            <h4 class="text-xl font-black text-slate-900 mt-0.5" id="eval-grade-info">Aktif</h4>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Nilai Rata-rata</p>
+            <h4 class="text-xl font-black text-slate-900 mt-0.5" id="eval-rata">-</h4>
           </div>
         </div>
       </div>
+
+      <div class="glass-card p-6 rounded-3xl shadow-sm hidden" id="eval-rekap"></div>
 
       <!-- Tabel Hasil Evaluasi Responsif -->
       <div class="glass-card rounded-3xl overflow-hidden shadow-sm border border-slate-200">
@@ -1799,43 +1801,43 @@
             <thead class="sticky top-0 z-10 bg-slate-100 shadow-sm">
               <tr class="border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
                   data-sort-key="id" onclick="sortEvaluasi('id')" title="Klik untuk mengurutkan">
                   <span class="inline-flex items-center gap-1.5 ">ID <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
                 </th>
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
                   data-sort-key="cabang" onclick="sortEvaluasi('cabang')" title="Klik untuk mengurutkan">
                   <span class="inline-flex items-center gap-1.5 ">Cabang <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
                 </th>
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
                   data-sort-key="file" onclick="sortEvaluasi('file')" title="Klik untuk mengurutkan">
                   <span class="inline-flex items-center gap-1.5 ">File / Sumber Video <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
                 </th>
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
                   data-sort-key="evaluasi" onclick="sortEvaluasi('evaluasi')" title="Klik untuk mengurutkan">
-                  <span class="inline-flex items-center gap-1.5 ">Evaluasi <i
+                  <span class="inline-flex items-center gap-1.5 ">Penilaian 5 Aspek <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
                 </th>
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
-                  data-sort-key="alternatif" onclick="sortEvaluasi('alternatif')" title="Klik untuk mengurutkan">
-                  <span class="inline-flex items-center gap-1.5 ">Alternatif Solusi <i
-                      class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
-                </th>
-                <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
                   data-sort-key="grade" onclick="sortEvaluasi('grade')" title="Klik untuk mengurutkan">
-                  <span class="inline-flex items-center gap-1.5 ">Grade / Status <i
+                  <span class="inline-flex items-center gap-1.5 ">Nilai Akhir <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
                 </th>
                 <th
-                  class="eval-sort-th py-4 px-5 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors text-center"
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors"
+                  data-sort-key="alternatif" onclick="sortEvaluasi('alternatif')" title="Klik untuk mengurutkan">
+                  <span class="inline-flex items-center gap-1.5 ">Saran Perbaikan <i
+                      class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
+                </th>
+                <th
+                  class="eval-sort-th py-4 px-3 bg-slate-100 cursor-pointer select-none hover:bg-slate-200 transition-colors text-center"
                   data-sort-key="dibaca" onclick="sortEvaluasi('dibaca')" title="Klik untuk mengurutkan">
                   <span class="inline-flex items-center gap-1.5 justify-center">Status Dibaca <i
                       class="eval-sort-icon fas fa-sort text-slate-300 text-[10px]"></i></span>
@@ -3439,6 +3441,86 @@
       );
     });
 
+    /* ===== PENILAIAN 5 ASPEK (bintang 1-4), diisi oleh Admin ===== */
+    const CB_ASPEK = [
+      { col: 'nilai_kelengkapan', label: 'Kelengkapan Video' },
+      { col: 'nilai_audio', label: 'Kejelasan Audio' },
+      { col: 'nilai_kejernihan', label: 'Kejernihan Video' },
+      { col: 'nilai_kualitas', label: 'Kualitas Video' },
+      { col: 'nilai_kestabilan', label: 'Kestabilan Video' }
+    ];
+    const CB_BINTANG = {
+      1: { teks: 'Kurang', warna: '#e11d48', bg: '#fff1f2' },
+      2: { teks: 'Cukup', warna: '#d97706', bg: '#fffbeb' },
+      3: { teks: 'Baik', warna: '#2563eb', bg: '#eff6ff' },
+      4: { teks: 'Sangat Baik', warna: '#059669', bg: '#ecfdf5' }
+    };
+    const cbNilai = (item, col) => { const n = Number(item && item[col]); return [1, 2, 3, 4].includes(n) ? n : 0; };
+    const cbLevel = rata => Math.min(4, Math.max(1, Math.round(rata)));
+    function cbRata(item) {
+      const nilai = CB_ASPEK.map(a => cbNilai(item, a.col));
+      return nilai.every(Boolean) ? nilai.reduce((x, y) => x + y, 0) / nilai.length : null;
+    }
+    // Catatan teks lama (ringkasan otomatis "[Penilaian]" dari Admin tidak ditampilkan ulang)
+    function cbCatatanLama(item) {
+      const t = String(item.Evaluasi || item.evaluasi || '');
+      if (!t.startsWith('[Penilaian]')) return t;
+      const tanda = '\nCatatan sebelumnya: ';
+      const i = t.indexOf(tanda);
+      return i < 0 ? '' : t.slice(i + tanda.length);
+    }
+    function cbAspekHtml(item) {
+      const lama = cbCatatanLama(item);
+      const catatan = lama ? `<div class="text-xs text-slate-500 leading-relaxed whitespace-pre-wrap" style="max-width:300px"><b>Catatan:</b> ${cpBranchEscape(lama)}</div>` : '';
+      if (!CB_ASPEK.some(a => cbNilai(item, a.col))) return catatan || '<span class="text-xs text-slate-400">Belum dinilai</span>';
+      return `<div style="min-width:270px">${CB_ASPEK.map(a => {
+        const n = cbNilai(item, a.col);
+        const b = CB_BINTANG[n];
+        return `<div class="flex items-center gap-2 py-0.5 whitespace-nowrap" aria-label="${a.label}: ${n ? n + ' dari 4 bintang, ' + b.teks : 'belum dinilai'}">
+          <span class="text-[11px] font-bold text-slate-600" style="width:112px">${a.label}</span>
+          <span style="color:#f59e0b;font-size:15px;letter-spacing:1px">${'★'.repeat(n)}<span style="color:#cbd5e1">${'★'.repeat(4 - n)}</span></span>
+          <span style="padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;color:${b ? b.warna : '#94a3b8'};background:${b ? b.bg : '#f1f5f9'}">${b ? b.teks : '-'}</span></div>`;
+      }).join('')}</div>` + (catatan ? `<div class="mt-2">${catatan}</div>` : '');
+    }
+    function cbHasilHtml(item) {
+      const rata = cbRata(item);
+      const grade = normalizeGradeCabang(item.Grade || item.grade);
+      const g = grade.toUpperCase();
+      const badge = g.includes('REJECT') ? 'bg-rose-50 text-rose-700 border-rose-200'
+        : g === 'GRADE A' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : g === 'GRADE B' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-700 border-slate-200';
+      const gradeHtml = grade ? `<span class="inline-block mt-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badge}">${cpBranchEscape(grade)}</span>` : '';
+      if (rata === null) return gradeHtml || '<span class="text-xs text-slate-400">-</span>';
+      const b = CB_BINTANG[cbLevel(rata)];
+      return `<div style="font-size:24px;font-weight:900;color:${b.warna}">${rata.toFixed(1)}<span style="font-size:11px;color:#94a3b8"> / 4</span></div>
+        <div style="font-size:11px;font-weight:800;color:${b.warna}">${b.teks}</div>${gradeHtml}`;
+    }
+    function cbSaranHtml(item) {
+      const lemah = CB_ASPEK.map(a => ({ a, n: cbNilai(item, a.col) })).filter(x => x.n && x.n <= 2).sort((x, y) => x.n - y.n);
+      const prioritas = lemah.length ? `<div class="flex flex-wrap gap-1 mb-1.5"><span class="text-[10px] font-extrabold uppercase text-slate-400">Perbaiki dulu:</span>${lemah.map(x =>
+        `<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;color:${CB_BINTANG[x.n].warna};background:${CB_BINTANG[x.n].bg}">${x.a.label.replace(' Video', '')}</span>`).join('')}</div>` : '';
+      const saran = item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '-';
+      return prioritas + `<div class="whitespace-pre-wrap">${cpBranchEscape(saran)}</div>`;
+    }
+    function cbRenderRekapAspek(data) {
+      const dinilai = data.filter(i => cbRata(i) !== null);
+      const el = document.getElementById('eval-rekap');
+      document.getElementById('eval-rata').innerText = dinilai.length
+        ? (dinilai.reduce((t, i) => t + cbRata(i), 0) / dinilai.length).toFixed(1) + ' / 4' : '-';
+      el.classList.toggle('hidden', !dinilai.length);
+      if (!dinilai.length) return;
+      const rekap = CB_ASPEK.map(a => ({ a, rata: dinilai.reduce((t, i) => t + cbNilai(i, a.col), 0) / dinilai.length }));
+      const terlemah = rekap.reduce((x, y) => y.rata < x.rata ? y : x);
+      el.innerHTML = `<div class="flex flex-wrap justify-between gap-2 mb-3"><h4 class="text-sm font-black text-slate-800">Rapor per Aspek (${dinilai.length} video dinilai)</h4>
+        ${terlemah.rata < 4 ? `<span class="text-xs font-bold text-slate-500">Paling perlu ditingkatkan: <span class="text-rose-600">${terlemah.a.label}</span></span>` : ''}</div>` +
+        rekap.map(r => {
+          const b = CB_BINTANG[cbLevel(r.rata)];
+          return `<div class="flex items-center gap-3 py-1"><span class="text-xs font-bold text-slate-600" style="width:120px">${r.a.label}</span>
+            <div class="flex-1 h-2.5 rounded-full bg-slate-100 overflow-hidden"><div style="height:100%;width:${r.rata / 4 * 100}%;background:${b.warna}"></div></div>
+            <span class="text-xs font-extrabold" style="width:100px;color:${b.warna}">${r.rata.toFixed(1)} · ${b.teks}</span></div>`;
+        }).join('');
+    }
+
     function renderStatusDibacaEvaluasi(item, idEval) {
       const sudahDibaca = evaluasiSudahDibaca(item);
       const statusBaru = !sudahDibaca;
@@ -3478,9 +3560,9 @@
         }
         case 'cabang': return String(item.Cabang || item.cabang || '').trim().toLowerCase();
         case 'file': return String(item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '').trim().toLowerCase();
-        case 'evaluasi': return String(item.Evaluasi || item.evaluasi || '').trim().toLowerCase();
+        case 'evaluasi':
+        case 'grade': return cbRata(item) ?? '';
         case 'alternatif': return String(item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '').trim().toLowerCase();
-        case 'grade': return String(normalizeGradeCabang(item.Grade || item.grade) || '').trim().toLowerCase();
         case 'dibaca': return evaluasiSudahDibaca(item) ? 1 : 0;
       }
       return '';
@@ -3603,7 +3685,7 @@
 
       document.getElementById('eval-total').innerText = totalEval;
       document.getElementById('eval-reject-count').innerText = rejectCount;
-      document.getElementById('eval-grade-info').innerText = totalEval > 0 ? 'Tersedia' : '-';
+      cbRenderRekapAspek(filteredEval);
 
       if (!evalLihatSemuaCabang && !cabangSaya) {
         tbodyEval.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">Nama cabang akun Anda belum terdeteksi. Hubungi Admin untuk memastikan akun sudah terhubung dengan data cabang yang benar.</td></tr>`;
@@ -3624,29 +3706,15 @@
         const idEval = idInfo ? idInfo.value : '';
         const cabang = item.Cabang || item.cabang || '-';
         const fileVideo = item.File_Direktori_Sumber_Video || item['File Direktori Sumber Video'] || '-';
-        const evaluasi = item.Evaluasi || item.evaluasi || '-';
-        const alternatifSolusi = item.Alternatif_Solusi || item['Alternatif Solusi'] || item.alternatif_solusi || '-';
-        const grade = normalizeGradeCabang(item.Grade || item.grade) || '-';
-
-        let badgeGrade = 'bg-slate-100 text-slate-700 border-slate-200';
-        const gUpper = String(grade).toUpperCase();
-        if (gUpper.includes('A')) {
-          badgeGrade = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        } else if (gUpper.includes('B')) {
-          badgeGrade = 'bg-amber-50 text-amber-700 border-amber-200';
-        } else if (gUpper.includes('REJECT')) {
-          badgeGrade = 'bg-rose-50 text-rose-700 border-rose-200';
-        }
-
         tbodyEval.innerHTML += `
-          <tr class="hover:bg-slate-50/80 transition-all duration-200">
-            <td class="py-4 px-5 font-mono text-xs text-slate-400">#${idEval}</td>
-            <td class="py-4 px-5 font-bold text-slate-800">${cpBranchEscape(cabang)}</td>
-            <td class="py-4 px-5 text-slate-700 font-medium min-w-[280px] whitespace-normal break-words leading-relaxed" title="${cpBranchEscape(fileVideo)}">${cpBranchEscape(fileVideo)}</td>
-            <td class="py-4 px-5 text-slate-600 text-xs leading-relaxed max-w-sm whitespace-normal">${cpBranchEscape(evaluasi)}</td>
-            <td class="py-4 px-5 text-slate-600 text-xs leading-relaxed max-w-sm whitespace-normal">${cpBranchEscape(alternatifSolusi)}</td>
-            <td class="py-4 px-5 whitespace-nowrap"><span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeGrade}">${grade !== '-' ? grade : 'Normal'}</span></td>
-            <td class="py-4 px-5 whitespace-nowrap text-center">${renderStatusDibacaEvaluasi(item, idEval)}</td>
+          <tr class="hover:bg-slate-50/80 transition-all duration-200 align-top">
+            <td class="py-4 px-3 font-mono text-xs text-slate-400">#${idEval}</td>
+            <td class="py-4 px-3 font-bold text-slate-800">${cpBranchEscape(cabang)}</td>
+            <td class="py-4 px-3 text-slate-700 text-xs font-medium whitespace-normal break-all leading-relaxed" style="min-width:140px;max-width:220px">${cpBranchEscape(fileVideo)}</td>
+            <td class="py-4 px-3">${cbAspekHtml(item)}</td>
+            <td class="py-4 px-3 text-center whitespace-nowrap">${cbHasilHtml(item)}</td>
+            <td class="py-4 px-3 text-slate-600 text-xs leading-relaxed whitespace-normal" style="min-width:200px;max-width:320px">${cbSaranHtml(item)}</td>
+            <td class="py-4 px-3 whitespace-nowrap text-center">${renderStatusDibacaEvaluasi(item, idEval)}</td>
           </tr>
         `;
       });
