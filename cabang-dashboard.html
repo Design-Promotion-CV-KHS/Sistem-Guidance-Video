@@ -3162,9 +3162,19 @@
         }
       });
 
-      const gradeLabels = Object.keys(gradeCounts);
-      const gradeValues = Object.values(gradeCounts);
-      const gradeColors = ['#10b981', '#f59e0b', '#ef4444', '#6366f1', '#8b5cf6', '#cbd5e1'];
+      // Warna tetap per grade: A hijau, B kuning, Reject merah, Belum Dinilai biru
+      const WARNA_GRADE = { 'Grade A': '#10b981', 'Grade B': '#facc15', 'Reject': '#ef4444', 'Belum Dinilai': '#3b82f6' };
+      const gradeFinal = { 'Grade A': 0, 'Grade B': 0, 'Reject': 0, 'Belum Dinilai': 0 };
+      Object.entries(gradeCounts).forEach(([nama, jumlah]) => {
+        const kunci = nama.toUpperCase().replace(/[^A-Z]/g, '');
+        const grade = kunci === 'GRADEA' || kunci === 'A' ? 'Grade A'
+          : kunci === 'GRADEB' || kunci === 'B' ? 'Grade B'
+            : kunci === 'REJECT' ? 'Reject' : 'Belum Dinilai';
+        gradeFinal[grade] += jumlah;
+      });
+      const gradeLabels = Object.keys(gradeFinal).filter(g => gradeFinal[g] > 0);
+      const gradeValues = gradeLabels.map(g => gradeFinal[g]);
+      const gradeColors = gradeLabels.map(g => WARNA_GRADE[g]);
 
       const ctxGrade = document.getElementById('chartGrade').getContext('2d');
       if (myGradeChart) myGradeChart.destroy();
@@ -3175,7 +3185,7 @@
           labels: gradeLabels,
           datasets: [{
             data: gradeValues,
-            backgroundColor: gradeColors.slice(0, gradeLabels.length),
+            backgroundColor: gradeColors,
             borderWidth: 2,
             borderColor: '#f7f9fc'
           }]
