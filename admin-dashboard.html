@@ -12054,7 +12054,11 @@
                 });
                 const sortedOptions = Array.from(yearSelect.options)
                     .sort((a, b) => Number(b.value) - Number(a.value));
+                // replaceChildren mereset pilihan ke opsi terakhir (tahun terlama, mis. 2021),
+                // jadi pilihan tahun disimpan dulu lalu dipulihkan agar default tetap tahun berjalan.
+                const pilihanTahun = yearSelect.value;
                 yearSelect.replaceChildren(...sortedOptions);
+                if (pilihanTahun) yearSelect.value = pilihanTahun;
             }
 
             const filters = ovCpGetSharedFilters();
