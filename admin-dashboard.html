@@ -1102,6 +1102,68 @@
         }
 
         /* Tablet */
+        /* ===== WORKFLOW EDITING: TAB LANGKAH + STANDAR ===== */
+        #tab-workflow-tools .ws-bar { display:flex; gap:6px; overflow-x:auto; background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:7px; position:sticky; top:var(--ws-top,0px); z-index:15; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+        #tab-workflow-tools .ws-tab { flex:1 0 auto; display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:14px; font-size:.82rem; font-weight:800; color:#475569; text-align:left; white-space:nowrap; position:relative; transition:background .2s,color .2s; }
+        #tab-workflow-tools .ws-tab:hover { background:#f1f5f9; }
+        #tab-workflow-tools .ws-tab small { display:block; font-size:.62rem; font-weight:700; opacity:.7; }
+        #tab-workflow-tools .ws-tab-ico { width:32px; height:32px; border-radius:10px; background:#eef2ff; color:#4f46e5; display:grid; place-items:center; }
+        #tab-workflow-tools .ws-tab[aria-selected="true"] { background:#4f46e5; color:#fff; }
+        #tab-workflow-tools .ws-tab[aria-selected="true"] .ws-tab-ico { background:rgba(255,255,255,.18); color:#fff; }
+        #tab-workflow-tools .ws-dot { position:absolute; top:8px; right:8px; width:7px; height:7px; border-radius:99px; background:#10b981; display:none; }
+        #tab-workflow-tools .ws-tab.has-std .ws-dot { display:block; }
+        #tab-workflow-tools .ws-panel:not([hidden]) { animation:wsIn .25s ease; }
+        @keyframes wsIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+        #tab-workflow-tools .ws-hero { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+        #tab-workflow-tools .ws-hero>span { width:52px; height:52px; flex-shrink:0; border-radius:16px; background:#0f172a; color:#fff; display:grid; place-items:center; font-size:1.25rem; }
+        #tab-workflow-tools .ws-hero h2 { font-size:1.3rem; font-weight:900; color:#0f172a; }
+        #tab-workflow-tools .ws-hero p { font-size:.85rem; color:#64748b; }
+        #tab-workflow-tools .ws-cols { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:18px; align-items:start; }
+        #tab-workflow-tools .ws-tasks { display:grid; gap:12px; }
+        #tab-workflow-tools .ws-task, #tab-workflow-tools .ws-std { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:18px; }
+        #tab-workflow-tools .ws-task { display:flex; gap:14px; }
+        #tab-workflow-tools .ws-ico { width:40px; height:40px; flex-shrink:0; border-radius:12px; background:#eef2ff; color:#4f46e5; display:grid; place-items:center; }
+        #tab-workflow-tools .ws-body { min-width:0; flex:1; }
+        #tab-workflow-tools .ws-body h3 { font-size:.95rem; font-weight:800; color:#0f172a; margin-bottom:3px; }
+        #tab-workflow-tools .ws-body p { font-size:.83rem; color:#475569; line-height:1.6; }
+        #tab-workflow-tools .ws-body .ws-label { margin-top:10px; font-size:.7rem; font-weight:800; color:#64748b; }
+        #tab-workflow-tools .ws-link { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:7px 12px; border-radius:10px; background:#eef2ff; color:#4338ca; font-size:.76rem; font-weight:800; }
+        #tab-workflow-tools .ws-link:hover { background:#e0e7ff; }
+        #tab-workflow-tools .ws-links { display:flex; flex-wrap:wrap; column-gap:8px; }
+        #tab-workflow-tools .ws-more { margin-top:12px; }
+        #tab-workflow-tools .ws-more summary { cursor:pointer; font-size:.78rem; font-weight:800; color:#4f46e5; }
+        #tab-workflow-tools .ws-more>div { margin-top:8px; padding-left:12px; border-left:3px solid #e0e7ff; display:grid; gap:8px; }
+        #tab-workflow-tools .ws-prompt { display:flex; align-items:center; gap:8px; margin-top:6px; padding:8px 8px 8px 12px; background:#f8fafc; border:1px dashed #a5b4fc; border-radius:10px; }
+        #tab-workflow-tools .ws-prompt code { flex:1; min-width:0; font-size:.72rem; color:#334155; overflow-wrap:anywhere; }
+        #tab-workflow-tools .ws-prompt button { flex-shrink:0; font-size:.7rem; font-weight:800; color:#4f46e5; background:#fff; border:1px solid #c7d2fe; border-radius:8px; padding:5px 9px; }
+        #tab-workflow-tools .ws-flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:6px; }
+        #tab-workflow-tools .ws-flow span { padding:6px 12px; border-radius:99px; background:#ecfdf5; color:#047857; font-size:.74rem; font-weight:800; }
+        #tab-workflow-tools .ws-flow i { font-size:.6rem; color:#94a3b8; }
+        #tab-workflow-tools .ws-std-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        #tab-workflow-tools .ws-std-head h3 { font-size:.95rem; font-weight:900; color:#0f172a; }
+        #tab-workflow-tools .ws-std-head h3 i { color:#4f46e5; margin-right:4px; }
+        #tab-workflow-tools .ws-status { font-size:.66rem; font-weight:800; padding:4px 9px; border-radius:99px; background:#fffbeb; color:#b45309; }
+        #tab-workflow-tools .ws-std.has-std .ws-status { background:#ecfdf5; color:#047857; }
+        #tab-workflow-tools .ws-hint { font-size:.77rem; color:#64748b; line-height:1.55; margin:8px 0 12px; }
+        #tab-workflow-tools .ws-drop { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:20px 14px; border:2px dashed #c7d2fe; border-radius:14px; background:#f8fafc; cursor:pointer; color:#4f46e5; position:relative; }
+        #tab-workflow-tools .ws-drop:hover, #tab-workflow-tools .ws-drop.over, #tab-workflow-tools .ws-drop:focus-within { border-color:#6366f1; background:#eef2ff; }
+        #tab-workflow-tools .ws-drop>i { font-size:1.5rem; }
+        #tab-workflow-tools .ws-drop strong { font-size:.82rem; }
+        #tab-workflow-tools .ws-drop small { font-size:.68rem; color:#64748b; }
+        #tab-workflow-tools .ws-drop input { position:absolute; opacity:0; width:1px; height:1px; }
+        #tab-workflow-tools .ws-msg { font-size:.73rem; margin-top:8px; color:#4f46e5; }
+        #tab-workflow-tools .ws-msg.err { color:#e11d48; }
+        #tab-workflow-tools .ws-files li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #f1f5f9; }
+        #tab-workflow-tools .ws-files div { flex:1; min-width:0; }
+        #tab-workflow-tools .ws-files a { display:block; font-size:.78rem; font-weight:800; color:#0f172a; overflow-wrap:anywhere; }
+        #tab-workflow-tools .ws-files small { font-size:.66rem; color:#94a3b8; }
+        #tab-workflow-tools .ws-files button { color:#94a3b8; padding:6px; }
+        #tab-workflow-tools .ws-files button:hover { color:#e11d48; }
+        #tab-workflow-tools .ws-foot { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+        #tab-workflow-tools .ws-nav { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; border:1px solid #e2e8f0; background:#fff; font-size:.8rem; font-weight:800; color:#334155; }
+        #tab-workflow-tools .ws-next { background:#0f172a; border-color:#0f172a; color:#fff; }
+        @media (max-width:1100px) { #tab-workflow-tools .ws-cols { grid-template-columns:1fr; } }
+
         @media (max-width: 1024px) {
             .panduan-content-wrapper {
                 max-width: 100%;
@@ -4523,6 +4585,11 @@
                     id="nav-workflow-produksi" onclick="switchTab('workflow-produksi')">
                     <i class="fas fa-film w-5 text-center"></i> Workflow Produksi
                 </button>
+                <button
+                    class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]"
+                    id="nav-workflow-tools" onclick="switchTab('workflow-tools')">
+                    <i class="fas fa-diagram-project w-5 text-center"></i> Workflow Editing
+                </button>
                 <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Data
                     Cabang</p>
                 <button
@@ -4596,11 +4663,6 @@
                 </button>
                 <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Guidance
                 </p>
-                <button
-                    class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]"
-                    id="nav-workflow-tools" onclick="switchTab('workflow-tools')">
-                    <i class="fas fa-diagram-project w-5 text-center"></i> Workflow Editing
-                </button>
                 <button
                     class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]"
                     id="nav-panduan" onclick="switchTab('panduan')">
@@ -7972,121 +8034,147 @@
             <div class="wf-header">
                 <div class="wf-badge">SOP &amp; Alur Kerja</div>
                 <h1>Pusat Guidance Editing Video</h1>
-                <p class="wf-subtitle">Ikuti langkah-langkah di bawah ini untuk pengeditan video yang lebih efisien dan
-                    berkualitas.</p>
+                <p class="wf-subtitle">Pilih langkah yang sedang dikerjakan. Panduan dan standarnya ada di satu tempat.</p>
             </div>
-            <div class="wf-container">
-                <div class="wf-workflow-grid">
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">A</div>
-                            <h2>LANGKAH 1 : PRE - EDITING</h2>
+            <nav class="ws-bar" role="tablist" aria-label="Langkah editing"><button type="button" role="tab" class="ws-tab" id="ws-tab-1" aria-controls="ws-panel-1" aria-selected="true" tabindex="0" onclick="wsPilih(1)"><span class="ws-tab-ico"><i class="fas fa-clipboard-list" aria-hidden="true"></i></span><span><small>Langkah 1</small>Pre-Editing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-2" aria-controls="ws-panel-2" aria-selected="false" tabindex="-1" onclick="wsPilih(2)"><span class="ws-tab-ico"><i class="fas fa-scissors" aria-hidden="true"></i></span><span><small>Langkah 2</small>Rough Cut</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-3" aria-controls="ws-panel-3" aria-selected="false" tabindex="-1" onclick="wsPilih(3)"><span class="ws-tab-ico"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><span><small>Langkah 3</small>Finishing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-4" aria-controls="ws-panel-4" aria-selected="false" tabindex="-1" onclick="wsPilih(4)"><span class="ws-tab-ico"><i class="fas fa-box-archive" aria-hidden="true"></i></span><span><small>Langkah 4</small>Pre-Publish</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-5" aria-controls="ws-panel-5" aria-selected="false" tabindex="-1" onclick="wsPilih(5)"><span class="ws-tab-ico"><i class="fas fa-paper-plane" aria-hidden="true"></i></span><span><small>Langkah 5</small>Publishing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-6" aria-controls="ws-panel-6" aria-selected="false" tabindex="-1" onclick="wsPilih(6)"><span class="ws-tab-ico"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span><span><small>Langkah 6</small>Post-Publish</span><em class="ws-dot" title="Standar sudah diunggah"></em></button></nav>
+            <div>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-1" aria-labelledby="ws-tab-1">
+                    <div class="ws-hero"><span><i class="fas fa-clipboard-list" aria-hidden="true"></i></span><div><h2>Pre - Editing</h2><p>Siapkan bahan dan naskah sebelum mulai memotong video.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-table-list" aria-hidden="true"></i></span><div class="ws-body"><h3>Plotting video</h3><p>Plotting sesuai resource yang ada.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Buka sheet plotting</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Ambil resource</h3><p>Video editor mengambil resource yang diplotkan di server 2.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkrip manual lewat Gemini</summary><div><p>Convert file video wawancara menjadi audio.</p><p>Upload audio ke Gemini, lalu masukkan prompt:</p><div class="ws-prompt"><code>Transkrip audio ini menjadi teks</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Setelah transkrip selesai, masukkan prompt:</p><div class="ws-prompt"><code>Pisahkan antara pewawancara dengan narasumber menjadi 2 tabel</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Jika sudah terpisah, masukkan prompt:</p><div class="ws-prompt"><code>ambil informasi penting dari transkripsi ini tanpa mengurangi kalimat statement di transkripsi mentah</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Copy hasil transkripsi yang sudah terpisah ke Gdocs.</p></div></details></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Review hasil kurasi</h3><div class="ws-flow"><span>Kepala Seksi Madya</span></div></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="1">Plotting video sesuai resource yang ada. <a
-                                    href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing"
-                                    target="_blank">Klik Disini.</a></li>
-                            <li data-num="2">Video editor mengambil resource yang diplotkan di server 2.</li>
-                            <li data-num="3">Melakukan transkripsi dari video untuk mendapatkan transkrip dialog.
-                                Selanjutnya mengkurasi poin poin penting yang ada pada transkrip.
-                                <h3>OPSI 1</h3>
-                                <a href="https://gemini.google.com/share/80ce9e695415" target="_blank">Gunakan tools ini
-                                    untuk transkripsi dan kurasi isi transkrip.</a>
-                                <h3>OPSI 2</h3>
-                                a. Convert file video wawancara menjadi audio<br />
-                                b. Upload ke gemini ai, masukkan prompt
-                                <textarea class="wf-prompt-input" onclick="this.select()"
-                                    readonly="">Transkrip audio ini menjadi teks</textarea>
-                                c. Setelah selesai transkrip, masukkan prompt
-                                <textarea class="wf-prompt-input" onclick="this.select()"
-                                    readonly="">Pisahkan antara pewawancara dengan narasumber menjadi 2 tabel</textarea>
-                                d. Jika sudah terpisah, masukkan prompt
-                                <textarea class="wf-prompt-input" onclick="this.select()"
-                                    readonly="">ambil informasi penting dari transkripsi ini tanpa mengurangi kalimat statement di transkripsi mentah</textarea>
-                                e. Jika sudah, copy hasil transkripsi yang sudah terpisah kedalam Gdocs
-                            </li>
-                            <li data-num="4">Review hasil kurasi ke kepala seksi madya.</li>
-                        </ul>
+                        <aside class="ws-std" data-step="1">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Pre-Editing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Pre-Editing.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">B</div>
-                            <h2>LANGKAH 2 : EDITING TAHAP AWAL (ROUGH CUT)</h2>
+                    <div class="ws-foot"><span></span><button type="button" class="ws-nav ws-next" onclick="wsPilih(2)">Rough Cut <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-2" aria-labelledby="ws-tab-2" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-scissors" aria-hidden="true"></i></span><div><h2>Editing Tahap Awal (Rough Cut)</h2><p>Susun alur cerita video sampai utuh.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-microphone-lines" aria-hidden="true"></i></span><div class="ws-body"><h3>Selaraskan poin</h3><p>Sesuaikan poin-poin dengan audio wawancara.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-music" aria-hidden="true"></i></span><div class="ws-body"><h3>Backsound</h3><p>Gunakan backsound yang sesuai dengan video.</p><a class="ws-link" href="https://pixabay.com/music/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Cari lagu bebas royalti</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-film" aria-hidden="true"></i></span><div class="ws-body"><h3>Susun rough cut</h3><p>Jadikan satu kesatuan: kombinasikan video wawancara dengan video olah lahan dan hasil olah lahan. Tambahkan elemen secukupnya.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Alur review</h3><div class="ws-flow"><span>Kepala Seksi Madya</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Kepala Seksi</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Direktur Utama</span></div></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="5">Sesuaikan poin - poin dengan audio wawancara.</li>
-                            <li data-num="6">Gunakan backsound yang sesuai dengan video. <a
-                                    href="https://pixabay.com/music/" target="_blank">Klik disini untuk mencari lagu
-                                    bebas royalty.</a></li>
-                            <li data-num="7">Susun video rough cut menjadi satu kesatuan, Kombinasikan video wawancara
-                                dengan video olah lahan dan hasil olah lahan. Tambahkan elemen secukupnya.</li>
-                            <li data-num="8">Review kepala seksi madya.</li>
-                            <li data-num="9">Review kepala seksi.</li>
-                            <li data-num="10">Review direktur utama.</li>
-                        </ul>
+                        <aside class="ws-std" data-step="2">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Rough Cut</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Standar Rough Cut akan mengatur, misalnya, poin penekanan tidak boleh menutupi narasumber atau logo produk Quick.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">C</div>
-                            <h2>LANGKAH 3 : EDITING TAHAP AKHIR (FINISHING)</h2>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsPilih(1)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Pre-Editing</button><button type="button" class="ws-nav ws-next" onclick="wsPilih(3)">Finishing <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-3" aria-labelledby="ws-tab-3" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><h2>Editing Tahap Akhir (Finishing)</h2><p>Rapikan video dan buat thumbnail.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span><div class="ws-body"><h3>Revisi &amp; elemen</h3><p>Revisi sesuai arahan kepala seksi, tambahkan elemen agar video lebih hidup, serta pop up Spektra dan pop up Tokoquick.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-image" aria-hidden="true"></i></span><div class="ws-body"><h3>Buat thumbnail</h3><div class="ws-links"><a class="ws-link" href="https://gemini.google.com/share/577efcc3902b" target="_blank" rel="noopener"><i class="fas fa-lightbulb" aria-hidden="true"></i> Ide headline</a><a class="ws-link" href="https://gemini.google.com/share/51c90287c0ce" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Percantik thumbnail</a><a class="ws-link" href="https://share.gemini.google.com/nTiRVqxGArLz" target="_blank" rel="noopener"><i class="fas fa-object-group" aria-hidden="true"></i> Thumbnail Maker</a></div></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Alur review</h3><div class="ws-flow"><span>Kepala Seksi Madya</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Kepala Seksi</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Direktur Utama</span></div></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="11">Revisi editing sesuai arahan kepala seksi, Penambahan elemen - elemen yang
-                                membuat video menjadi lebih hidup, &amp; penambahan pop up spektra dan pop up tokoquick.
-                            </li>
-                            <li data-num="12">Pembuatan thumbnail video.<br />
-                                <a href="https://gemini.google.com/share/577efcc3902b" target="_blank">Gunakan tools ini
-                                    untuk mencari ide headline thumbnail.</a><br />
-                                <a href="https://gemini.google.com/share/51c90287c0ce" target="_blank">Gunakan tools ini
-                                    untuk mempercantik thumbnail.</a><br />
-                                <a href="https://share.gemini.google.com/nTiRVqxGArLz" target="_blank">Gunakan Thumbnail
-                                    Maker untuk mempermudah layout desain.</a>
-                            </li>
-                            <li data-num="13">Review kepala seksi madya.</li>
-                            <li data-num="14">Review kepala seksi.</li>
-                            <li data-num="15">Review direktur utama.</li>
-                        </ul>
+                        <aside class="ws-std" data-step="3">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Finishing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Finishing.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">D</div>
-                            <h2>LANGKAH 4 : PRE - PUBLISH</h2>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsPilih(2)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Rough Cut</button><button type="button" class="ws-nav ws-next" onclick="wsPilih(4)">Pre-Publish <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-4" aria-labelledby="ws-tab-4" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-box-archive" aria-hidden="true"></i></span><div><h2>Pre - Publish</h2><p>Simpan file final dan lengkapi persetujuan.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Simpan ke server 1</h3><p>Masukkan video yang siap diupload ke YouTube, di folder sesuai produk dalam video.</p><div class="ws-prompt"><code>\\192.168.3.9\mkt\[ UPLOAD VIDEO YOUTUBE ]</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-file-signature" aria-hidden="true"></i></span><div class="ws-body"><h3>Approval sheet</h3><p>Buat approval sheet untuk video yang sudah jadi.</p><a class="ws-link" href="https://www.figma.com/design/88YiR0BAyfXTUiLFMFY3ht/Template-Approval-Sheet--2-lembar-?node-id=0-1&amp;t=ydYF6tNGkVmZn0QW-1" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Template Approval Sheet</a></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="16">Masukkan video yang sudah siap diupload youtube kedalam server 1.<br />
-                                <span class="wf-ip-box">\\192.168.3.9\mkt\[ UPLOAD VIDEO YOUTUBE ]</span>
-                                Masukkan dalam folder yang sesuai dengan produk dalam video yang dibuat.
-                            </li>
-                            <li data-num="17">Buat approval sheet untuk video yang sudah jadi. <a
-                                    href="https://www.figma.com/design/88YiR0BAyfXTUiLFMFY3ht/Template-Approval-Sheet--2-lembar-?node-id=0-1&amp;t=ydYF6tNGkVmZn0QW-1"
-                                    target="_blank">Template Approval Sheet</a></li>
-                        </ul>
+                        <aside class="ws-std" data-step="4">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Pre-Publish</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Pre-Publish.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">E</div>
-                            <h2>LANGKAH 5 : PUBLISHING</h2>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsPilih(3)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Finishing</button><button type="button" class="ws-nav ws-next" onclick="wsPilih(5)">Publishing <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-5" aria-labelledby="ws-tab-5" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-paper-plane" aria-hidden="true"></i></span><div><h2>Publishing</h2><p>Serahkan ke tim digital marketing.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><div class="ws-body"><h3>Informasikan video siap</h3><p>Beri tahu Sie Digital Marketing bahwa video sudah siap diupload ke YouTube.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-file-lines" aria-hidden="true"></i></span><div class="ws-body"><h3>Kirim transkrip</h3><p>Untuk pembuatan judul dan deskripsi video.</p></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="18">Informasikan pada sie digital marketing bahwa video yang dikerjakan sudah
-                                siap untuk diupload pada youtube.</li>
-                            <li data-num="19">Kirimkan transkrip pada sie digital marketing untuk keperluan pembuatan
-                                judul video serta deskripsi video.</li>
-                        </ul>
+                        <aside class="ws-std" data-step="5">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Publishing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Publishing.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                    <div class="wf-workflow-card">
-                        <div class="wf-step-header">
-                            <div class="wf-step-number">F</div>
-                            <h2>LANGKAH 6 : POST - PUBLISH</h2>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsPilih(4)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Pre-Publish</button><button type="button" class="ws-nav ws-next" onclick="wsPilih(6)">Post-Publish <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-6" aria-labelledby="ws-tab-6" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-flag-checkered" aria-hidden="true"></i></span><div><h2>Post - Publish</h2><p>Catat progres, lalu lanjut ke video berikutnya.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div class="ws-body"><h3>Update progres</h3><p>Perbarui tabel progress editing.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1US1m2XOT5Eu04DWAMhJ-pEfLhNYIIMTJElcGprqn4LY/edit?gid=1935407345#gid=1935407345" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Spreadsheet Progress Editing</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-rotate" aria-hidden="true"></i></span><div class="ws-body"><h3>Ulangi siklus</h3><p>Setelah video dipublish, mulai lagi dari Pre-Editing.</p></div></div>
                         </div>
-                        <ul class="wf-workflow-list">
-                            <li data-num="20">Update progress editing pada tabel spreadsheet. <a
-                                    href="https://docs.google.com/spreadsheets/d/1US1m2XOT5Eu04DWAMhJ-pEfLhNYIIMTJElcGprqn4LY/edit?gid=1935407345#gid=1935407345"
-                                    target="_blank">Spreadsheet Progress Editing</a></li>
-                            <li data-num="21">Ulangi proses dari nomor 1 lagi jika video sudah di publish.</li>
-                        </ul>
+                        <aside class="ws-std" data-step="6">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Post-Publish</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Post-Publish.</p>
+                            <label class="ws-drop">
+                                <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" />
+                                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <strong>Unggah standar</strong>
+                                <small>Klik atau tarik file ke sini. PDF, Word, PPT, Excel, atau gambar, maks. 15MB.</small>
+                            </label>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
                     </div>
-                </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsPilih(5)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Publishing</button><button type="button" class="ws-nav ws-next" onclick="wsPilih(1)"><i class="fas fa-rotate" aria-hidden="true"></i> Mulai video baru</button></div>
+                </section>
             </div>
         </div>
         <div class="p-8 space-y-7 w-full hidden" id="tab-tools">
@@ -10556,7 +10644,140 @@
             else if (tabName === 'user-crud') usMuatDataUser();
             else if (tabName === 'arsip-footage') afInit();
             else if (tabName === 'panduan') tutupPanduanWorkspace();
-            else if (tabName === 'workflow-tools' || tabName === 'tools') { /* static content */ }
+            else if (tabName === 'workflow-tools') wsInit();
+            else if (tabName === 'tools') { /* static content */ }
+        }
+
+        /* ===================================================================
+           WORKFLOW EDITING: TAB LANGKAH & UNGGAH STANDAR
+           Bucket dibuat lewat standar-editing.sql (project Supabase utama).
+        =================================================================== */
+        const WS_BUCKET = 'standar-editing-files';
+        const WS_EXT = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png', 'webp'];
+        let wsSiap = false;
+
+        function wsPilih(n) {
+            const root = document.getElementById('tab-workflow-tools');
+            root.querySelectorAll('.ws-tab').forEach((t, i) => {
+                t.setAttribute('aria-selected', String(i + 1 === n));
+                t.tabIndex = i + 1 === n ? 0 : -1;
+            });
+            root.querySelectorAll('.ws-panel').forEach((p, i) => p.hidden = i + 1 !== n);
+            document.getElementById('ws-tab-' + n).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            // Jika sedang tergulir ke bawah, kembalikan ke awal isi langkah.
+            const selisih = document.getElementById('ws-panel-' + n).getBoundingClientRect().top - root.querySelector('.ws-bar').getBoundingClientRect().bottom;
+            if (selisih < 0) document.querySelector('main').scrollTop += selisih - 16;
+        }
+
+        function wsSalin(btn) {
+            const teks = btn.parentElement.querySelector('code').textContent;
+            const selesai = () => {
+                const lama = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Tersalin';
+                setTimeout(() => btn.innerHTML = lama, 1400);
+            };
+            const cadangan = () => {
+                const t = document.createElement('textarea');
+                t.value = teks;
+                document.body.appendChild(t);
+                t.select();
+                if (document.execCommand('copy')) selesai();
+                t.remove();
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(teks).then(selesai, cadangan);
+            else cadangan();
+        }
+
+        function wsPesan(box, teks, gagal) {
+            const el = box.querySelector('.ws-msg');
+            el.textContent = teks;
+            el.classList.toggle('err', !!gagal);
+        }
+
+        async function wsMuat(box) {
+            const n = box.dataset.step;
+            const folder = 'langkah-' + n;
+            const { data, error } = await db.storage.from(WS_BUCKET).list(folder, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+            if (error) { wsPesan(box, 'Daftar standar gagal dimuat: ' + error.message, true); return; }
+            const files = (data || []).filter(f => f.id);
+            const ul = box.querySelector('.ws-files');
+            ul.innerHTML = '';
+            files.forEach(f => {
+                const nama = f.name.replace(/^\d+_/, '');
+                const path = folder + '/' + f.name;
+                const li = document.createElement('li');
+                li.innerHTML = '<i class="fas fa-file-lines text-indigo-500"></i><div><a target="_blank" rel="noopener"></a><small></small></div><button type="button"><i class="fas fa-trash-can"></i></button>';
+                const a = li.querySelector('a');
+                a.textContent = nama;
+                a.href = db.storage.from(WS_BUCKET).getPublicUrl(path).data.publicUrl;
+                const kb = (f.metadata && f.metadata.size || 0) / 1024;
+                li.querySelector('small').textContent = new Date(f.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                    ' · ' + (kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(kb)) + ' KB');
+                const hapus = li.querySelector('button');
+                hapus.title = 'Hapus';
+                hapus.setAttribute('aria-label', 'Hapus ' + nama);
+                hapus.onclick = () => wsHapus(box, path, nama);
+                ul.appendChild(li);
+            });
+            const ada = files.length > 0;
+            box.classList.toggle('has-std', ada);
+            box.querySelector('.ws-status').textContent = ada ? files.length + ' file tersedia' : 'Sedang disusun';
+            document.getElementById('ws-tab-' + n).classList.toggle('has-std', ada);
+        }
+
+        async function wsUpload(box, daftar) {
+            const gagal = [];
+            let berhasil = 0;
+            for (const file of Array.from(daftar)) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (!WS_EXT.includes(ext)) { gagal.push(file.name + ': format tidak didukung'); continue; }
+                if (file.size > 15 * 1024 * 1024) { gagal.push(file.name + ': lebih dari 15MB'); continue; }
+                wsPesan(box, 'Mengunggah ' + file.name + '...');
+                const path = `langkah-${box.dataset.step}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                const { error } = await db.storage.from(WS_BUCKET).upload(path, file, { cacheControl: '3600', upsert: false });
+                if (error) gagal.push(file.name + ': ' + error.message + ' (pastikan standar-editing.sql sudah dijalankan)');
+                else berhasil++;
+            }
+            await wsMuat(box);
+            if (gagal.length) wsPesan(box, 'Gagal: ' + gagal.join('; '), true);
+            else if (berhasil) wsPesan(box, berhasil + ' file berhasil diunggah.');
+        }
+
+        async function wsHapus(box, path, nama) {
+            if (!confirm('Hapus file standar "' + nama + '"?')) return;
+            const { data, error } = await db.storage.from(WS_BUCKET).remove([path]);
+            if (error || !data || !data.length) { wsPesan(box, 'File gagal dihapus' + (error ? ': ' + error.message : '.'), true); return; }
+            wsPesan(box, 'File dihapus.');
+            await wsMuat(box);
+        }
+
+        function wsInit() {
+            const root = document.getElementById('tab-workflow-tools');
+            const header = document.querySelector('main > header');
+            const hs = header && getComputedStyle(header);
+            root.style.setProperty('--ws-top', (hs && hs.position === 'sticky' ? header.offsetHeight + (parseFloat(hs.top) || 0) + 8 : 0) + 'px');
+            const boxes = root.querySelectorAll('.ws-std');
+            if (!wsSiap) {
+                wsSiap = true;
+                boxes.forEach(box => {
+                    const input = box.querySelector('input[type="file"]');
+                    const drop = box.querySelector('.ws-drop');
+                    input.onchange = async () => { const f = Array.from(input.files); input.value = ''; await wsUpload(box, f); };
+                    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+                    drop.ondragleave = () => drop.classList.remove('over');
+                    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); wsUpload(box, e.dataTransfer.files); };
+                });
+                root.querySelector('.ws-bar').onkeydown = e => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    const tabs = Array.from(root.querySelectorAll('.ws-tab'));
+                    const i = tabs.indexOf(document.activeElement);
+                    if (i < 0) return;
+                    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                    wsPilih(j + 1);
+                    tabs[j].focus();
+                };
+            }
+            boxes.forEach(box => wsMuat(box).catch(err => wsPesan(box, 'Daftar standar gagal dimuat: ' + err.message, true)));
         }
 
         /* ===================================================================
