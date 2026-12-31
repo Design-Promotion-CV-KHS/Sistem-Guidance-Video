@@ -1739,7 +1739,17 @@
                 font-size: 10px;
             }
         }
-    </style>
+    
+        /* Panduan Take Video: tab navigation matching Workflow Editing */
+        #tab-panduan .panduan-ws-bar { margin-bottom: 18px; }
+        #tab-panduan .panduan-ws-panel { animation: wsIn .25s ease; }
+        #tab-panduan .panduan-ws-panel[hidden] { display:none !important; }
+        #tab-panduan .panduan-ws-panel .panduan-step-card { width:100%; }
+        @media (max-width: 640px) {
+            #tab-panduan .panduan-ws-bar { position: sticky; top: 0; }
+            #tab-panduan .ws-tab { min-width: 145px; }
+        }
+</style>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
     <script>
@@ -8044,45 +8054,7 @@
                         <div class="ws-tasks">
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-table-list" aria-hidden="true"></i></span><div class="ws-body"><h3>Plotting video</h3><p>Plotting sesuai resource yang ada.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Buka sheet plotting</a></div></div>
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Ambil resource</h3><p>Video editor mengambil resource yang diplotkan di server 2.</p></div></div>
-                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkripsi manual lewat Claude AI</summary><div>
-                                <ol class="ws-steps">
-                                    <li><strong>Buka Claude AI</strong> melalui browser: <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>.</li>
-                                    <li><strong>Buat Project baru.</strong> Klik menu <em>Projects</em> di sisi kiri, kemudian pilih <em>Create Project</em>.</li>
-                                    <li><strong>Beri nama Project</strong> pada kolom <em>What are you working on?</em>: <strong>Skenario Video (Produk)</strong>.</li>
-                                    <li><strong>Isi deskripsi Project</strong> pada kolom <em>What are you trying to achieve?</em>. Salin instruksi berikut:
-                                        <div class="ws-prompt"><code>Saya adalah video editor yang harus menyajikan konten dengan informasi berguna dan tampilan visual yang menarik. Saya perlu membuat skenario editing video berdasarkan transkrip wawancara yang sudah diubah menjadi teks, lalu menyusunnya menjadi alur video yang informatif dan menarik bagi audiens.
-
-Susunan skenario wajib terdiri dari:
-
-1. HOOK
-- Ambil dari statement paling menarik dalam transkrip.
-- Gunakan kalimat asli narasumber, jangan mengarang atau mengubah makna.
-- Durasi maksimal 10 detik.
-- Buat pembuka yang mampu menarik perhatian audiens.
-
-2. PERKENALAN
-- Perkenalkan narasumber berdasarkan informasi yang tersedia di transkrip.
-- Sajikan secara singkat dan jelas. Jangan menambahkan informasi yang tidak disebutkan.
-
-3. ISI
-- Pilih informasi penting, berbobot, dan memberi wawasan baru bagi penonton.
-- Susun poin secara runtut agar mudah dipahami.
-- Pertahankan kalimat statement asli narasumber tanpa mengurangi atau mengubah maknanya.
-- Hindari pengulangan dan pilih bagian yang paling relevan untuk membangun cerita video.
-
-4. CLOSING
-- Buat penutup yang sesuai dengan isi wawancara.
-- Akhiri dengan kalimat: "Semua Quick Semua Hebat."
-
-Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan bagian Hook, Perkenalan, Isi, dan Closing. Cantumkan kutipan statement sesuai transkrip, serta urutan penyajiannya. Jangan menambahkan fakta di luar transkrip.</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin Instruksi Project</button></div>
-                                    </li>
-                                    <li><strong>Masukkan transkrip wawancara</strong> ke room chat di dalam Project Claude yang sudah dibuat. Pastikan seluruh teks transkrip sudah lengkap.</li>
-                                    <li><strong>Generate skenario video.</strong> Kirim transkrip dan minta Claude menyusun skenario sesuai instruksi Project.</li>
-                                    <li><strong>Review hasil skenario.</strong> Periksa ketepatan kutipan, pemilihan hook maksimal 10 detik, alur isi, serta closing.</li>
-                                    <li><strong>Salin hasil skenario</strong> untuk digunakan sebagai acuan proses editing video.</li>
-                                </ol>
-                                <p><strong>Catatan:</strong> Project cukup dibuat satu kali dan dapat digunakan kembali untuk transkrip wawancara produk berikutnya.</p>
-                            </div></details></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkrip manual lewat Gemini</summary><div><p>Convert file video wawancara menjadi audio.</p><p>Upload audio ke Gemini, lalu masukkan prompt:</p><div class="ws-prompt"><code>Transkrip audio ini menjadi teks</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Setelah transkrip selesai, masukkan prompt:</p><div class="ws-prompt"><code>Pisahkan antara pewawancara dengan narasumber menjadi 2 tabel</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Jika sudah terpisah, masukkan prompt:</p><div class="ws-prompt"><code>ambil informasi penting dari transkripsi ini tanpa mengurangi kalimat statement di transkripsi mentah</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Copy hasil transkripsi yang sudah terpisah ke Gdocs.</p></div></details></div></div>
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Review hasil kurasi</h3><div class="ws-flow"><span>Kepala Seksi Madya</span></div></div></div>
                         </div>
                         <aside class="ws-std" data-step="1">
@@ -8310,91 +8282,79 @@ Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan 
         </div>
         <div class="p-8 space-y-6 w-full mx-auto hidden" id="tab-panduan">
             <div id="panduan-guidance-view">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="glass-card panduan-step-card contrast-card p-6 rounded-3xl shadow-sm">
-                        <div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-amber-500/20">
-                            <div class="panduan-step-number"><i class="fas fa-exclamation"></i></div>
-                            <h4 class="text-base font-extrabold text-slate-900">Planning Video (Wajib Diisi)</h4>
-                        </div>
-                        <ul class="panduan-link-list">
-                            <li><a class="panduan-embed-link"
-                                    data-url="https://docs.google.com/spreadsheets/d/1OTXYRf4NQ-AJnRgA0gCDAlZqSWrQJ7_3RntxwSStMiU/edit?usp=sharing">
-                                    <span class="panduan-step-idx">!</span><span>Buka dan isi spreadsheet planning video
+<nav class="ws-bar panduan-ws-bar" role="tablist" aria-label="Tahapan Panduan Take Video">
+<button type="button" role="tab" class="ws-tab" id="panduan-tab-1" aria-controls="panduan-panel-1" aria-selected="true" tabindex="0" onclick="panduanPilih(1)"><span class="ws-tab-ico"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span><span><small>Wajib diisi</small>Planning Video</span></button>
+<button type="button" role="tab" class="ws-tab" id="panduan-tab-2" aria-controls="panduan-panel-2" aria-selected="false" tabindex="-1" onclick="panduanPilih(2)"><span class="ws-tab-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><span><small>Langkah A</small>Persiapan</span></button>
+<button type="button" role="tab" class="ws-tab" id="panduan-tab-3" aria-controls="panduan-panel-3" aria-selected="false" tabindex="-1" onclick="panduanPilih(3)"><span class="ws-tab-ico"><i class="fas fa-video" aria-hidden="true"></i></span><span><small>Langkah B</small>Shooting Video</span></button>
+<button type="button" role="tab" class="ws-tab" id="panduan-tab-4" aria-controls="panduan-panel-4" aria-selected="false" tabindex="-1" onclick="panduanPilih(4)"><span class="ws-tab-ico"><i class="fas fa-camera" aria-hidden="true"></i></span><span><small>Langkah C</small>Referensi Shooting</span></button>
+<button type="button" role="tab" class="ws-tab" id="panduan-tab-5" aria-controls="panduan-panel-5" aria-selected="false" tabindex="-1" onclick="panduanPilih(5)"><span class="ws-tab-ico"><i class="fas fa-paper-plane" aria-hidden="true"></i></span><span><small>Langkah D</small>Distribusi</span></button>
+</nav><div class="panduan-tab-panels">
+<section class="panduan-ws-panel" role="tabpanel" id="panduan-panel-1" aria-labelledby="panduan-tab-1"><div class="glass-card panduan-step-card contrast-card p-6 rounded-3xl shadow-sm">
+<div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-amber-500/20">
+<div class="panduan-step-number"><i class="fas fa-exclamation"></i></div>
+<h4 class="text-base font-extrabold text-slate-900">Planning Video (Wajib Diisi)</h4>
+</div>
+<ul class="panduan-link-list">
+<li><a class="panduan-embed-link" data-url="https://docs.google.com/spreadsheets/d/1OTXYRf4NQ-AJnRgA0gCDAlZqSWrQJ7_3RntxwSStMiU/edit?usp=sharing">
+<span class="panduan-step-idx">!</span><span>Buka dan isi spreadsheet planning video
                                         yang telah disediakan untuk merencanakan konten Anda.</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
-                        <div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
-                            <div class="panduan-step-number">A</div>
-                            <h4 class="text-base font-extrabold text-slate-900">Persiapan Prosedur</h4>
-                        </div>
-                        <ul class="panduan-link-list">
-                            <li><a class="panduan-embed-link"
-                                    data-url="https://docs.google.com/document/d/1TCPOzs3LN7j5LbUnmh4CNhfPp4yhDmAZ7B_Qu2JBWqI/edit"><span
-                                        class="panduan-step-idx">1.</span> Download form customer profile (Tuliskan data
+</ul>
+</div></section>
+<section class="panduan-ws-panel" role="tabpanel" id="panduan-panel-2" aria-labelledby="panduan-tab-2" hidden><div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
+<div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
+<div class="panduan-step-number">A</div>
+<h4 class="text-base font-extrabold text-slate-900">Persiapan Prosedur</h4>
+</div>
+<ul class="panduan-link-list">
+<li><a class="panduan-embed-link" data-url="https://docs.google.com/document/d/1TCPOzs3LN7j5LbUnmh4CNhfPp4yhDmAZ7B_Qu2JBWqI/edit"><span class="panduan-step-idx">1.</span> Download form customer profile (Tuliskan data
                                     customer sesuai form)</a></li>
-                            <li><a class="panduan-highlight-link" href="https://share.gemini.google/q6JnEg8iCuh9"
-                                    target="_blank"><span class="panduan-step-idx">2.</span><span
-                                        class="panduan-step-text">Membuat Skenario Berdasarkan Form Customer Profile
-                                        Dengan Gemini AI</span><i
-                                        class="fas fa-external-link-alt mt-1 text-indigo-500"></i></a></li>
-                            <li><a class="panduan-embed-link"
-                                    data-url="https://docs.google.com/document/d/1LGn4ekHsu0zO-SpzY_BJYWAFHJhbEHMX6Z9BjJcRudk/edit"><span
-                                        class="panduan-step-idx">3.</span> Download form persetujuan konsumen (Wajib
+<li><a class="panduan-highlight-link" href="https://share.gemini.google/q6JnEg8iCuh9" target="_blank"><span class="panduan-step-idx">2.</span><span class="panduan-step-text">Membuat Skenario Berdasarkan Form Customer Profile
+                                        Dengan Gemini AI</span><i class="fas fa-external-link-alt mt-1 text-indigo-500"></i></a></li>
+<li><a class="panduan-embed-link" data-url="https://docs.google.com/document/d/1LGn4ekHsu0zO-SpzY_BJYWAFHJhbEHMX6Z9BjJcRudk/edit"><span class="panduan-step-idx">3.</span> Download form persetujuan konsumen (Wajib
                                     bermaterai)</a></li>
-                            <li><a class="panduan-embed-link"
-                                    data-url="https://docs.google.com/document/d/1EhtEGqR1B7xXNXOddNxmZd7FIAFXvifBpb1a-XB2Lw0/edit"><span
-                                        class="panduan-step-idx">4.</span> Download ceklist peralatan yang diperlukan
+<li><a class="panduan-embed-link" data-url="https://docs.google.com/document/d/1EhtEGqR1B7xXNXOddNxmZd7FIAFXvifBpb1a-XB2Lw0/edit"><span class="panduan-step-idx">4.</span> Download ceklist peralatan yang diperlukan
                                     sebelum rekam video</a></li>
-                            <li><a class="panduan-embed-link"
-                                    data-url="https://docs.google.com/document/d/1eYd3bIu3RlN4Oc1ilwHtHGD0nFHaKp3oFL6Vh-uae9A/edit"><span
-                                        class="panduan-step-idx">5.</span> Ceklist video yang wajib direkam</a></li>
-                        </ul>
-                    </div>
-                    <div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
-                        <div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
-                            <div class="panduan-step-number">B</div>
-                            <h4 class="text-base font-extrabold text-slate-900">Panduan Shooting Video</h4>
-                        </div>
-                        <ul class="panduan-link-list">
-                            <li><a class="panduan-embed-link" data-url="Panduan_Rekam_Wawancara.html"><span
-                                        class="panduan-step-idx">6.</span> Panduan rekam video wawancara</a></li>
-                            <li><a class="panduan-sublist-link"
-                                    data-items='[["Lahan Kering","Lahan_Kering.html"],["Lahan Basah","Lahan_Basah.html"],["Guludan Lebar","Guludan_Lebar.html"],["Guludan Sempit","Guludan_Sempit.html"],["Detail Part","Detail_Part.html"],["Lahan Sebelum Diolah","Sebelum_Olah.html"],["Lahan Saat Diolah","Saat_Olah.html"],["Lahan Setelah Diolah","Setelah_Olah.html"]]'
-                                    data-title="Panduan rekam video lahan" href="#">
-                                    <span class="panduan-step-idx">7.</span>
-                                    <span>Panduan rekam video lahan</span>
-                                    <i class="fas fa-chevron-right mt-1 text-slate-300"></i></a></li>
-                        </ul>
-                    </div>
-                    <div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
-                        <div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
-                            <div class="panduan-step-number">C</div>
-                            <h4 class="text-base font-extrabold text-slate-900">Referensi Metode Shooting</h4>
-                        </div>
-                        <ul class="panduan-link-list">
-                            <li><a href="https://youtu.be/1hG3oNzwTLA?si=zKDphyTSLD4Vw-me" target="_blank"><span
-                                        class="panduan-step-idx">8.</span> Panduan / video tutorial cara merekam video
+<li><a class="panduan-embed-link" data-url="https://docs.google.com/document/d/1eYd3bIu3RlN4Oc1ilwHtHGD0nFHaKp3oFL6Vh-uae9A/edit"><span class="panduan-step-idx">5.</span> Ceklist video yang wajib direkam</a></li>
+</ul>
+</div></section>
+<section class="panduan-ws-panel" role="tabpanel" id="panduan-panel-3" aria-labelledby="panduan-tab-3" hidden><div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
+<div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
+<div class="panduan-step-number">B</div>
+<h4 class="text-base font-extrabold text-slate-900">Panduan Shooting Video</h4>
+</div>
+<ul class="panduan-link-list">
+<li><a class="panduan-embed-link" data-url="Panduan_Rekam_Wawancara.html"><span class="panduan-step-idx">6.</span> Panduan rekam video wawancara</a></li>
+<li><a class="panduan-sublist-link" data-items='[["Lahan Kering","Lahan_Kering.html"],["Lahan Basah","Lahan_Basah.html"],["Guludan Lebar","Guludan_Lebar.html"],["Guludan Sempit","Guludan_Sempit.html"],["Detail Part","Detail_Part.html"],["Lahan Sebelum Diolah","Sebelum_Olah.html"],["Lahan Saat Diolah","Saat_Olah.html"],["Lahan Setelah Diolah","Setelah_Olah.html"]]' data-title="Panduan rekam video lahan" href="#">
+<span class="panduan-step-idx">7.</span>
+<span>Panduan rekam video lahan</span>
+<i class="fas fa-chevron-right mt-1 text-slate-300"></i></a></li>
+</ul>
+</div></section>
+<section class="panduan-ws-panel" role="tabpanel" id="panduan-panel-4" aria-labelledby="panduan-tab-4" hidden><div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
+<div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
+<div class="panduan-step-number">C</div>
+<h4 class="text-base font-extrabold text-slate-900">Referensi Metode Shooting</h4>
+</div>
+<ul class="panduan-link-list">
+<li><a href="https://youtu.be/1hG3oNzwTLA?si=zKDphyTSLD4Vw-me" target="_blank"><span class="panduan-step-idx">8.</span> Panduan / video tutorial cara merekam video
                                     dengan menggunakan handphone supaya stabil.</a></li>
-                            <li><a href="https://youtu.be/7fUi9sIu7rs?si=cBgta4xReNobOWEQ" target="_blank"><span
-                                        class="panduan-step-idx">9.</span> Panduan angle video - video yang bisa
+<li><a href="https://youtu.be/7fUi9sIu7rs?si=cBgta4xReNobOWEQ" target="_blank"><span class="panduan-step-idx">9.</span> Panduan angle video - video yang bisa
                                     dijadikan sebagai referensi pada saat take video lahan</a></li>
-                        </ul>
-                    </div>
-                    <div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
-                        <div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
-                            <div class="panduan-step-number">D</div>
-                            <h4 class="text-base font-extrabold text-slate-900">Distribusi Pengiriman Video Ke Pusat
+</ul>
+</div></section>
+<section class="panduan-ws-panel" role="tabpanel" id="panduan-panel-5" aria-labelledby="panduan-tab-5" hidden><div class="glass-card panduan-step-card p-6 rounded-3xl shadow-sm">
+<div class="flex items-center gap-3.5 mb-3 pb-3 border-b border-slate-200">
+<div class="panduan-step-number">D</div>
+<h4 class="text-base font-extrabold text-slate-900">Distribusi Pengiriman Video Ke Pusat
                             </h4>
-                        </div>
-                        <ul class="panduan-link-list">
-                            <li><a class="panduan-embed-link" data-url="Penamaan_Folder.html"><span
-                                        class="panduan-step-idx">10.</span> Ketentuan umum pengiriman dan penamaan
+</div>
+<ul class="panduan-link-list">
+<li><a class="panduan-embed-link" data-url="Penamaan_Folder.html"><span class="panduan-step-idx">10.</span> Ketentuan umum pengiriman dan penamaan
                                     folder resource video.</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+</ul>
+</div></section>
+</div>
+</div>
             <div class="hidden" id="panduan-workspace-view">
                 <div class="panduan-content-wrapper">
                     <button
@@ -26055,7 +26015,20 @@ Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan 
                 window.afSub(state.sub);
             };
         })();
-    </script>
+    
+        function panduanPilih(step) {
+            const total = 5;
+            for (let i = 1; i <= total; i++) {
+                const tab = document.getElementById(`panduan-tab-${i}`);
+                const panel = document.getElementById(`panduan-panel-${i}`);
+                if (!tab || !panel) continue;
+                const active = i === Number(step);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                tab.setAttribute('tabindex', active ? '0' : '-1');
+                panel.hidden = !active;
+            }
+        }
+</script>
 </body>
 
 </html>
