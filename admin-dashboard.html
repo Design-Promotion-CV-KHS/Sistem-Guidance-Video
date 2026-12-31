@@ -8044,7 +8044,45 @@
                         <div class="ws-tasks">
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-table-list" aria-hidden="true"></i></span><div class="ws-body"><h3>Plotting video</h3><p>Plotting sesuai resource yang ada.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Buka sheet plotting</a></div></div>
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Ambil resource</h3><p>Video editor mengambil resource yang diplotkan di server 2.</p></div></div>
-                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkrip manual lewat Gemini</summary><div><p>Convert file video wawancara menjadi audio.</p><p>Upload audio ke Gemini, lalu masukkan prompt:</p><div class="ws-prompt"><code>Transkrip audio ini menjadi teks</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Setelah transkrip selesai, masukkan prompt:</p><div class="ws-prompt"><code>Pisahkan antara pewawancara dengan narasumber menjadi 2 tabel</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Jika sudah terpisah, masukkan prompt:</p><div class="ws-prompt"><code>ambil informasi penting dari transkripsi ini tanpa mengurangi kalimat statement di transkripsi mentah</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div><p>Copy hasil transkripsi yang sudah terpisah ke Gdocs.</p></div></details></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkripsi manual lewat Claude AI</summary><div>
+                                <ol class="ws-steps">
+                                    <li><strong>Buka Claude AI</strong> melalui browser: <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>.</li>
+                                    <li><strong>Buat Project baru.</strong> Klik menu <em>Projects</em> di sisi kiri, kemudian pilih <em>Create Project</em>.</li>
+                                    <li><strong>Beri nama Project</strong> pada kolom <em>What are you working on?</em>: <strong>Skenario Video (Produk)</strong>.</li>
+                                    <li><strong>Isi deskripsi Project</strong> pada kolom <em>What are you trying to achieve?</em>. Salin instruksi berikut:
+                                        <div class="ws-prompt"><code>Saya adalah video editor yang harus menyajikan konten dengan informasi berguna dan tampilan visual yang menarik. Saya perlu membuat skenario editing video berdasarkan transkrip wawancara yang sudah diubah menjadi teks, lalu menyusunnya menjadi alur video yang informatif dan menarik bagi audiens.
+
+Susunan skenario wajib terdiri dari:
+
+1. HOOK
+- Ambil dari statement paling menarik dalam transkrip.
+- Gunakan kalimat asli narasumber, jangan mengarang atau mengubah makna.
+- Durasi maksimal 10 detik.
+- Buat pembuka yang mampu menarik perhatian audiens.
+
+2. PERKENALAN
+- Perkenalkan narasumber berdasarkan informasi yang tersedia di transkrip.
+- Sajikan secara singkat dan jelas. Jangan menambahkan informasi yang tidak disebutkan.
+
+3. ISI
+- Pilih informasi penting, berbobot, dan memberi wawasan baru bagi penonton.
+- Susun poin secara runtut agar mudah dipahami.
+- Pertahankan kalimat statement asli narasumber tanpa mengurangi atau mengubah maknanya.
+- Hindari pengulangan dan pilih bagian yang paling relevan untuk membangun cerita video.
+
+4. CLOSING
+- Buat penutup yang sesuai dengan isi wawancara.
+- Akhiri dengan kalimat: "Semua Quick Semua Hebat."
+
+Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan bagian Hook, Perkenalan, Isi, dan Closing. Cantumkan kutipan statement sesuai transkrip, serta urutan penyajiannya. Jangan menambahkan fakta di luar transkrip.</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin Instruksi Project</button></div>
+                                    </li>
+                                    <li><strong>Masukkan transkrip wawancara</strong> ke room chat di dalam Project Claude yang sudah dibuat. Pastikan seluruh teks transkrip sudah lengkap.</li>
+                                    <li><strong>Generate skenario video.</strong> Kirim transkrip dan minta Claude menyusun skenario sesuai instruksi Project.</li>
+                                    <li><strong>Review hasil skenario.</strong> Periksa ketepatan kutipan, pemilihan hook maksimal 10 detik, alur isi, serta closing.</li>
+                                    <li><strong>Salin hasil skenario</strong> untuk digunakan sebagai acuan proses editing video.</li>
+                                </ol>
+                                <p><strong>Catatan:</strong> Project cukup dibuat satu kali dan dapat digunakan kembali untuk transkrip wawancara produk berikutnya.</p>
+                            </div></details></div></div>
                             <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Review hasil kurasi</h3><div class="ws-flow"><span>Kepala Seksi Madya</span></div></div></div>
                         </div>
                         <aside class="ws-std" data-step="1">
