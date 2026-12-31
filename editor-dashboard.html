@@ -1021,6 +1021,10 @@
           class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]">
           <i class="fas fa-film w-5 text-center"></i> Workflow Produksi
         </a>
+        <a href="#" id="nav-workflow"
+          class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]">
+          <i class="fas fa-diagram-project w-5 text-center"></i> Workflow Editing
+        </a>
 
         <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Data</p>
         <a href="#" id="nav-crud"
@@ -1053,10 +1057,6 @@
         </a>
 
         <p class="px-4 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Guidance</p>
-        <a href="#" id="nav-workflow"
-          class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]">
-          <i class="fas fa-diagram-project w-5 text-center"></i> Workflow Editing
-        </a>
         <a href="#" id="nav-tools"
           class="nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-[1.02]">
           <i class="fas fa-wand-magic-sparkles w-5 text-center"></i> Tools AI Production
@@ -2260,7 +2260,73 @@
                     transition: none !important;
                 }
             }
-        </style>
+        
+/* Workflow Editing: tampilan standar read-only untuk Editor */
+#view-workflow .ws-bar { display:flex; gap:6px; overflow-x:auto; background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:7px; position:sticky; top:var(--ws-top,0px); z-index:15; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+        #view-workflow .ws-tab { flex:1 0 auto; display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:14px; font-size:.82rem; font-weight:800; color:#475569; text-align:left; white-space:nowrap; position:relative; transition:background .2s,color .2s; }
+        #view-workflow .ws-tab:hover { background:#f1f5f9; }
+        #view-workflow .ws-tab small { display:block; font-size:.62rem; font-weight:700; opacity:.7; }
+        #view-workflow .ws-tab-ico { width:32px; height:32px; border-radius:10px; background:#eef2ff; color:#4f46e5; display:grid; place-items:center; }
+        #view-workflow .ws-tab[aria-selected="true"] { background:#4f46e5; color:#fff; }
+        #view-workflow .ws-tab[aria-selected="true"] .ws-tab-ico { background:rgba(255,255,255,.18); color:#fff; }
+        #view-workflow .ws-dot { position:absolute; top:8px; right:8px; width:7px; height:7px; border-radius:99px; background:#10b981; display:none; }
+        #view-workflow .ws-tab.has-std .ws-dot { display:block; }
+        #view-workflow .ws-panel:not([hidden]) { animation:wsIn .25s ease; }
+        @keyframes wsIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+        #view-workflow .ws-hero { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+        #view-workflow .ws-hero>span { width:52px; height:52px; flex-shrink:0; border-radius:16px; background:#0f172a; color:#fff; display:grid; place-items:center; font-size:1.25rem; }
+        #view-workflow .ws-hero h2 { font-size:1.3rem; font-weight:900; color:#0f172a; }
+        #view-workflow .ws-hero p { font-size:.85rem; color:#64748b; }
+        #view-workflow .ws-cols { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:18px; align-items:start; }
+        #view-workflow .ws-tasks { display:grid; gap:12px; }
+        #view-workflow .ws-task, #view-workflow .ws-std { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:18px; }
+        #view-workflow .ws-task { display:flex; gap:14px; }
+        #view-workflow .ws-ico { width:40px; height:40px; flex-shrink:0; border-radius:12px; background:#eef2ff; color:#4f46e5; display:grid; place-items:center; }
+        #view-workflow .ws-body { min-width:0; flex:1; }
+        #view-workflow .ws-body h3 { font-size:.95rem; font-weight:800; color:#0f172a; margin-bottom:3px; }
+        #view-workflow .ws-body p { font-size:.83rem; color:#475569; line-height:1.6; }
+        #view-workflow .ws-body .ws-label { margin-top:10px; font-size:.7rem; font-weight:800; color:#64748b; }
+        #view-workflow .ws-link { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:7px 12px; border-radius:10px; background:#eef2ff; color:#4338ca; font-size:.76rem; font-weight:800; }
+        #view-workflow .ws-link:hover { background:#e0e7ff; }
+        #view-workflow .ws-links { display:flex; flex-wrap:wrap; column-gap:8px; }
+        #view-workflow .ws-more { margin-top:12px; }
+        #view-workflow .ws-more summary { cursor:pointer; font-size:.78rem; font-weight:800; color:#4f46e5; }
+        #view-workflow .ws-more>div { margin-top:8px; padding-left:12px; border-left:3px solid #e0e7ff; display:grid; gap:8px; }
+        #view-workflow .ws-prompt { display:flex; align-items:center; gap:8px; margin-top:6px; padding:8px 8px 8px 12px; background:#f8fafc; border:1px dashed #a5b4fc; border-radius:10px; }
+        #view-workflow .ws-prompt code { flex:1; min-width:0; font-size:.72rem; color:#334155; overflow-wrap:anywhere; }
+        #view-workflow .ws-prompt button { flex-shrink:0; font-size:.7rem; font-weight:800; color:#4f46e5; background:#fff; border:1px solid #c7d2fe; border-radius:8px; padding:5px 9px; }
+        #view-workflow .ws-flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:6px; }
+        #view-workflow .ws-flow span { padding:6px 12px; border-radius:99px; background:#ecfdf5; color:#047857; font-size:.74rem; font-weight:800; }
+        #view-workflow .ws-flow i { font-size:.6rem; color:#94a3b8; }
+        #view-workflow .ws-std-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        #view-workflow .ws-std-head h3 { font-size:.95rem; font-weight:900; color:#0f172a; }
+        #view-workflow .ws-std-head h3 i { color:#4f46e5; margin-right:4px; }
+        #view-workflow .ws-status { font-size:.66rem; font-weight:800; padding:4px 9px; border-radius:99px; background:#fffbeb; color:#b45309; }
+        #view-workflow .ws-std.has-std .ws-status { background:#ecfdf5; color:#047857; }
+        #view-workflow .ws-hint { font-size:.77rem; color:#64748b; line-height:1.55; margin:8px 0 12px; }
+        #view-workflow .ws-drop { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:20px 14px; border:2px dashed #c7d2fe; border-radius:14px; background:#f8fafc; cursor:pointer; color:#4f46e5; position:relative; }
+        #view-workflow .ws-drop:hover, #view-workflow .ws-drop.over, #view-workflow .ws-drop:focus-within { border-color:#6366f1; background:#eef2ff; }
+        #view-workflow .ws-drop>i { font-size:1.5rem; }
+        #view-workflow .ws-drop strong { font-size:.82rem; }
+        #view-workflow .ws-drop small { font-size:.68rem; color:#64748b; }
+        #view-workflow .ws-drop input { position:absolute; opacity:0; width:1px; height:1px; }
+        #view-workflow .ws-msg { font-size:.73rem; margin-top:8px; color:#4f46e5; }
+        #view-workflow .ws-msg.err { color:#e11d48; }
+        #view-workflow .ws-files li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #f1f5f9; }
+        #view-workflow .ws-files div { flex:1; min-width:0; }
+        #view-workflow .ws-files a { display:block; font-size:.78rem; font-weight:800; color:#0f172a; overflow-wrap:anywhere; }
+        #view-workflow .ws-files small { font-size:.66rem; color:#94a3b8; }
+        #view-workflow .ws-files button { color:#94a3b8; padding:6px; }
+        #view-workflow .ws-files button:hover { color:#e11d48; }
+        #view-workflow .ws-foot { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+        #view-workflow .ws-nav { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; border:1px solid #e2e8f0; background:#fff; font-size:.8rem; font-weight:800; color:#334155; }
+        #view-workflow .ws-next { background:#0f172a; border-color:#0f172a; color:#fff; }
+        @media (max-width:1100px) { #view-workflow .ws-cols { grid-template-columns:1fr; } }
+
+        #view-workflow .ws-readonly-note { display:flex; align-items:flex-start; gap:10px; padding:14px; border:1px solid #c7d2fe; border-radius:12px; background:#f8fafc; color:#475569; font-size:.76rem; line-height:1.55; }
+#view-workflow .ws-readonly-note i { color:#4f46e5; margin-top:2px; }
+
+</style>
 
         <div class="space-y-6 w-full" id="tab-workflow-produksi">
             <div class="wp-banner">
@@ -3070,134 +3136,162 @@
       </div>
       <!-- ============ /VIEW: ORDER DESAIN PROMOSI ============ -->
 
-      <!-- ============ VIEW: WORKFLOW EDITING ============ -->
-      <div id="view-workflow" class="hidden space-y-7">
-        <div class="wf-header">
-          <div class="wf-badge">SOP &amp; Alur Kerja</div>
-          <h1>Pusat Guidance Editing Video</h1>
-          <p class="wf-subtitle">Ikuti langkah-langkah di bawah ini untuk pengeditan video yang lebih efisien dan
-            berkualitas.</p>
+      <!-- ============ VIEW: WORKFLOW EDITING (DUPLIKASI ADMIN, AKSES STANDAR READ-ONLY) ============ -->
+<div class="p-8 space-y-7 w-full mx-auto hidden" id="view-workflow">
+            <div class="wf-header">
+                <div class="wf-badge">SOP &amp; Alur Kerja</div>
+                <h1>Pusat Guidance Editing Video</h1>
+                <p class="wf-subtitle">Pilih langkah yang sedang dikerjakan. Panduan dan standarnya ada di satu tempat.</p>
+            </div>
+            <nav class="ws-bar" role="tablist" aria-label="Langkah editing"><button type="button" role="tab" class="ws-tab" id="ws-tab-1" aria-controls="ws-panel-1" aria-selected="true" tabindex="0" onclick="wsroPilih(1)"><span class="ws-tab-ico"><i class="fas fa-clipboard-list" aria-hidden="true"></i></span><span><small>Langkah 1</small>Pre-Editing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-2" aria-controls="ws-panel-2" aria-selected="false" tabindex="-1" onclick="wsroPilih(2)"><span class="ws-tab-ico"><i class="fas fa-scissors" aria-hidden="true"></i></span><span><small>Langkah 2</small>Rough Cut</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-3" aria-controls="ws-panel-3" aria-selected="false" tabindex="-1" onclick="wsroPilih(3)"><span class="ws-tab-ico"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><span><small>Langkah 3</small>Finishing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-4" aria-controls="ws-panel-4" aria-selected="false" tabindex="-1" onclick="wsroPilih(4)"><span class="ws-tab-ico"><i class="fas fa-box-archive" aria-hidden="true"></i></span><span><small>Langkah 4</small>Pre-Publish</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-5" aria-controls="ws-panel-5" aria-selected="false" tabindex="-1" onclick="wsroPilih(5)"><span class="ws-tab-ico"><i class="fas fa-paper-plane" aria-hidden="true"></i></span><span><small>Langkah 5</small>Publishing</span><em class="ws-dot" title="Standar sudah diunggah"></em></button><button type="button" role="tab" class="ws-tab" id="ws-tab-6" aria-controls="ws-panel-6" aria-selected="false" tabindex="-1" onclick="wsroPilih(6)"><span class="ws-tab-ico"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span><span><small>Langkah 6</small>Post-Publish</span><em class="ws-dot" title="Standar sudah diunggah"></em></button></nav>
+            <div>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-1" aria-labelledby="ws-tab-1">
+                    <div class="ws-hero"><span><i class="fas fa-clipboard-list" aria-hidden="true"></i></span><div><h2>Pre - Editing</h2><p>Siapkan bahan dan naskah sebelum mulai memotong video.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-table-list" aria-hidden="true"></i></span><div class="ws-body"><h3>Plotting video</h3><p>Plotting sesuai resource yang ada.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Buka sheet plotting</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Ambil resource</h3><p>Video editor mengambil resource yang diplotkan di server 2.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-closed-captioning" aria-hidden="true"></i></span><div class="ws-body"><h3>Transkripsi &amp; kurasi</h3><p>Transkrip dialog video, lalu kurasi poin-poin pentingnya.</p><p class="ws-label">Opsi 1: otomatis</p><a class="ws-link" href="https://gemini.google.com/share/80ce9e695415" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Tools transkripsi &amp; kurasi</a><details class="ws-more"><summary>Opsi 2: transkripsi manual lewat Claude AI</summary><div>
+                                <ol class="ws-steps">
+                                    <li><strong>Buka Claude AI</strong> melalui browser: <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>.</li>
+                                    <li><strong>Buat Project baru.</strong> Klik menu <em>Projects</em> di sisi kiri, kemudian pilih <em>Create Project</em>.</li>
+                                    <li><strong>Beri nama Project</strong> pada kolom <em>What are you working on?</em>: <strong>Skenario Video (Produk)</strong>.</li>
+                                    <li><strong>Isi deskripsi Project</strong> pada kolom <em>What are you trying to achieve?</em>. Salin instruksi berikut:
+                                        <div class="ws-prompt"><code>Saya adalah video editor yang harus menyajikan konten dengan informasi berguna dan tampilan visual yang menarik. Saya perlu membuat skenario editing video berdasarkan transkrip wawancara yang sudah diubah menjadi teks, lalu menyusunnya menjadi alur video yang informatif dan menarik bagi audiens.
+
+Susunan skenario wajib terdiri dari:
+
+1. HOOK
+- Ambil dari statement paling menarik dalam transkrip.
+- Gunakan kalimat asli narasumber, jangan mengarang atau mengubah makna.
+- Durasi maksimal 10 detik.
+- Buat pembuka yang mampu menarik perhatian audiens.
+
+2. PERKENALAN
+- Perkenalkan narasumber berdasarkan informasi yang tersedia di transkrip.
+- Sajikan secara singkat dan jelas. Jangan menambahkan informasi yang tidak disebutkan.
+
+3. ISI
+- Pilih informasi penting, berbobot, dan memberi wawasan baru bagi penonton.
+- Susun poin secara runtut agar mudah dipahami.
+- Pertahankan kalimat statement asli narasumber tanpa mengurangi atau mengubah maknanya.
+- Hindari pengulangan dan pilih bagian yang paling relevan untuk membangun cerita video.
+
+4. CLOSING
+- Buat penutup yang sesuai dengan isi wawancara.
+- Akhiri dengan kalimat: "Semua Quick Semua Hebat."
+
+Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan bagian Hook, Perkenalan, Isi, dan Closing. Cantumkan kutipan statement sesuai transkrip, serta urutan penyajiannya. Jangan menambahkan fakta di luar transkrip.</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin Instruksi Project</button></div>
+                                    </li>
+                                    <li><strong>Masukkan transkrip wawancara</strong> ke room chat di dalam Project Claude yang sudah dibuat. Pastikan seluruh teks transkrip sudah lengkap.</li>
+                                    <li><strong>Generate skenario video.</strong> Kirim transkrip dan minta Claude menyusun skenario sesuai instruksi Project.</li>
+                                    <li><strong>Review hasil skenario.</strong> Periksa ketepatan kutipan, pemilihan hook maksimal 10 detik, alur isi, serta closing.</li>
+                                    <li><strong>Salin hasil skenario</strong> untuk digunakan sebagai acuan proses editing video.</li>
+                                </ol>
+                                <p><strong>Catatan:</strong> Project cukup dibuat satu kali dan dapat digunakan kembali untuk transkrip wawancara produk berikutnya.</p>
+                            </div></details></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Review hasil kurasi</h3><div class="ws-flow"><span>Kepala Seksi Madya</span></div></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="1">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Pre-Editing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Pre-Editing.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><span></span><button type="button" class="ws-nav ws-next" onclick="wsroPilih(2)">Rough Cut <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-2" aria-labelledby="ws-tab-2" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-scissors" aria-hidden="true"></i></span><div><h2>Editing Tahap Awal (Rough Cut)</h2><p>Susun alur cerita video sampai utuh.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-microphone-lines" aria-hidden="true"></i></span><div class="ws-body"><h3>Selaraskan poin</h3><p>Sesuaikan poin-poin dengan audio wawancara.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-music" aria-hidden="true"></i></span><div class="ws-body"><h3>Backsound</h3><p>Gunakan backsound yang sesuai dengan video.</p><a class="ws-link" href="https://pixabay.com/music/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Cari lagu bebas royalti</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-film" aria-hidden="true"></i></span><div class="ws-body"><h3>Susun rough cut</h3><p>Jadikan satu kesatuan: kombinasikan video wawancara dengan video olah lahan dan hasil olah lahan. Tambahkan elemen secukupnya.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Alur review</h3><div class="ws-flow"><span>Kepala Seksi Madya</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Kepala Seksi</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Direktur Utama</span></div></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="2">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Rough Cut</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Standar Rough Cut akan mengatur, misalnya, poin penekanan tidak boleh menutupi narasumber atau logo produk Quick.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsroPilih(1)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Pre-Editing</button><button type="button" class="ws-nav ws-next" onclick="wsroPilih(3)">Finishing <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-3" aria-labelledby="ws-tab-3" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><h2>Editing Tahap Akhir (Finishing)</h2><p>Rapikan video dan buat thumbnail.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span><div class="ws-body"><h3>Revisi &amp; elemen</h3><p>Revisi sesuai arahan kepala seksi, tambahkan elemen agar video lebih hidup, serta pop up Spektra dan pop up Tokoquick.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-image" aria-hidden="true"></i></span><div class="ws-body"><h3>Buat thumbnail</h3><div class="ws-links"><a class="ws-link" href="https://gemini.google.com/share/577efcc3902b" target="_blank" rel="noopener"><i class="fas fa-lightbulb" aria-hidden="true"></i> Ide headline</a><a class="ws-link" href="https://gemini.google.com/share/51c90287c0ce" target="_blank" rel="noopener"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Percantik thumbnail</a><a class="ws-link" href="https://share.gemini.google.com/nTiRVqxGArLz" target="_blank" rel="noopener"><i class="fas fa-object-group" aria-hidden="true"></i> Thumbnail Maker</a></div></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-user-check" aria-hidden="true"></i></span><div class="ws-body"><h3>Alur review</h3><div class="ws-flow"><span>Kepala Seksi Madya</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Kepala Seksi</span><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Direktur Utama</span></div></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="3">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Finishing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Finishing.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsroPilih(2)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Rough Cut</button><button type="button" class="ws-nav ws-next" onclick="wsroPilih(4)">Pre-Publish <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-4" aria-labelledby="ws-tab-4" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-box-archive" aria-hidden="true"></i></span><div><h2>Pre - Publish</h2><p>Simpan file final dan lengkapi persetujuan.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-server" aria-hidden="true"></i></span><div class="ws-body"><h3>Simpan ke server 1</h3><p>Masukkan video yang siap diupload ke YouTube, di folder sesuai produk dalam video.</p><div class="ws-prompt"><code>\\192.168.3.9\mkt\[ UPLOAD VIDEO YOUTUBE ]</code><button type="button" onclick="wsSalin(this)"><i class="fas fa-copy" aria-hidden="true"></i> Salin</button></div></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-file-signature" aria-hidden="true"></i></span><div class="ws-body"><h3>Approval sheet</h3><p>Buat approval sheet untuk video yang sudah jadi.</p><a class="ws-link" href="https://www.figma.com/design/88YiR0BAyfXTUiLFMFY3ht/Template-Approval-Sheet--2-lembar-?node-id=0-1&amp;t=ydYF6tNGkVmZn0QW-1" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Template Approval Sheet</a></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="4">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Pre-Publish</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Pre-Publish.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsroPilih(3)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Finishing</button><button type="button" class="ws-nav ws-next" onclick="wsroPilih(5)">Publishing <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-5" aria-labelledby="ws-tab-5" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-paper-plane" aria-hidden="true"></i></span><div><h2>Publishing</h2><p>Serahkan ke tim digital marketing.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><div class="ws-body"><h3>Informasikan video siap</h3><p>Beri tahu Sie Digital Marketing bahwa video sudah siap diupload ke YouTube.</p></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-file-lines" aria-hidden="true"></i></span><div class="ws-body"><h3>Kirim transkrip</h3><p>Untuk pembuatan judul dan deskripsi video.</p></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="5">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Publishing</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Publishing.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsroPilih(4)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Pre-Publish</button><button type="button" class="ws-nav ws-next" onclick="wsroPilih(6)">Post-Publish <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+                <section class="ws-panel" role="tabpanel" id="ws-panel-6" aria-labelledby="ws-tab-6" hidden>
+                    <div class="ws-hero"><span><i class="fas fa-flag-checkered" aria-hidden="true"></i></span><div><h2>Post - Publish</h2><p>Catat progres, lalu lanjut ke video berikutnya.</p></div></div>
+                    <div class="ws-cols">
+                        <div class="ws-tasks">
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div class="ws-body"><h3>Update progres</h3><p>Perbarui tabel progress editing.</p><a class="ws-link" href="https://docs.google.com/spreadsheets/d/1US1m2XOT5Eu04DWAMhJ-pEfLhNYIIMTJElcGprqn4LY/edit?gid=1935407345#gid=1935407345" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Spreadsheet Progress Editing</a></div></div>
+                            <div class="ws-task"><span class="ws-ico"><i class="fas fa-rotate" aria-hidden="true"></i></span><div class="ws-body"><h3>Ulangi siklus</h3><p>Setelah video dipublish, mulai lagi dari Pre-Editing.</p></div></div>
+                        </div>
+                        <aside class="ws-std" data-step="6">
+                            <div class="ws-std-head"><h3><i class="fas fa-shield-halved" aria-hidden="true"></i> Standar Post-Publish</h3><span class="ws-status">Sedang disusun</span></div>
+                            <p class="ws-hint">Acuan kualitas untuk tahap Post-Publish.</p>
+                            <div class="ws-readonly-note"><i class="fas fa-eye" aria-hidden="true"></i><span>Standar yang sudah diunggah dapat dilihat atau diunduh oleh Editor. Pengunggahan dan penghapusan standar hanya tersedia di Admin Dashboard.</span></div>
+                            <div class="ws-msg" aria-live="polite"></div>
+                            <ul class="ws-files"></ul>
+                        </aside>
+                    </div>
+                    <div class="ws-foot"><button type="button" class="ws-nav" onclick="wsroPilih(5)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Publishing</button><button type="button" class="ws-nav ws-next" onclick="wsroPilih(1)"><i class="fas fa-rotate" aria-hidden="true"></i> Mulai video baru</button></div>
+                </section>
+            </div>
         </div>
-
-
-
-        <div class="wf-container">
-          <div class="wf-workflow-grid">
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">A</div>
-                <h2>LANGKAH 1 : PRE - EDITING</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="1">Plotting video sesuai resource yang ada. <a
-                    href="https://docs.google.com/spreadsheets/d/1AJK6-zuCPy-4lRjIx4XboaR6tjlz34VMtLqOkuyfSZM/edit?usp=sharing"
-                    target="_blank">Klik Disini.</a></li>
-                <li data-num="2">Video editor mengambil resource yang diplotkan di server 2.</li>
-                <li data-num="3">Melakukan transkripsi dari video untuk mendapatkan transkrip dialog. Selanjutnya
-                  mengkurasi poin poin penting yang ada pada transkrip.
-                  <h3>OPSI 1</h3>
-                  <a href="https://gemini.google.com/share/80ce9e695415" target="_blank">Gunakan tools ini untuk
-                    transkripsi dan kurasi isi transkrip.</a>
-                  <h3>OPSI 2</h3>
-                  a. Convert file video wawancara menjadi audio<br />
-                  b. Upload ke gemini ai, masukkan prompt
-                  <textarea class="wf-prompt-input" onclick="this.select()"
-                    readonly>Transkrip audio ini menjadi teks</textarea>
-                  c. Setelah selesai transkrip, masukkan prompt
-                  <textarea class="wf-prompt-input" onclick="this.select()"
-                    readonly>Pisahkan antara pewawancara dengan narasumber menjadi 2 tabel</textarea>
-                  d. Jika sudah terpisah, masukkan prompt
-                  <textarea class="wf-prompt-input" onclick="this.select()"
-                    readonly>ambil informasi penting dari transkripsi ini tanpa mengurangi kalimat statement di transkripsi mentah</textarea>
-                  e. Jika sudah, copy hasil transkripsi yang sudah terpisah kedalam Gdocs
-                </li>
-                <li data-num="4">Review hasil kurasi ke kepala seksi madya.</li>
-              </ul>
-            </div>
-
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">B</div>
-                <h2>LANGKAH 2 : EDITING TAHAP AWAL (ROUGH CUT)</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="5">Sesuaikan poin - poin dengan audio wawancara.</li>
-                <li data-num="6">Gunakan backsound yang sesuai dengan video. <a href="https://pixabay.com/music/"
-                    target="_blank">Klik disini untuk mencari lagu bebas royalty.</a></li>
-                <li data-num="7">Susun video rough cut menjadi satu kesatuan, Kombinasikan video wawancara dengan
-                  video olah lahan dan hasil olah lahan. Tambahkan elemen secukupnya.</li>
-                <li data-num="8">Review kepala seksi madya.</li>
-                <li data-num="9">Review kepala seksi.</li>
-                <li data-num="10">Review direktur utama.</li>
-              </ul>
-            </div>
-
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">C</div>
-                <h2>LANGKAH 3 : EDITING TAHAP AKHIR (FINISHING)</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="11">Revisi editing sesuai arahan kepala seksi, Penambahan elemen - elemen yang membuat
-                  video menjadi lebih hidup, & penambahan pop up spektra dan pop up tokoquick.</li>
-                <li data-num="12">Pembuatan thumbnail video.<br>
-                  <a href="https://gemini.google.com/share/577efcc3902b" target="_blank">Gunakan tools ini untuk
-                    mencari ide headline thumbnail.</a><br>
-                  <a href="https://gemini.google.com/share/51c90287c0ce" target="_blank">Gunakan tools ini untuk
-                    mempercantik thumbnail.</a><br>
-                  <a href="https://share.gemini.google.com/nTiRVqxGArLz" target="_blank">Gunakan Thumbnail Maker
-                    untuk mempermudah layout desain.</a>
-                </li>
-                <li data-num="13">Review kepala seksi madya.</li>
-                <li data-num="14">Review kepala seksi.</li>
-                <li data-num="15">Review direktur utama.</li>
-              </ul>
-            </div>
-
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">D</div>
-                <h2>LANGKAH 4 : PRE - PUBLISH</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="16">Masukkan video yang sudah siap diupload youtube kedalam server 1.<br>
-                  <span class="wf-ip-box">\\192.168.3.9\mkt\[ UPLOAD VIDEO YOUTUBE ]</span>
-                  Masukkan dalam folder yang sesuai dengan produk dalam video yang dibuat.
-                </li>
-                <li data-num="17">Buat approval sheet untuk video yang sudah jadi. <a
-                    href="https://www.figma.com/design/88YiR0BAyfXTUiLFMFY3ht/Template-Approval-Sheet--2-lembar-?node-id=0-1&t=ydYF6tNGkVmZn0QW-1"
-                    target="_blank">Template Approval Sheet</a></li>
-              </ul>
-            </div>
-
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">E</div>
-                <h2>LANGKAH 5 : PUBLISHING</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="18">Informasikan pada sie digital marketing bahwa video yang dikerjakan sudah siap
-                  untuk diupload pada youtube.</li>
-                <li data-num="19">Kirimkan transkrip pada sie digital marketing untuk keperluan pembuatan judul video
-                  serta deskripsi video.</li>
-              </ul>
-            </div>
-
-            <div class="wf-workflow-card">
-              <div class="wf-step-header">
-                <div class="wf-step-number">F</div>
-                <h2>LANGKAH 6 : POST - PUBLISH</h2>
-              </div>
-              <ul class="wf-workflow-list">
-                <li data-num="20">Update progress editing pada tabel spreadsheet. <a
-                    href="https://docs.google.com/spreadsheets/d/1US1m2XOT5Eu04DWAMhJ-pEfLhNYIIMTJElcGprqn4LY/edit?gid=1935407345#gid=1935407345"
-                    target="_blank">Spreadsheet Progress Editing</a></li>
-                <li data-num="21">Ulangi proses dari nomor 1 lagi jika video sudah di publish.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
       <!-- ============ /VIEW: WORKFLOW EDITING ============ -->
 
       <!-- ============ VIEW: TOOLS AI PRODUCTION ============ -->
@@ -3697,6 +3791,33 @@
     const activeNavClass = "nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 bg-indigo-600 rounded-2xl text-sm font-medium text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:scale-[1.02]";
     const inactiveNavClass = "nav-btn w-full flex items-center gap-3.5 text-left py-3 px-4 hover:bg-slate-800/60 rounded-2xl text-sm font-medium text-slate-300 transition-all duration-300 hover:text-white hover:scale-[1.02]";
 
+    
+    /* WORKFLOW EDITING — EDITOR READ ONLY */
+    const WSRO_BUCKET = 'standar-editing-files';
+    let wsroReady = false;
+    function wsroPilih(n) {
+      const root = document.getElementById('view-workflow'); if (!root) return;
+      root.querySelectorAll('.ws-tab').forEach((t,i)=>{t.setAttribute('aria-selected',String(i+1===n));t.tabIndex=i+1===n?0:-1;});
+      root.querySelectorAll('.ws-panel').forEach((p,i)=>p.hidden=i+1!==n);
+      const tab=document.getElementById('ws-tab-'+n), panel=document.getElementById('ws-panel-'+n);
+      if(tab) tab.scrollIntoView({block:'nearest',inline:'nearest'});
+      if(panel){const bar=root.querySelector('.ws-bar');const delta=panel.getBoundingClientRect().top-(bar?bar.getBoundingClientRect().bottom:0);if(delta<0)document.querySelector('main').scrollTop+=delta-16;}
+    }
+    function wsroPesan(box,teks,gagal){const el=box.querySelector('.ws-msg');if(el){el.textContent=teks;el.classList.toggle('err',!!gagal);}}
+    async function wsroMuat(box){
+      const folder='langkah-'+box.dataset.step;
+      const {data,error}=await db.storage.from(WSRO_BUCKET).list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
+      if(error){wsroPesan(box,'Daftar standar gagal dimuat: '+error.message,true);return;}
+      const files=(data||[]).filter(f=>f.id), ul=box.querySelector('.ws-files');ul.innerHTML='';
+      files.forEach(f=>{const nama=f.name.replace(/^\d+_/,'');const path=folder+'/'+f.name;const li=document.createElement('li');li.innerHTML='<i class="fas fa-file-lines text-indigo-500"></i><div><a target="_blank" rel="noopener"></a><small></small></div>';const a=li.querySelector('a');a.textContent=nama;a.href=db.storage.from(WSRO_BUCKET).getPublicUrl(path).data.publicUrl;const kb=(f.metadata&&f.metadata.size||0)/1024;li.querySelector('small').textContent=new Date(f.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' · '+(kb>1024?(kb/1024).toFixed(1)+' MB':Math.max(1,Math.round(kb))+' KB');ul.appendChild(li);});
+      const ada=files.length>0;box.classList.toggle('has-std',ada);const status=box.querySelector('.ws-status');if(status)status.textContent=ada?files.length+' file tersedia':'Belum ada standar';const tab=document.getElementById('ws-tab-'+box.dataset.step);if(tab)tab.classList.toggle('has-std',ada);wsroPesan(box,ada?'Pilih nama file untuk melihat atau mengunduh standar.':'Belum ada standar yang diunggah untuk tahap ini.',false);
+    }
+    function wsroInit(){
+      const root=document.getElementById('view-workflow');if(!root)return;const header=document.querySelector('main > header'),hs=header&&getComputedStyle(header);root.style.setProperty('--ws-top',(hs&&hs.position==='sticky'?header.offsetHeight+(parseFloat(hs.top)||0)+8:0)+'px');
+      if(!wsroReady){wsroReady=true;const bar=root.querySelector('.ws-bar');if(bar)bar.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const tabs=Array.from(root.querySelectorAll('.ws-tab')),i=tabs.indexOf(document.activeElement);if(i<0)return;const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;wsroPilih(j+1);tabs[j].focus();};}
+      root.querySelectorAll('.ws-std').forEach(box=>wsroMuat(box).catch(err=>wsroPesan(box,'Daftar standar gagal dimuat: '+err.message,true)));
+    }
+
     function tampilkanView(view) {
       ALL_VIEWS.forEach(v => {
         const isActive = v === view;
@@ -3704,6 +3825,7 @@
         document.getElementById('nav-' + v).className = isActive ? activeNavClass : inactiveNavClass;
       });
       document.getElementById('header-subtitle').innerText = HEADER_SUBTITLE[view] || '';
+      if (view === 'workflow') wsroInit();
     }
 
     document.getElementById('nav-dashboard').addEventListener('click', (e) => {
