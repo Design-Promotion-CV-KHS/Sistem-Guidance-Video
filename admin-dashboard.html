@@ -14628,28 +14628,13 @@
             edCrudCatatanFilter = '';
             edRenderCrudTable();
         }
-        // Setelah simpan: pastikan data yang baru disimpan/dipindah TERLIHAT. Jika filter aktif
-        // menyembunyikannya (mis. dipindah ke Januari 2027 padahal filter masih Desember 2026),
-        // filter otomatis diarahkan ke periode barunya.
+        // Setelah simpan: filter pilihan user TIDAK diubah. Jika data yang baru disimpan
+        // tidak lagi cocok dengan filter, cukup tampilkan catatan kecil.
         function edFokusFilterKeItem(item) {
             if (!item) return;
-            const f = edBacaFilter();
-            const p = edPeriodeEfektif(item);
-            let berubah = false;
-            const tahunItem = p.tahun ? String(p.tahun) : 'none';
-            const bulanItem = p.bulan || 'none';
-            if (f.tahun !== 'all' && f.tahun !== tahunItem) { f.tahun = tahunItem; berubah = true; }
-            if (f.bulan !== 'all' && f.bulan !== bulanItem) { f.bulan = bulanItem; berubah = true; }
-            if (f.statusEdit !== 'all' && normalizeStatus(edCOLUMN_MAP.statusEdit ? item[edCOLUMN_MAP.statusEdit] : null) !== f.statusEdit) { f.statusEdit = 'all'; berubah = true; }
-            if (f.statusUpload !== 'all' && (edCOLUMN_MAP.statusUpload ? item[edCOLUMN_MAP.statusUpload] : null) !== f.statusUpload) { f.statusUpload = 'all'; berubah = true; }
-            if (f.editor !== 'all' && (edCOLUMN_MAP.editor ? item[edCOLUMN_MAP.editor] : null) !== f.editor) { f.editor = 'all'; berubah = true; }
-            if (f.search && !edTeksPencarian(item).includes(f.search)) { f.search = ''; f.searchRaw = ''; berubah = true; }
-            if (berubah) {
-                edCrudFilterPending = f;
-                edCrudCatatanFilter = `Filter disesuaikan ke ${edLabelPeriode(p) || 'periode data'} agar data yang baru disimpan terlihat`;
-            } else {
-                edCrudCatatanFilter = '';
-            }
+            edCrudCatatanFilter = edCocokFilter(item, edBacaFilter())
+                ? ''
+                : 'Data tersimpan, tetapi tidak tampil karena filter yang sedang aktif';
         }
 
         function edPopulateCrudFilters() {
@@ -14679,6 +14664,7 @@
                 : [];
 
             const statusEditSet = new Set(ambilNilai('statusEdit').map(v => normalizeStatus(v)).filter(Boolean));
+            if (cur.statusEdit !== 'all') statusEditSet.add(cur.statusEdit);
             const urutanStatus = ['Transkrip Siap', 'Skenario Siap', 'WIP', 'Done'];
             const statusEditSorted = Array.from(statusEditSet).sort((a, b) => {
                 const ia = urutanStatus.indexOf(a), ib = urutanStatus.indexOf(b);
@@ -14689,9 +14675,11 @@
             selStatusEdit.innerHTML = '<option value="all">Semua Status</option>' + statusEditSorted.map(s => `<option value="${edEscapeHtml(s)}" ${s === cur.statusEdit ? 'selected' : ''}>${edEscapeHtml(s)}</option>`).join('');
 
             const statusUploadSet = new Set(ambilNilai('statusUpload'));
+            if (cur.statusUpload !== 'all') statusUploadSet.add(cur.statusUpload);
             selStatusUpload.innerHTML = '<option value="all">Semua Status</option>' + Array.from(statusUploadSet).sort().map(s => `<option value="${edEscapeHtml(s)}" ${s === cur.statusUpload ? 'selected' : ''}>${edEscapeHtml(s)}</option>`).join('');
 
             const editorSet = new Set(ambilNilai('editor').filter(e => e.toLowerCase() !== 'all editor'));
+            if (cur.editor !== 'all') editorSet.add(cur.editor);
             selEditor.innerHTML = '<option value="all">Semua Editor</option>' + Array.from(editorSet).sort().map(e => `<option value="${edEscapeHtml(e)}" ${e === cur.editor ? 'selected' : ''}>${edEscapeHtml(e)}</option>`).join('');
 
             // ----- Tahun & Bulan: tampil lengkap + jumlah data per opsi -----
