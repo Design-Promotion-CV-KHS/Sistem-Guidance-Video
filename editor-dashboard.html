@@ -5184,7 +5184,7 @@ Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan 
       const icon = key === 'transkrip' ? 'fa-file-lines' : 'fa-file-pen';
 
       return `
-        <a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer"
+        <a href="${escapeHtml(url.href)}" data-doc="${key === 'transkrip' ? 'Transkrip' : 'Skenario'}" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-bold text-xs
                   bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 px-2.5 py-1.5 rounded-lg transition-colors"
            title="${escapeHtml(rawUrl)}">
@@ -7649,6 +7649,148 @@ Susun hasil dalam format skenario editing yang mudah digunakan editor. Pisahkan 
         })();
     </script>
      <script src="admin-return-banner.js"></script>
+  <!-- ============ PRATINJAU TRANSKRIP & SKENARIO (PDF / DOCX / Google Docs) ============ -->
+  <div id="doc-modal" class="hidden fixed inset-0 bg-slate-900/60 items-center justify-center p-2 sm:p-6" style="z-index:10000">
+    <div role="dialog" aria-modal="true" aria-labelledby="doc-title" class="bg-white rounded-2xl shadow-xl w-full max-w-4xl h-full flex flex-col overflow-hidden">
+      <div class="flex items-center gap-2 px-4 py-3 border-b border-slate-200">
+        <h4 id="doc-title" class="flex-1 min-w-0 truncate font-bold text-slate-800"></h4>
+        <a id="doc-download" class="text-xs font-bold text-indigo-600 px-3 py-2 rounded-lg hover:bg-indigo-50">Unduh</a>
+        <a id="doc-newtab" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-600 px-3 py-2 rounded-lg hover:bg-indigo-50">Tab baru</a>
+        <button id="doc-close" type="button" class="text-xs font-bold text-slate-600 px-3 py-2 rounded-lg hover:bg-slate-100">Tutup</button>
+      </div>
+      <div id="doc-body" class="flex-1 min-h-0 overflow-auto bg-slate-100"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+      const $ = id => document.getElementById(id);
+      let sesi = 0, pemicu = null;
+
+      function jenisDokumen(url) {
+        const path = url.pathname.toLowerCase();
+        if (path.endsWith('.pdf')) return 'pdf';
+        if (path.endsWith('.docx')) return 'docx';
+        if (url.hostname === 'docs.google.com' && /^\/document\/d\/(?!e\/)[^/]+/.test(url.pathname)) return 'gdoc';
+        return null; // jenis lain tetap dibuka sebagai link biasa
+      }
+
+      function pesan(html) {
+        $('doc-body').innerHTML = `<p class="p-8 text-center text-sm text-slate-500">${html}</p>`;
+      }
+
+      function frame() {
+        const f = document.createElement('iframe');
+        f.className = 'w-full h-full border-0 bg-white';
+        f.title = $('doc-title').textContent;
+        return f;
+      }
+
+      async function ambilFile(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.arrayBuffer();
+      }
+
+      async function tampilPdf(url, id) {
+        const pdfjs = await import(CDN + 'pdf.js/4.4.168/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/4.4.168/pdf.worker.min.mjs';
+        const data = await ambilFile(url);
+        const pdf = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+        if (id !== sesi) return;
+        const wadah = document.createElement('div');
+        wadah.className = 'p-3 space-y-3';
+        $('doc-body').replaceChildren(wadah);
+        for (let n = 1; n <= pdf.numPages; n++) {
+          const page = await pdf.getPage(n);
+          if (id !== sesi) return;
+          const lebar = Math.min(wadah.clientWidth - 24, 820);
+          const skala = lebar / page.getViewport({ scale: 1 }).width;
+          const viewport = page.getViewport({ scale: skala * Math.min(window.devicePixelRatio || 1, 2) });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          canvas.style.width = lebar + 'px';
+          canvas.className = 'block mx-auto bg-white shadow';
+          wadah.appendChild(canvas);
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        }
+      }
+
+      function muatMammoth() {
+        if (window.mammoth) return Promise.resolve();
+        return new Promise((ok, gagal) => {
+          const el = document.createElement('script');
+          el.src = CDN + 'mammoth/1.8.0/mammoth.browser.min.js';
+          el.onload = ok;
+          el.onerror = () => { el.remove(); gagal(new Error('Library pembaca DOCX gagal dimuat')); };
+          document.head.appendChild(el);
+        });
+      }
+
+      async function tampilDocx(url, id) {
+        await muatMammoth();
+        const arrayBuffer = await ambilFile(url);
+        const { value } = await window.mammoth.convertToHtml({ arrayBuffer });
+        if (id !== sesi) return;
+        const f = frame();
+        f.setAttribute('sandbox', 'allow-popups'); // isi dokumen tidak boleh menjalankan script
+        f.srcdoc = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank">
+          <style>body{font:15px/1.7 system-ui,sans-serif;color:#1e293b;max-width:720px;margin:0 auto;padding:24px;overflow-wrap:break-word}
+          img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top}</style>
+          ${value || '<p>Dokumen ini tidak berisi teks.</p>'}`;
+        $('doc-body').replaceChildren(f);
+      }
+
+      async function buka(url, jenis, judul, asal) {
+        const id = ++sesi;
+        pemicu = asal;
+        $('doc-title').textContent = judul;
+        $('doc-newtab').href = url.href;
+        const unduh = new URL(url.href);
+        if (unduh.pathname.includes('/storage/v1/object/public/')) unduh.searchParams.set('download', '');
+        $('doc-download').href = unduh.href;
+        $('doc-download').style.display = jenis === 'gdoc' ? 'none' : '';
+        $('doc-modal').classList.replace('hidden', 'flex');
+        document.body.style.overflow = 'hidden';
+        $('doc-close').focus();
+        pesan('Memuat dokumen...');
+        try {
+          if (jenis === 'pdf') await tampilPdf(url.href, id);
+          else if (jenis === 'docx') await tampilDocx(url.href, id);
+          else {
+            const f = frame();
+            f.src = 'https://docs.google.com/document/d/' + url.pathname.split('/')[3] + '/preview';
+            $('doc-body').replaceChildren(f);
+          }
+        } catch (err) {
+          console.error('Pratinjau dokumen gagal:', err);
+          if (id === sesi) pesan('Dokumen tidak bisa ditampilkan. Coba tombol <b>Tab baru</b> atau <b>Unduh</b>.');
+        }
+      }
+
+      function tutup() {
+        sesi++;
+        $('doc-modal').classList.replace('flex', 'hidden');
+        $('doc-body').replaceChildren();
+        document.body.style.overflow = '';
+        if (pemicu && pemicu.isConnected) pemicu.focus();
+      }
+
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[data-doc]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const url = new URL(a.href);
+        const jenis = jenisDokumen(url);
+        if (!jenis) return;
+        e.preventDefault();
+        buka(url, jenis, a.dataset.doc, a);
+      });
+      $('doc-close').addEventListener('click', tutup);
+      $('doc-modal').addEventListener('click', e => { if (e.target === $('doc-modal')) tutup(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('doc-modal').classList.contains('hidden')) tutup(); });
+    })();
+  </script>
 </body>
 
 </html>
