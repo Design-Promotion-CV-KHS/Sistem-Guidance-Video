@@ -8941,18 +8941,26 @@
                     </select>
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide">Link Transkrip (Google
-                        Docs)</label>
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide" for="ed-crud-field-transkrip">Transkrip</label>
                     <input
                         class="w-full mt-1 border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-blue-400"
-                        id="ed-crud-field-transkrip" placeholder="https://docs.google.com/document/d/..." type="url" />
+                        id="ed-crud-field-transkrip" placeholder="Tempel link Google Docs, atau upload file di bawah" type="url" />
+                    <input accept=".pdf,.docx" aria-label="Upload file Transkrip (PDF atau DOCX)"
+                        class="w-full mt-2 text-xs text-gray-500 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-600 file:font-bold file:cursor-pointer"
+                        id="ed-crud-file-transkrip" onchange="edUploadDokumen(this, 'transkrip')" type="file" />
+                    <p class="text-[11px] text-gray-400 mt-1">PDF atau DOCX, maksimal 15MB. File yang diupload akan mengisi kolom link di atas.</p>
+                    <p aria-live="polite" class="text-[11px] mt-1" id="ed-crud-status-transkrip"></p>
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide">Link Skenario (Google
-                        Docs)</label>
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide" for="ed-crud-field-skenario">Skenario</label>
                     <input
                         class="w-full mt-1 border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-blue-400"
-                        id="ed-crud-field-skenario" placeholder="https://docs.google.com/document/d/..." type="url" />
+                        id="ed-crud-field-skenario" placeholder="Tempel link Google Docs, atau upload file di bawah" type="url" />
+                    <input accept=".pdf,.docx" aria-label="Upload file Skenario (PDF atau DOCX)"
+                        class="w-full mt-2 text-xs text-gray-500 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-600 file:font-bold file:cursor-pointer"
+                        id="ed-crud-file-skenario" onchange="edUploadDokumen(this, 'skenario')" type="file" />
+                    <p class="text-[11px] text-gray-400 mt-1">PDF atau DOCX, maksimal 15MB. File yang diupload akan mengisi kolom link di atas.</p>
+                    <p aria-live="polite" class="text-[11px] mt-1" id="ed-crud-status-skenario"></p>
                 </div>
                 <div class="text-[11px] text-slate-400 bg-slate-50 border border-slate-100 rounded-xl p-3">
                     <span class="font-semibold text-slate-600">Wajib diisi:</span> Source Video, Editor, Due Date, dan
@@ -15351,7 +15359,60 @@
         }
 
         let edKriteriaEditAktif = null;
+        // ==== Upload PDF/DOCX untuk Transkrip & Skenario ====
+        // URL publik hasil upload diisikan ke kolom link yang sama, sehingga struktur tabel tidak berubah.
+        let edSesiForm = 0;          // berganti tiap form dibuka ulang, agar upload lama tidak masuk ke baris lain
+        const edUploadAktif = new Set();
+        function edAturTombolSimpan() {
+            const btn = document.getElementById('ed-crud-save-btn');
+            btn.disabled = edUploadAktif.size > 0;
+            btn.innerText = btn.disabled ? 'Mengupload...' : 'Simpan';
+            btn.classList.toggle('opacity-60', btn.disabled);
+        }
+        async function edUploadDokumen(inputEl, jenis) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('ed-crud-status-' + jenis);
+            const tolak = (pesan) => {
+                statusEl.innerHTML = `<span class="text-rose-500">${edEscapeHtml(pesan)}</span>`;
+                inputEl.value = '';
+            };
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['pdf', 'docx'].includes(ext)) return tolak('Format tidak didukung. Gunakan PDF atau DOCX.');
+            if (file.size > 15 * 1024 * 1024) return tolak('Ukuran file maksimal 15MB.');
+
+            const sesi = edSesiForm;
+            const tiket = {};
+            edUploadAktif.add(tiket);
+            edAturTombolSimpan();
+            inputEl.disabled = true;
+            statusEl.innerHTML = '<span class="text-indigo-500"><i class="fas fa-spinner fa-spin"></i> Mengupload file...</span>';
+            try {
+                const namaBersih = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+                const path = `planning-landscape/${jenis}/${Date.now()}_${namaBersih}`;
+                const { error } = await db.storage.from(SUPABASE_STORAGE_BUCKET).upload(path, file, { cacheControl: '3600', upsert: false });
+                if (error) throw error;
+                if (sesi !== edSesiForm) return;
+                const { data } = db.storage.from(SUPABASE_STORAGE_BUCKET).getPublicUrl(path);
+                document.getElementById('ed-crud-field-' + jenis).value = data.publicUrl;
+                statusEl.innerHTML = `<span class="text-emerald-600"><i class="fas fa-check-circle"></i> Terupload: ${edEscapeHtml(file.name)}. Klik Simpan untuk menyimpan.</span>`;
+            } catch (err) {
+                if (sesi === edSesiForm) tolak('Gagal upload: ' + (err.message || err));
+            } finally {
+                edUploadAktif.delete(tiket);
+                if (sesi === edSesiForm) { inputEl.disabled = false; inputEl.value = ''; }
+                edAturTombolSimpan();
+            }
+        }
+
         function edResetFormCrud() {
+            edSesiForm++;
+            edUploadAktif.clear();
+            edAturTombolSimpan();
+            ['transkrip', 'skenario'].forEach(j => {
+                document.getElementById('ed-crud-status-' + j).innerHTML = '';
+                document.getElementById('ed-crud-file-' + j).disabled = false;
+            });
             document.getElementById('ed-crud-form').reset();
             document.getElementById('ed-crud-field-id').value = '';
             document.getElementById('ed-crud-form-error').classList.add('hidden');
@@ -15460,6 +15521,7 @@
             e.preventDefault();
             const errBox = document.getElementById('ed-crud-form-error');
             errBox.classList.add('hidden');
+            if (edUploadAktif.size > 0) return; // tunggu upload Transkrip/Skenario selesai
 
             const payload = {};
             if (edCOLUMN_MAP.bulan) payload[edCOLUMN_MAP.bulan] = document.getElementById('ed-crud-field-bulan').value;
